@@ -3,6 +3,8 @@
 [Visit installer website](https://drlechk.github.io/smartrosary-web-installer/)
 
 
+The Smart Rosary logo opens the [dashboard](https://drlechk.github.io/smartrosary-dashboard/).
+
 ## Hardware detection
 
 Bluetooth assumes **ESP32-C3** (`esp32-c3-01`) when device settings are empty,
