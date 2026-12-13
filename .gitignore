@@ -36,3 +36,7 @@ __pycache__/
 /audio/
 /lang/
 /intentions/
+
+# Web build
+/node_modules/
+/.web-build-*/

@@ -1,0 +1,23 @@
+# Credits and dependencies
+
+Credit **SmartRosary and its contributors** when using this project.
+The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncommercial use, forks, modification and sharing with attribution. Keep the notices and mark changes. Commercial use is prohibited.
+
+## Components and external services
+
+The decorative device view comes from the SmartRosary mockup and its Fátima wallpaper.
+
+- [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.1.0 via unpkg provides the USB install button. The existing ESP dialog and vendor chunks include components from that project. NoSleep is loaded on demand from the existing CDN.
+- Python, littlefs-python 0.18.0, FFmpeg and ffprobe build and inspect packages. See [requirements](https://github.com/drlechk/smartrosary-web-installer/blob/main/scripts/requirements-build.txt).
+- [The vendored NVS codec](https://github.com/drlechk/smartrosary-web-installer/blob/main/scripts/vendor/README.md) retains its separate PolyForm license. Pinned language, audio and intention checkouts and firmware binaries retain their own licenses.
+
+The project license applies only to original material for which the contributors can grant rights. Third-party components, embedded art, fonts, model outputs and separately licensed files retain their original terms. This inventory does not grant rights to them.
+
+## Web toolchain
+
+Manrope is served locally under the [SIL Open Font License](design/Manrope-LICENSE.txt). TypeScript checks the new browser entry points. esbuild compiles them. [package.json](package.json) lists direct packages and [package-lock.json](package-lock.json) pins the dependency graph.
+
+| Direct npm package | Version | Declared license |
+| --- | --- | --- |
+| [esbuild](https://www.npmjs.com/package/esbuild) | 0.25.12 | MIT |
+| [typescript](https://www.npmjs.com/package/typescript) | 5.9.3 | Apache-2.0 |

@@ -135,8 +135,16 @@ try {
   writeJson(path.join(site, 'content-sources.json'), provenance);
   fs.writeFileSync(path.join(site, '.nojekyll'), '');
   // Keep the previous complete site available if any content build fails.
-  fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
-  fs.renameSync(site, path.join(root, 'dist'));
+  const destination = process.env.SMARTROSARY_SITE_OUTPUT || 'dist';
+  if (!/^\.web-build-[a-zA-Z0-9]+\/site$/.test(destination) && destination !== 'dist') {
+    throw new Error('Invalid staging directory');
+  }
+  fs.cpSync(path.join(root, 'design'), path.join(site, 'design'), {
+    recursive: true, filter: file => !path.basename(file).startsWith('.'),
+  });
+  fs.copyFileSync(path.join(root, 'README-LICENSES.md'), path.join(site, 'README-LICENSES.md'));
+  fs.rmSync(path.join(root, destination), { recursive: true, force: true });
+  fs.renameSync(site, path.join(root, destination));
   console.log(`Built dist: ${languages.size} languages, ${items.length} intention packages, and audio from pinned sources.`);
 } finally {
   fs.rmSync(temporary, { recursive: true, force: true });

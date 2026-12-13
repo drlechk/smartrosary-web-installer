@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - main
+    tags: ['v*']
+  release:
+    types: [published]
   workflow_dispatch:
 
 permissions:
@@ -27,7 +30,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -40,11 +43,9 @@ jobs:
           sudo apt-get install -y ffmpeg
           python -m pip install -r scripts/requirements-build.txt
 
-      - name: Build site from pinned content
-        run: node scripts/build-site.mjs
-
-      - name: Validate installer and packages
-        run: node --test tests/*.test.mjs
+      - run: npm ci
+      - run: npm run build
+      - run: npm test
 
       - name: Configure Pages
         uses: actions/configure-pages@v5

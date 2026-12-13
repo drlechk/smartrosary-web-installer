@@ -88,15 +88,16 @@ URLs and manifest formats for the installer and mobile app. Firmware and
 wallpaper artifacts retain their existing publication workflow. TTS services
 are not needed to package the committed MP3s.
 
-Install Node.js 20+, Python 3.12, and ffmpeg (including ffprobe). On macOS,
+Install Node.js 22+, Python 3.12, and ffmpeg (including ffprobe). On macOS,
 `brew install ffmpeg` supplies the audio tools. Then, from this repository:
 
 ```sh
 git submodule update --init
 python3 -m venv .venv
 .venv/bin/python -m pip install -r scripts/requirements-build.txt
-PYTHON=.venv/bin/python node scripts/build-site.mjs
-node --test tests/*.test.mjs
+npm ci
+PYTHON=.venv/bin/python npm run build
+npm test
 python3 -m http.server 8080 --directory dist
 ```
 
@@ -122,8 +123,9 @@ update only the relevant installer submodule (audio shown here):
 git submodule update --remote sources/smartrosary-audio
 git diff --submodule=log
 git add sources/smartrosary-audio
-PYTHON=.venv/bin/python node scripts/build-site.mjs
-node --test tests/*.test.mjs
+npm ci
+PYTHON=.venv/bin/python npm run build
+npm test
 ```
 
 Commit and push the reviewed installer pin update to deploy. Use the language
@@ -132,3 +134,20 @@ recorded commits, builds all content, runs the tests, and deploys `dist/`.
 Source repository pushes alone do not update the installer. Reverting a pin
 and rebuilding restores that content revision; there is no manual binary copy
 or generated binary commit step.
+
+## Web release
+
+Use Node.js 22 or newer and npm. Initialize the existing pinned submodules and install the documented Python and FFmpeg prerequisites first. Use `PYTHON=.venv/bin/python npm run build` when using a virtual environment.
+
+```sh
+npm ci
+npm run build
+npm test
+python3 -m http.server 8080 --directory dist
+```
+
+Edit the TypeScript in `src/` and run `npm run compile` to refresh the checked-in browser entry for direct source hosting. The build checks that it matches and stages only public assets in `dist/`. The workflow runs on main pushes, v-prefixed tags, published releases and manual dispatch. GitHub Pages publishes the generated site.
+
+## License and credits
+
+Credit **SmartRosary and its contributors**. Noncommercial forks and changes are permitted with attribution. See [LICENSE](LICENSE) and [third-party credits and dependencies](README-LICENSES.md).
