@@ -172,3 +172,17 @@ html[data-site] body header.sr-mast .sr-burger { order:-2 }
 html[data-site] body header.sr-mast :is(.header-controls,.sr-tools,.selector-row,.lang) #sr-mode {order:-1}
 html[data-site] body header.sr-mast .toolbar-top button {box-sizing:border-box;height:42px}
 html[data-site] body header.sr-mast a.sr-home {justify-self:start}
+
+html[data-site] header.sr-mast #globalProg {position:absolute; inset:auto 0 0; height:2px; margin:0; width:100%}
+
+/* Keep device feedback in flow, including long file names and errors. */
+html[data-site] .sr-messages {
+  box-sizing:border-box; margin-block:16px; padding:14px clamp(14px,2vw,24px);
+  border:1px solid var(--sr-line); border-radius:16px; background:var(--sr-card);
+  color:var(--sr-ink); box-shadow:var(--sr-shadow); font-size:14px; line-height:1.55;
+  overflow-wrap:anywhere; text-align:left;
+}
+.sr-status-line {display:flex; align-items:flex-start; gap:10px}
+.sr-status-line svg {flex:none; margin-top:1px; color:var(--sr-blue)}
+.sr-status-line > div {min-width:0}
+html[data-site] .sr-status-line [role=status] {white-space:pre-wrap; font:inherit; margin:0; color:inherit}

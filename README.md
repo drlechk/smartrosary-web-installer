@@ -5,6 +5,8 @@
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
+Links from Smart Rosary pass the interface language in `?lang=`. Transfer progress runs along the header edge. The current device and status are shown below the installation options.
+
 ## Hardware detection
 
 Bluetooth assumes **ESP32-C3** (`esp32-c3-01`) when device settings are empty,

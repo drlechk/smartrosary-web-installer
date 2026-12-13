@@ -458,6 +458,7 @@
           <option value="pt">PT</option>
         </select>
       </div>
+      <div id="globalProg" class="toolbar-progress"><div class="bar"></div></div>
     </header>
     <main class="content">
       <section class="card">
@@ -466,17 +467,6 @@
           <img class="hero-icon" src="favicon.svg" alt="" role="presentation">
           <div>
             <h1 id="title">SmartRosary Web Installer</h1>
-          </div>
-        </div>
-        <div class="top-shell">
-          <div class="toolbar-wrap">
-            <div class="toolbar">
-              <div class="toolbar-status" id="globalStatus">Ready.</div>
-              <div class="toolbar-device" id="globalDevice"></div>
-            </div>
-          </div>
-          <div id="globalProg" class="toolbar-progress">
-            <div class="bar"></div>
           </div>
         </div>
         <div class="action-grid">
@@ -624,7 +614,18 @@
         </div>
 	      <div id="log" style="display:none;"></div>
       </section>
-	    </main>
+	    <aside class="sr-messages">
+      <div class="sr-status-line">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.25"/>
+        </svg>
+        <div>
+          <div id="globalStatus" role="status">Ready.</div>
+          <div id="globalDevice"></div>
+        </div>
+      </div>
+    </aside>
+    </main>
 	    <footer id="pageFooter" class="page-footer" aria-label="Footer">
 	      <span>© 2026 SmartRosary</span>
 	      <a href="https://github.com/drlechk/smartrosary-web-installer" target="_blank" rel="noopener">GitHub</a>
@@ -1137,7 +1138,8 @@
 
 	      (() => {
 	        const uiLangSelect = document.getElementById("uiLangSelect");
-	        const initialLang = (uiLangSelect && uiLangSelect.value) ? uiLangSelect.value : currentLang;
+	        const requested = new URLSearchParams(location.search).get('lang');
+            const initialLang = requested && Object.hasOwn(i18n,requested) ? requested : (uiLangSelect?.value || currentLang);
 	        populateChangelog();
 	        setLanguage(initialLang);
 	        loadAudioManifest();
