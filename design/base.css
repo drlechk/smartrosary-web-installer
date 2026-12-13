@@ -186,3 +186,5 @@ html[data-site] .sr-messages {
 .sr-status-line svg {flex:none; margin-top:1px; color:var(--sr-blue)}
 .sr-status-line > div {min-width:0}
 html[data-site] .sr-status-line [role=status] {white-space:pre-wrap; font:inherit; margin:0; color:inherit}
+
+.sr-messages .sr-browser-hint {margin:8px 0 0; color:var(--sr-muted); font:500 14px/1.5 Manrope,system-ui,sans-serif}
