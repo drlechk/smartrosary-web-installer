@@ -91,3 +91,25 @@ test('device feedback follows the last content card outside the sticky header', 
   assert.ok(html.indexOf('id="globalStatus"') > feedback);
   assert.match(html.slice(feedback),/role="status"/);
 });
+
+test('Waveshare preview follows firmware orientation and clears stale hardware', async () => {
+  const {buildSync} = await import('esbuild');
+  const code = buildSync({entryPoints:['src/device-preview.ts'],bundle:true,write:false}).outputFiles[0].text;
+  const screen={removeAttribute(name){delete this[name]}};
+  const link={dataset:{},href:'https://example.test/guide',querySelector:()=>screen};
+  let publish;
+  new Script(code).runInNewContext({URL,document:{querySelector:()=>link,documentElement:{lang:'pl'},
+    addEventListener(name,fn){assert.equal(name,'sr-hardware');publish=detail=>fn({detail})}}});
+  for (const shape of ['portrait','landscape']) {
+    const id='esp32-s3-touch-amoled-1-8-'+shape;
+    publish(id);
+    assert.equal(link.hidden,false);
+    assert.equal(new URL(link.href).searchParams.get('device'),id);
+    assert.equal(new URL(link.href).searchParams.get('lang'),'pl');
+    assert.equal(screen.src,'design/rosary-'+shape+'.webp');
+    assert.ok(existsSync('dist/'+screen.src));
+    publish(shape==='portrait'?'esp32-c3-01':null);
+    assert.equal(link.hidden,true);
+    assert.equal(screen.src,undefined);
+  }
+});

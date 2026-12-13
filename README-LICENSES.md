@@ -21,3 +21,5 @@ Manrope is served locally under the [SIL Open Font License](design/Manrope-LICEN
 | --- | --- | --- |
 | [esbuild](https://www.npmjs.com/package/esbuild) | 0.25.12 | MIT |
 | [typescript](https://www.npmjs.com/package/typescript) | 5.9.3 | Apache-2.0 |
+
+The connected Waveshare illustration uses local LVGL 8.4 renders of the Smart Rosary firmware layout and [Fátima wallpaper](https://github.com/drlechk/smartrosary-wallpaper). The time, prayer progress and device status in these renders are illustrative.

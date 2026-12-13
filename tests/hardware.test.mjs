@@ -26,15 +26,19 @@ function page(payload, failure) {
       return { addEventListener() {}, async startNotifications() {} };
     },
   };
-  const device = { name: 'Rosary', gatt: {
+  const previews = [];
+  const device = Object.assign(new EventTarget(), { name: 'Rosary', gatt: {
     connected: true,
     async connect() { return { async getPrimaryService() { return service; } }; },
-    disconnect() { disconnected = true; },
-  } };
+    disconnect() { disconnected = true; device.dispatchEvent(new Event('gattserverdisconnected')); },
+  } });
+  const document = new EventTarget();
+  document.getElementById = () => null;
+  document.addEventListener('sr-hardware', event => previews.push(event.detail));
   const scope = vm.createContext({
     TextDecoder, Uint8Array, ArrayBuffer, DataView,
     console: { log() {}, warn() {}, error() {} },
-    document: { getElementById: () => null },
+    document, CustomEvent,
     navigator: { bluetooth: { async requestDevice() { return device; } } },
     GlobalUI: { setDevice: id => labels.push(id), setStatus() {}, showProgress() {},
       updateProgress() {}, announce() {} },
@@ -53,7 +57,7 @@ function page(payload, failure) {
     html.indexOf("      document.getElementById('uploadFirmwareBtn')")), scope);
   vm.runInContext(html.slice(html.indexOf('      async function readFirmwareVersion('),
     html.indexOf('      async function startIntentionsBluetooth(')), scope);
-  return { scope, labels, requests, writes, disconnected: () => disconnected };
+  return { scope, previews, labels, requests, writes, disconnected: () => disconnected };
 }
 
 test('unknown BLE devices upload C3 firmware, including unavailable settings', async t => {
@@ -85,6 +89,7 @@ test('recognized targets and truncated S3 settings retain their firmware route a
       const app = page(payload);
       await app.scope.startFirmwareBluetooth();
       assert.equal(app.labels.at(-1), id);
+      assert.equal(app.previews[0], id);
       assert.deepEqual(app.requests, [paths[index]]);
       assert.equal(vm.runInContext('connectedFirmwareVersion', app.scope), '1.44');
     }
@@ -106,5 +111,6 @@ test('assuming C3 still rejects S3-only BLE audio before requesting its upload c
     requiredHardwareIds: S3_AMOLED_HARDWARE_IDS,
   })`, app.scope), /errorAudioUnsupported/);
   assert.equal(app.disconnected(), true);
+  assert.equal(app.previews.at(-1), "");
   assert.equal(app.writes.length, 0);
 });
