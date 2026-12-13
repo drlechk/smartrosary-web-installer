@@ -1,0 +1,111 @@
+// Keep the installer steps and the illustrated manual aligned across independent releases.
+const instructions = {
+  "en": {
+    "title": "Installation guide",
+    "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
+    "select": "Check the model printed on the board. Under Hardware select",
+    "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
+    "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75″ AMOLED select ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Choose the language shown on the device. Expand Intentions to select a package or individual entries, or leave it empty. Check the selection before writing.",
+    "voice": "For speech choose Chatterbox or OmniVoice, then check the audio language and voice. Preview the recording if unsure. Wait for the audio package to load.",
+    "silent": "The C3 has no speech output. USB installation skips audio on this model.",
+    "write": "Click Connect & Upload, choose the board’s serial port and connect. Check the model again and confirm Install. Erase User Data deletes stored data. Only select it for an intentional clean install after backup.",
+    "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
+    "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display."
+  },
+  "de": {
+    "title": "Installationsanleitung",
+    "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. Öffne den Installer am Computer in Chrome oder Edge. Wähle USB, verbinde das Gerät mit einem USB-Datenkabel und schließe andere Programme, die den Anschluss verwenden.",
+    "select": "Prüfe die Modellbezeichnung auf der Platine. Wähle unter Hardware",
+    "rect": "Prüfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Wähle „portrait“ für Hochformat oder „landscape“ für Querformat. Für einen Wechsel brauchst du die jeweils andere Firmware.",
+    "round": "Wähle die C3-Option nur für den runden ESP32-C3. Für das runde 1,75-Zoll-Modell wähle ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Wähle die Sprache für das Gerät. Öffne „Intentionen“ und markiere bei Bedarf ein Paket oder einzelne Einträge. Du kannst die Auswahl leer lassen. Prüfe sie vor dem Schreiben.",
+    "voice": "Wähle für die Sprachausgabe das Audioset Chatterbox oder OmniVoice. Prüfe danach Audiosprache und Stimme. Nutze bei Bedarf die Hörprobe und warte, bis das Audiopaket geladen ist.",
+    "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation überspringt bei diesem Modell die Audiodaten.",
+    "write": "Klicke auf „Verbinden & Hochladen“, wähle den seriellen Anschluss des Geräts und verbinde es. Prüfe das Modell erneut und bestätige „Install“. „Erase User Data“ löscht gespeicherte Daten. Wähle das nur für eine bewusst vollständige Neuinstallation nach der Sicherung.",
+    "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Gerät bei Bedarf neu, prüfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
+    "update": "Bluetooth ist für bereits installierte Geräte gedacht. Wähle das gewünschte Update, dann den passenden Smart Rosary und bestätige den Zugriff auf seinem Display."
+  },
+  "pl": {
+    "title": "Instrukcja instalacji",
+    "prepare": "Przed ponowną instalacją zapisz kopię historii i ustawień. Na komputerze otwórz instalator w Chrome lub Edge. Wybierz USB, podłącz urządzenie kablem USB do transmisji danych i zamknij inne programy korzystające z portu.",
+    "select": "Sprawdź model na płytce. W polu sprzętu wybierz",
+    "rect": "Na prostokątnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawdź oznaczenie V2. Wybierz „portrait” dla układu pionowego lub „landscape” dla poziomego. Zmiana układu wymaga innej wersji oprogramowania.",
+    "round": "Opcja C3 jest tylko dla okrągłego ESP32-C3. Dla okrągłego ekranu 1,75″ wybierz ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Wybierz język urządzenia. Rozwiń intencje i zaznacz pakiet lub pojedyncze wpisy. Możesz też pozostawić pole puste. Sprawdź wybór przed zapisem.",
+    "voice": "Aby włączyć głos, wybierz zestaw Chatterbox lub OmniVoice, a następnie język nagrań i głos. Możesz odsłuchać próbkę. Zaczekaj na załadowanie pakietu.",
+    "silent": "C3 nie obsługuje mowy. Instalator USB pomija nagrania dla tego modelu.",
+    "write": "Kliknij „Połącz i wgraj”, wybierz port szeregowy urządzenia i połącz się. Sprawdź model i potwierdź „Install”. „Erase User Data” usuwa dane. Zaznacz tę opcję tylko przy celowej czystej instalacji po wykonaniu kopii.",
+    "finish": "Nie odłączaj kabla do zakończenia instalacji. W razie potrzeby uruchom urządzenie ponownie. Sprawdź język i połącz aplikację, aby ustawić zegar. Jeśli nie ma portu, wypróbuj inny kabel lub port USB.",
+    "update": "Bluetooth służy do aktualizacji po instalacji. Wybierz aktualizację i właściwy Smart Rosary, a następnie zezwól na dostęp na ekranie urządzenia."
+  },
+  "fr": {
+    "title": "Guide d’installation",
+    "prepare": "Sauvegardez l’historique et les réglages avant toute réinstallation. Sur ordinateur, ouvrez l’installateur dans Chrome ou Edge, choisissez USB et branchez un câble USB de données. Fermez les logiciels qui utilisent ce port.",
+    "select": "Vérifiez la référence sur la carte. Dans la liste du matériel, choisissez",
+    "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, vérifiez la mention V2. Choisissez « portrait » à la verticale ou « landscape » à l’horizontale. Changer de format nécessite l’autre micrologiciel.",
+    "round": "Réservez l’option C3 au modèle rond ESP32-C3. Pour l’écran rond de 1,75″, choisissez ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Choisissez la langue de l’appareil. Ouvrez les intentions et sélectionnez un lot ou des entrées au choix. Vous pouvez aussi ne rien choisir. Vérifiez avant d’écrire.",
+    "voice": "Pour la voix, choisissez Chatterbox ou OmniVoice, puis vérifiez la langue audio et la voix. Écoutez un extrait au besoin et attendez le chargement du lot.",
+    "silent": "Le C3 ne propose pas de synthèse vocale. L’installation USB ignore les données audio de ce modèle.",
+    "write": "Cliquez sur « Connecter et téléverser », choisissez le port série de la carte et connectez-vous. Vérifiez le modèle et confirmez « Install ». « Erase User Data » efface les données. Réservez cette option à une installation à neuf après sauvegarde.",
+    "finish": "Laissez le câble branché jusqu’à la fin. Redémarrez si nécessaire, vérifiez la langue et connectez l’application pour régler l’heure. Si le port manque, essayez un autre câble ou port USB.",
+    "update": "Bluetooth sert aux mises à jour après installation. Choisissez la mise à jour et le bon Smart Rosary, puis autorisez l’accès sur son écran."
+  },
+  "es": {
+    "title": "Guía de instalación",
+    "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
+    "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
+    "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Elige «portrait» en vertical o «landscape» en horizontal. Para cambiar de formato se necesita el otro firmware.",
+    "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75″ elige ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Elige el idioma del dispositivo. Abre las intenciones y selecciona un paquete o entradas individuales, o déjalo vacío. Revisa la selección antes de grabar.",
+    "voice": "Para la voz, elige Chatterbox u OmniVoice y comprueba el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+    "silent": "El C3 no tiene salida de voz. La instalación USB omite los datos de audio en este modelo.",
+    "write": "Pulsa «Conectar y subir», selecciona el puerto serie y conéctate. Verifica el modelo y confirma «Install». «Erase User Data» borra los datos. Úsalo solo para una instalación limpia tras guardar una copia.",
+    "finish": "Mantén el cable conectado hasta que termine la instalación. Reinicia si hace falta, comprueba el idioma y conecta la aplicación para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
+    "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualización y el Smart Rosary correcto y autoriza el acceso en la pantalla."
+  },
+  "pt": {
+    "title": "Guia de instalação",
+    "prepare": "Guarde uma cópia do histórico e das definições antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
+    "select": "Confirme o modelo na placa. Na lista de hardware escolha",
+    "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indicação V2. Escolha «portrait» na vertical ou «landscape» na horizontal. Para mudar de formato precisa do outro firmware.",
+    "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75″ escolha ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Escolha o idioma do dispositivo. Abra as intenções e selecione um pacote ou entradas individuais, ou deixe a seleção vazia. Confirme antes de gravar.",
+    "voice": "Para a voz, escolha Chatterbox ou OmniVoice e confirme o idioma do áudio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+    "silent": "O C3 não tem saída de voz. A instalação USB ignora os dados de áudio neste modelo.",
+    "write": "Prima «Conectar e enviar», selecione a porta série e ligue o dispositivo. Confirme o modelo e «Install». «Erase User Data» apaga os dados. Use apenas numa instalação limpa após uma cópia de segurança.",
+    "finish": "Mantenha o cabo ligado até concluir. Reinicie se necessário, confirme o idioma e ligue a aplicação para acertar o relógio. Se não aparecer a porta, tente outro cabo ou porta USB.",
+    "update": "O Bluetooth permite atualizar um dispositivo já instalado. Selecione a atualização e o Smart Rosary correto e autorize o acesso no ecrã."
+  },
+  "it": {
+    "title": "Guida all’installazione",
+    "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
+    "select": "Controlla il modello sulla scheda. Nell’elenco dell’hardware scegli",
+    "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Scegli «portrait» in verticale o «landscape» in orizzontale. Per cambiare orientamento serve l’altro firmware.",
+    "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75″ scegli ESP32-S3 Touch AMOLED 1.75.",
+    "language": "Scegli la lingua del dispositivo. Apri le intenzioni e scegli un pacchetto o singole voci, oppure lascia vuota la selezione. Verifica prima di scrivere.",
+    "voice": "Per la voce scegli Chatterbox o OmniVoice, poi verifica lingua audio e voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+    "silent": "Il C3 non ha uscita vocale. L’installazione USB salta i dati audio su questo modello.",
+    "write": "Premi «Connetti e carica», scegli la porta seriale e connettiti. Verifica il modello e conferma «Install». «Erase User Data» elimina i dati. Usalo solo per un’installazione pulita dopo il backup.",
+    "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l’app per regolare l’ora. Se la porta non appare, prova un altro cavo o un’altra porta USB.",
+    "update": "Bluetooth serve per aggiornare un dispositivo già configurato. Scegli l’aggiornamento e lo Smart Rosary corretto, poi autorizza l’accesso sullo schermo."
+  }
+} as const;
+
+export function installation(language:string, id:string, name:string) {
+  const t=instructions[language as keyof typeof instructions] ?? instructions.en;
+  const rectangular=id.startsWith('esp32-s3-touch-amoled-1-8-');
+  return {
+    title:t.title,
+    steps:[
+      t.prepare,
+      t.select+' '+name+'. '+(rectangular?t.rect:t.round),
+      t.language,
+      id==='esp32-c3-01'?t.silent:t.voice,
+      t.write,
+      t.finish
+    ],
+    update:t.update
+  };
+}

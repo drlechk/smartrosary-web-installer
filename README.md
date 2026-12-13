@@ -13,7 +13,7 @@ Bluetooth assumes **ESP32-C3** (`esp32-c3-01`) when device settings are empty,
 unavailable, missing a hardware ID, or report an unrecognized ID. Firmware
 updates then use the C3 image. Recognized S3 hardware keeps its specific image;
 audio uploads still require a recognized S3 AMOLED ID and its audio characteristic.
-USB also defaults to C3 unless another hardware target is selected.
+The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait build. Check the board and orientation before flashing. Use `?device=<firmware-id>#installation` for the expanded installation guide or `#otaFwBox` for Bluetooth. Only listed USB targets can be selected by a link. The USB selection never replaces Bluetooth identification.
 
 ## Intentions selection
 

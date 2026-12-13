@@ -113,3 +113,23 @@ test('Waveshare preview follows firmware orientation and clears stale hardware',
     assert.equal(screen.src,undefined);
   }
 });
+
+test('first installation defaults to portrait, with audio instructions only on S3', async () => {
+  const { buildSync } = await import('esbuild');
+  const source=buildSync({entryPoints:['src/installation.ts'],bundle:true,format:'iife',globalName:'guide',write:false}).outputFiles[0].text;
+  const api=new Script(source+';guide').runInNewContext({});
+  const html=readFileSync('dist/index.html','utf8');
+  assert.match(html,/value="esp32-s3-touch-amoled-1-8-portrait" selected/);
+  const titles=new Set();
+  for(const lang of ['en','pl','de','es','fr','pt','it']){
+    for(const model of ['esp32-c3-01','esp32-s3-touch-amoled-1-75','esp32-s3-touch-amoled-1-8-portrait','esp32-s3-touch-amoled-1-8-landscape']){
+      const guide=api.installation(lang,model,model);
+      titles.add(guide.title);
+      assert.equal(guide.steps.length,6);
+      assert.ok(guide.steps[1].includes(model));
+      assert.equal(guide.steps[3].includes('OmniVoice'),model!=='esp32-c3-01');
+      assert.ok(guide.steps[4].includes('Erase User Data'));
+    }
+  }
+  assert.equal(titles.size,7);
+});

@@ -1,6 +1,117 @@
 // Generated from src/main.ts. Run npm run compile after editing.
 "use strict";
 (() => {
+  // src/installation.ts
+  var instructions = {
+    "en": {
+      "title": "Installation guide",
+      "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
+      "select": "Check the model printed on the board. Under Hardware select",
+      "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
+      "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Choose the language shown on the device. Expand Intentions to select a package or individual entries, or leave it empty. Check the selection before writing.",
+      "voice": "For speech choose Chatterbox or OmniVoice, then check the audio language and voice. Preview the recording if unsure. Wait for the audio package to load.",
+      "silent": "The C3 has no speech output. USB installation skips audio on this model.",
+      "write": "Click Connect & Upload, choose the board\u2019s serial port and connect. Check the model again and confirm Install. Erase User Data deletes stored data. Only select it for an intentional clean install after backup.",
+      "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
+      "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display."
+    },
+    "de": {
+      "title": "Installationsanleitung",
+      "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
+      "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
+      "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
+      "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
+      "language": "W\xE4hle die Sprache f\xFCr das Ger\xE4t. \xD6ffne \u201EIntentionen\u201C und markiere bei Bedarf ein Paket oder einzelne Eintr\xE4ge. Du kannst die Auswahl leer lassen. Pr\xFCfe sie vor dem Schreiben.",
+      "voice": "W\xE4hle f\xFCr die Sprachausgabe das Audioset Chatterbox oder OmniVoice. Pr\xFCfe danach Audiosprache und Stimme. Nutze bei Bedarf die H\xF6rprobe und warte, bis das Audiopaket geladen ist.",
+      "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation \xFCberspringt bei diesem Modell die Audiodaten.",
+      "write": "Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle den seriellen Anschluss des Ger\xE4ts und verbinde es. Pr\xFCfe das Modell erneut und best\xE4tige \u201EInstall\u201C. \u201EErase User Data\u201C l\xF6scht gespeicherte Daten. W\xE4hle das nur f\xFCr eine bewusst vollst\xE4ndige Neuinstallation nach der Sicherung.",
+      "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Ger\xE4t bei Bedarf neu, pr\xFCfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
+      "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display."
+    },
+    "pl": {
+      "title": "Instrukcja instalacji",
+      "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
+      "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
+      "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
+      "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Wybierz j\u0119zyk urz\u0105dzenia. Rozwi\u0144 intencje i zaznacz pakiet lub pojedyncze wpisy. Mo\u017Cesz te\u017C pozostawi\u0107 pole puste. Sprawd\u017A wyb\xF3r przed zapisem.",
+      "voice": "Aby w\u0142\u0105czy\u0107 g\u0142os, wybierz zestaw Chatterbox lub OmniVoice, a nast\u0119pnie j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Zaczekaj na za\u0142adowanie pakietu.",
+      "silent": "C3 nie obs\u0142uguje mowy. Instalator USB pomija nagrania dla tego modelu.",
+      "write": "Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz port szeregowy urz\u0105dzenia i po\u0142\u0105cz si\u0119. Sprawd\u017A model i potwierd\u017A \u201EInstall\u201D. \u201EErase User Data\u201D usuwa dane. Zaznacz t\u0119 opcj\u0119 tylko przy celowej czystej instalacji po wykonaniu kopii.",
+      "finish": "Nie od\u0142\u0105czaj kabla do zako\u0144czenia instalacji. W razie potrzeby uruchom urz\u0105dzenie ponownie. Sprawd\u017A j\u0119zyk i po\u0142\u0105cz aplikacj\u0119, aby ustawi\u0107 zegar. Je\u015Bli nie ma portu, wypr\xF3buj inny kabel lub port USB.",
+      "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia."
+    },
+    "fr": {
+      "title": "Guide d\u2019installation",
+      "prepare": "Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
+      "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
+      "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
+      "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Choisissez la langue de l\u2019appareil. Ouvrez les intentions et s\xE9lectionnez un lot ou des entr\xE9es au choix. Vous pouvez aussi ne rien choisir. V\xE9rifiez avant d\u2019\xE9crire.",
+      "voice": "Pour la voix, choisissez Chatterbox ou OmniVoice, puis v\xE9rifiez la langue audio et la voix. \xC9coutez un extrait au besoin et attendez le chargement du lot.",
+      "silent": "Le C3 ne propose pas de synth\xE8se vocale. L\u2019installation USB ignore les donn\xE9es audio de ce mod\xE8le.",
+      "write": "Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, choisissez le port s\xE9rie de la carte et connectez-vous. V\xE9rifiez le mod\xE8le et confirmez \xAB Install \xBB. \xAB Erase User Data \xBB efface les donn\xE9es. R\xE9servez cette option \xE0 une installation \xE0 neuf apr\xE8s sauvegarde.",
+      "finish": "Laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. Red\xE9marrez si n\xE9cessaire, v\xE9rifiez la langue et connectez l\u2019application pour r\xE9gler l\u2019heure. Si le port manque, essayez un autre c\xE2ble ou port USB.",
+      "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran."
+    },
+    "es": {
+      "title": "Gu\xEDa de instalaci\xF3n",
+      "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
+      "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
+      "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
+      "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Elige el idioma del dispositivo. Abre las intenciones y selecciona un paquete o entradas individuales, o d\xE9jalo vac\xEDo. Revisa la selecci\xF3n antes de grabar.",
+      "voice": "Para la voz, elige Chatterbox u OmniVoice y comprueba el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+      "silent": "El C3 no tiene salida de voz. La instalaci\xF3n USB omite los datos de audio en este modelo.",
+      "write": "Pulsa \xABConectar y subir\xBB, selecciona el puerto serie y con\xE9ctate. Verifica el modelo y confirma \xABInstall\xBB. \xABErase User Data\xBB borra los datos. \xDAsalo solo para una instalaci\xF3n limpia tras guardar una copia.",
+      "finish": "Mant\xE9n el cable conectado hasta que termine la instalaci\xF3n. Reinicia si hace falta, comprueba el idioma y conecta la aplicaci\xF3n para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
+      "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla."
+    },
+    "pt": {
+      "title": "Guia de instala\xE7\xE3o",
+      "prepare": "Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
+      "select": "Confirme o modelo na placa. Na lista de hardware escolha",
+      "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
+      "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Escolha o idioma do dispositivo. Abra as inten\xE7\xF5es e selecione um pacote ou entradas individuais, ou deixe a sele\xE7\xE3o vazia. Confirme antes de gravar.",
+      "voice": "Para a voz, escolha Chatterbox ou OmniVoice e confirme o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+      "silent": "O C3 n\xE3o tem sa\xEDda de voz. A instala\xE7\xE3o USB ignora os dados de \xE1udio neste modelo.",
+      "write": "Prima \xABConectar e enviar\xBB, selecione a porta s\xE9rie e ligue o dispositivo. Confirme o modelo e \xABInstall\xBB. \xABErase User Data\xBB apaga os dados. Use apenas numa instala\xE7\xE3o limpa ap\xF3s uma c\xF3pia de seguran\xE7a.",
+      "finish": "Mantenha o cabo ligado at\xE9 concluir. Reinicie se necess\xE1rio, confirme o idioma e ligue a aplica\xE7\xE3o para acertar o rel\xF3gio. Se n\xE3o aparecer a porta, tente outro cabo ou porta USB.",
+      "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3."
+    },
+    "it": {
+      "title": "Guida all\u2019installazione",
+      "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
+      "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
+      "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
+      "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
+      "language": "Scegli la lingua del dispositivo. Apri le intenzioni e scegli un pacchetto o singole voci, oppure lascia vuota la selezione. Verifica prima di scrivere.",
+      "voice": "Per la voce scegli Chatterbox o OmniVoice, poi verifica lingua audio e voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+      "silent": "Il C3 non ha uscita vocale. L\u2019installazione USB salta i dati audio su questo modello.",
+      "write": "Premi \xABConnetti e carica\xBB, scegli la porta seriale e connettiti. Verifica il modello e conferma \xABInstall\xBB. \xABErase User Data\xBB elimina i dati. Usalo solo per un\u2019installazione pulita dopo il backup.",
+      "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l\u2019app per regolare l\u2019ora. Se la porta non appare, prova un altro cavo o un\u2019altra porta USB.",
+      "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo."
+    }
+  };
+  function installation(language, id, name) {
+    const t = instructions[language] ?? instructions.en;
+    const rectangular = id.startsWith("esp32-s3-touch-amoled-1-8-");
+    return {
+      title: t.title,
+      steps: [
+        t.prepare,
+        t.select + " " + name + ". " + (rectangular ? t.rect : t.round),
+        t.language,
+        id === "esp32-c3-01" ? t.silent : t.voice,
+        t.write,
+        t.finish
+      ],
+      update: t.update
+    };
+  }
+
   // src/device-preview.ts
   var link = document.querySelector(".sr-connected");
   var screen = link?.querySelector("img");
@@ -154,7 +265,7 @@
       buttons.forEach((button, id) => button.setAttribute("aria-pressed", String(mode === id)));
       grid?.setAttribute("data-transport", mode);
     }
-    for (const id of ["Bluetooth", "USB"]) {
+    for (const id of ["USB", "Bluetooth"]) {
       const button = document.createElement("button");
       button.type = "button";
       button.textContent = id;
@@ -163,14 +274,66 @@
       nav.append(button);
     }
     grid.before(nav);
-    select(location.hash === "#usbBox" ? "USB" : "Bluetooth");
+    select(location.hash.startsWith("#ota") ? "Bluetooth" : "USB");
     addEventListener("hashchange", () => {
-      if (location.hash === "#usbBox") select("USB");
+      if (["#usbBox", "#installation"].includes(location.hash)) select("USB");
       else if (location.hash.startsWith("#ota")) select("Bluetooth");
     });
   }
   addEventListener("DOMContentLoaded", () => {
     enableTheme();
     installationTabs();
+    setupGuide();
   });
+  var clockLabels = {
+    "en": "Clock and history",
+    "de": "Uhrzeit und Verlauf",
+    "pl": "Zegar i historia",
+    "fr": "Horloge et historique",
+    "es": "Reloj e historial",
+    "pt": "Rel\xF3gio e hist\xF3rico",
+    "it": "Orologio e cronologia"
+  };
+  function setupGuide() {
+    const guide = document.querySelector("#installation");
+    const hardware = document.querySelector("#firmwareHardware");
+    const device = new URLSearchParams(location.search).get("device");
+    const index = Array.from(hardware.options).findIndex((option) => option.value === device);
+    if (index >= 0 && index !== hardware.selectedIndex) {
+      hardware.selectedIndex = index;
+      hardware.dispatchEvent(new Event("change"));
+    }
+    function showGuide() {
+      if (location.hash === "#installation") guide.open = true;
+    }
+    function render() {
+      const lang = document.documentElement.lang;
+      const id = hardware.value;
+      const name = hardware.selectedOptions[0].text;
+      const info = installation(lang, id, name);
+      guide.querySelector("summary span").textContent = info.title;
+      guide.querySelector("small").textContent = name.replace("Waveshare 1.8", "Waveshare ESP32-S3 Touch AMOLED 1.8");
+      guide.querySelector("ol").replaceChildren(...info.steps.map((step) => {
+        const li = document.createElement("li");
+        li.textContent = step;
+        return li;
+      }));
+      guide.querySelector("p").textContent = info.update;
+      const link2 = guide.querySelector("a");
+      link2.textContent = (clockLabels[lang] ?? clockLabels.en) + " \u2197";
+      const target = new URL(link2.href);
+      target.searchParams.set("device", id);
+      target.searchParams.set("lang", lang);
+      link2.href = target.href;
+      for (const element of document.querySelectorAll("#audioLanguage,#audioBackendUsb")) {
+        const row = element.closest("tr");
+        if (row) row.hidden = id === "esp32-c3-01";
+      }
+    }
+    hardware.addEventListener("change", render);
+    new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    addEventListener("hashchange", showGuide);
+    render();
+    showGuide();
+  }
 })();

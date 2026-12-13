@@ -206,3 +206,18 @@ html[data-site] .sr-status-line [role=status] {white-space:pre-wrap; font:inheri
   .sr-connected img {width:52px}
   .sr-connected[data-view="landscape"] img {width:63px}
 }
+
+.sr-install {margin:20px auto 0; border:1px solid var(--sr-line); border-radius:16px; padding:0 20px; color:var(--sr-ink); background:var(--sr-card); scroll-margin-top:96px; line-height:1.55; text-align:left}
+.sr-install summary {cursor:pointer; padding:16px 0; color:var(--sr-blue); font:700 17px/1.5 Manrope,sans-serif}
+.sr-install small {font-size:13px; font-weight:550; color:var(--sr-muted); margin-inline-start:16px}
+.sr-install ol {padding-left:1.65em; margin:4px 0; max-width:80ch}
+.sr-install li {padding-left:.4em; margin:0 0 .85em}
+.sr-install li::marker {font-weight:800; color:var(--sr-blue)}
+.sr-install p {color:var(--sr-muted); border-top:1px solid var(--sr-line); padding-top:14px; margin-bottom:8px}
+.sr-install a {display:inline-block; padding-bottom:18px; color:var(--sr-blue); font-weight:700}
+html[data-site] #usbBox tr[hidden] {display:none!important}
+@media(max-width:740px) {
+  .sr-install small {display:block; margin:6px 0 0}
+  .sr-install {padding-inline:15px; font-size:15px}
+  html[data-site] #usbBox select {width:100%; min-width:0; text-overflow:ellipsis}
+}

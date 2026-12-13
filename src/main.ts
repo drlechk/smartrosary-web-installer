@@ -1,3 +1,4 @@
+import { installation } from './installation';
 import './device-preview';
 import './browser-hint';
 import './language-links';
@@ -16,7 +17,7 @@ function installationTabs() {
     // Leave the hardware capability checks and transfer state to the installer.
     grid?.setAttribute('data-transport', mode);
   }
-  for (const id of ['Bluetooth','USB'] as const) {
+  for (const id of ['USB','Bluetooth'] as const) {
     const button = document.createElement('button');
     button.type = 'button';
     button.textContent = id;
@@ -25,10 +26,63 @@ function installationTabs() {
     nav.append(button);
   }
   grid.before(nav);
-  select(location.hash === '#usbBox' ? 'USB' : 'Bluetooth');
+  select(location.hash.startsWith('#ota') ? 'Bluetooth' : 'USB');
   addEventListener('hashchange', () => {
-    if (location.hash === '#usbBox') select('USB');
+    if (['#usbBox','#installation'].includes(location.hash)) select('USB');
     else if (location.hash.startsWith('#ota')) select('Bluetooth');
   });
 }
-addEventListener('DOMContentLoaded', () => { enableTheme(); installationTabs(); });
+addEventListener('DOMContentLoaded', () => { enableTheme(); installationTabs(); setupGuide(); });
+
+const clockLabels:Record<string,string> = {
+  "en": "Clock and history",
+  "de": "Uhrzeit und Verlauf",
+  "pl": "Zegar i historia",
+  "fr": "Horloge et historique",
+  "es": "Reloj e historial",
+  "pt": "Relógio e histórico",
+  "it": "Orologio e cronologia"
+};
+
+function setupGuide(){
+  const guide=document.querySelector<HTMLDetailsElement>('#installation')!;
+  const hardware=document.querySelector<HTMLSelectElement>('#firmwareHardware')!;
+  const device=new URLSearchParams(location.search).get('device');
+  const index=Array.from(hardware.options).findIndex(option=>option.value===device);
+  if(index>=0 && index!==hardware.selectedIndex){
+    hardware.selectedIndex=index;
+    hardware.dispatchEvent(new Event('change'));
+  }
+  function showGuide(){
+    if(location.hash==='#installation')guide.open=true;
+  }
+  function render(){
+    const lang=document.documentElement.lang;
+    const id=hardware.value;
+    const name=hardware.selectedOptions[0]!.text;
+    const info=installation(lang,id,name);
+    guide.querySelector('summary span')!.textContent=info.title;
+    guide.querySelector('small')!.textContent=name.replace('Waveshare 1.8','Waveshare ESP32-S3 Touch AMOLED 1.8');
+    guide.querySelector('ol')!.replaceChildren(...info.steps.map(step=>{
+      const li=document.createElement('li');
+      li.textContent=step;
+      return li;
+    }));
+    guide.querySelector('p')!.textContent=info.update;
+    const link=guide.querySelector('a')!;
+    link.textContent=(clockLabels[lang]??clockLabels.en)+' ↗';
+    const target=new URL(link.href);
+    target.searchParams.set('device',id);
+    target.searchParams.set('lang',lang);
+    link.href=target.href;
+    for(const element of document.querySelectorAll('#audioLanguage,#audioBackendUsb')){
+      const row=element.closest('tr');
+      if(row)row.hidden=id==='esp32-c3-01';
+    }
+  }
+  hardware.addEventListener('change',render);
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  addEventListener('hashchange',showGuide);
+  render();
+  showGuide();
+}
