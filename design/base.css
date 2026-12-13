@@ -117,3 +117,5 @@ html[data-site] .card .hero{padding:12px 24px;gap:22px;display:flex;align-items:
  html[data-site] .card .hero{padding:12px;gap:12px;flex-direction:column;text-align:center}
  html[data-site] .card .hero h1{margin:0 0 10px}
 }
+
+html[data-site] body .deploy-info { opacity:1; color:var(--sr-muted); }
