@@ -188,3 +188,8 @@ html[data-site] .sr-messages {
 html[data-site] .sr-status-line [role=status] {white-space:pre-wrap; font:inherit; margin:0; color:inherit}
 
 .sr-messages .sr-browser-hint {margin:8px 0 0; color:var(--sr-muted); font:500 14px/1.5 Manrope,system-ui,sans-serif}
+
+@media(max-width:930px) {
+  html[data-site] main.content {padding-top:24px}
+  html[data-site] main.content > .card {padding-top:0}
+}
