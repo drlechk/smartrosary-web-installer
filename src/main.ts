@@ -27,9 +27,16 @@ function installationTabs() {
   }
   grid.before(nav);
   select(location.hash.startsWith('#ota') ? 'Bluetooth' : 'USB');
+  // The fragment can already be set after switching back to the USB tab.
+  document.getElementById('installation')?.addEventListener('click', event => {
+    if(event.target instanceof HTMLAnchorElement && event.target.hash==='#otaAudioBox'){
+      select('Bluetooth');
+    }
+  });
   addEventListener('hashchange', () => {
     if (['#usbBox','#installation'].includes(location.hash)) select('USB');
     else if (location.hash.startsWith('#ota')) select('Bluetooth');
+    if(location.hash==='#otaAudioBox') document.getElementById('otaAudioBox')?.scrollIntoView();
   });
 }
 addEventListener('DOMContentLoaded', () => { enableTheme(); installationTabs(); setupGuide(); });
@@ -68,8 +75,15 @@ function setupGuide(){
       li.textContent=step;
       return li;
     }));
-    guide.querySelector('p')!.textContent=info.update;
-    const link=guide.querySelector('a')!;
+    const update=guide.querySelector('p')!;
+    update.textContent=info.update;
+    if(info.voice){
+      const audio=document.createElement('a');
+      audio.href='#otaAudioBox';
+      audio.textContent=info.voice.action+' ↓';
+      update.append(document.createElement('br'),info.voice.update,document.createElement('br'),audio);
+    }
+    const link=guide.querySelector<HTMLAnchorElement>(':scope > a')!;
     link.textContent=(clockLabels[lang]??clockLabels.en)+' ↗';
     const target=new URL(link.href);
     target.searchParams.set('device',id);

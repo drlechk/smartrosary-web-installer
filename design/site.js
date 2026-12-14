@@ -10,7 +10,10 @@
       "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Order the version with a case (1.8-EN) and a battery. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
       "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choose the language shown on the device. Expand Intentions to select a package or individual entries, or leave it empty. Check the selection before writing.",
-      "voice": "For speech choose Chatterbox or OmniVoice, then check the audio language and voice. Preview the recording if unsure. Wait for the audio package to load.",
+      "voice": "Speech requires an installed voice. Choose Chatterbox or OmniVoice, then select the audio language and voice. Preview the recording and wait for the package to load.",
+      "example": "The menu and prayer languages are independent. You can keep the menus in English and hear the prayers in Latin.",
+      "voiceUpdate": "You can install a missing voice or replace it at any time without reinstalling the firmware. In the web installer, open Bluetooth, then \u201CUpload audio via Bluetooth\u201D. Choose the audio set, language and voice. Click \u201CConnect & Upload\u201D, select your Smart Rosary and approve the transfer on its display. Wait for confirmation.",
+      "voiceAction": "Install or change a voice",
       "silent": "The C3 has no speech output. USB installation skips audio on this model.",
       "write": "Click Connect & Upload, choose the board\u2019s serial port and connect. Check the model again and confirm Install. Erase User Data deletes stored data. Only select it for an intentional clean install after backup.",
       "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
@@ -23,7 +26,10 @@
       "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Bestelle die Variante mit Geh\xE4use (1.8-EN) und Akku. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
       "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
       "language": "W\xE4hle die Sprache f\xFCr das Ger\xE4t. \xD6ffne \u201EIntentionen\u201C und markiere bei Bedarf ein Paket oder einzelne Eintr\xE4ge. Du kannst die Auswahl leer lassen. Pr\xFCfe sie vor dem Schreiben.",
-      "voice": "W\xE4hle f\xFCr die Sprachausgabe das Audioset Chatterbox oder OmniVoice. Pr\xFCfe danach Audiosprache und Stimme. Nutze bei Bedarf die H\xF6rprobe und warte, bis das Audiopaket geladen ist.",
+      "voice": "F\xFCr die Sprachausgabe muss eine Stimme installiert sein. W\xE4hle Chatterbox oder OmniVoice und anschlie\xDFend die Audiosprache und Stimme. H\xF6re dir bei Bedarf eine Probe an und warte, bis das Paket geladen ist.",
+      "example": "Men\xFCsprache und Gebetssprache sind unabh\xE4ngig voneinander. Du kannst zum Beispiel das Men\xFC auf Deutsch nutzen und die Gebete auf Latein h\xF6ren.",
+      "voiceUpdate": "Du kannst eine Stimme jederzeit nachinstallieren oder wechseln. Die Firmware musst du daf\xFCr nicht neu installieren. \xD6ffne im Web-Installer unter \u201EBluetooth\u201C den Bereich \u201EAudio per Bluetooth hochladen\u201C. W\xE4hle Audioset, Sprache und Stimme. Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle deinen Smart Rosary und best\xE4tige den Zugriff auf dem Ger\xE4t. Warte auf die Erfolgsmeldung.",
+      "voiceAction": "Stimme installieren oder wechseln",
       "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation \xFCberspringt bei diesem Modell die Audiodaten.",
       "write": "Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle den seriellen Anschluss des Ger\xE4ts und verbinde es. Pr\xFCfe das Modell erneut und best\xE4tige \u201EInstall\u201C. \u201EErase User Data\u201C l\xF6scht gespeicherte Daten. W\xE4hle das nur f\xFCr eine bewusst vollst\xE4ndige Neuinstallation nach der Sicherung.",
       "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Ger\xE4t bei Bedarf neu, pr\xFCfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
@@ -36,7 +42,10 @@
       "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Zam\xF3w wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
       "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
       "language": "Wybierz j\u0119zyk urz\u0105dzenia. Rozwi\u0144 intencje i zaznacz pakiet lub pojedyncze wpisy. Mo\u017Cesz te\u017C pozostawi\u0107 pole puste. Sprawd\u017A wyb\xF3r przed zapisem.",
-      "voice": "Aby w\u0142\u0105czy\u0107 g\u0142os, wybierz zestaw Chatterbox lub OmniVoice, a nast\u0119pnie j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Zaczekaj na za\u0142adowanie pakietu.",
+      "voice": "Aby s\u0142ucha\u0107 modlitw, trzeba zainstalowa\u0107 g\u0142os. Wybierz Chatterbox lub OmniVoice, a nast\u0119pnie j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Poczekaj na za\u0142adowanie pakietu.",
+      "example": "J\u0119zyk menu i j\u0119zyk modlitw wybierasz niezale\u017Cnie. Mo\u017Cesz na przyk\u0142ad korzysta\u0107 z polskiego menu i s\u0142ucha\u0107 modlitw po \u0142acinie.",
+      "voiceUpdate": "G\u0142os mo\u017Cesz doinstalowa\u0107 lub zmieni\u0107 w dowolnej chwili bez ponownej instalacji oprogramowania. W instalatorze internetowym wybierz Bluetooth i przejd\u017A do sekcji \u201EWgraj audio przez Bluetooth\u201D. Wybierz zestaw nagra\u0144, j\u0119zyk i g\u0142os. Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz sw\xF3j Smart Rosary i zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Poczekaj na potwierdzenie.",
+      "voiceAction": "Zainstaluj lub zmie\u0144 g\u0142os",
       "silent": "C3 nie obs\u0142uguje mowy. Instalator USB pomija nagrania dla tego modelu.",
       "write": "Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz port szeregowy urz\u0105dzenia i po\u0142\u0105cz si\u0119. Sprawd\u017A model i potwierd\u017A \u201EInstall\u201D. \u201EErase User Data\u201D usuwa dane. Zaznacz t\u0119 opcj\u0119 tylko przy celowej czystej instalacji po wykonaniu kopii.",
       "finish": "Nie od\u0142\u0105czaj kabla do zako\u0144czenia instalacji. W razie potrzeby uruchom urz\u0105dzenie ponownie. Sprawd\u017A j\u0119zyk i po\u0142\u0105cz aplikacj\u0119, aby ustawi\u0107 zegar. Je\u015Bli nie ma portu, wypr\xF3buj inny kabel lub port USB.",
@@ -49,7 +58,10 @@
       "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Commandez la version avec bo\xEEtier (1.8-EN) et batterie. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
       "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choisissez la langue de l\u2019appareil. Ouvrez les intentions et s\xE9lectionnez un lot ou des entr\xE9es au choix. Vous pouvez aussi ne rien choisir. V\xE9rifiez avant d\u2019\xE9crire.",
-      "voice": "Pour la voix, choisissez Chatterbox ou OmniVoice, puis v\xE9rifiez la langue audio et la voix. \xC9coutez un extrait au besoin et attendez le chargement du lot.",
+      "voice": "Pour \xE9couter les pri\xE8res, vous devez installer une voix. Choisissez Chatterbox ou OmniVoice, puis la langue audio et la voix. \xC9coutez un extrait et attendez le chargement du fichier.",
+      "example": "La langue des menus et celle des pri\xE8res sont ind\xE9pendantes. Vous pouvez garder les menus en fran\xE7ais et \xE9couter les pri\xE8res en latin.",
+      "voiceUpdate": "Vous pouvez installer ou remplacer une voix \xE0 tout moment sans r\xE9installer le micrologiciel. Dans l\u2019installateur web, ouvrez Bluetooth, puis \xAB T\xE9l\xE9verser l\u2019audio via Bluetooth \xBB. Choisissez le jeu audio, la langue et la voix. Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, s\xE9lectionnez votre Smart Rosary et autorisez le transfert sur son \xE9cran. Attendez la confirmation.",
+      "voiceAction": "Installer ou changer de voix",
       "silent": "Le C3 ne propose pas de synth\xE8se vocale. L\u2019installation USB ignore les donn\xE9es audio de ce mod\xE8le.",
       "write": "Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, choisissez le port s\xE9rie de la carte et connectez-vous. V\xE9rifiez le mod\xE8le et confirmez \xAB Install \xBB. \xAB Erase User Data \xBB efface les donn\xE9es. R\xE9servez cette option \xE0 une installation \xE0 neuf apr\xE8s sauvegarde.",
       "finish": "Laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. Red\xE9marrez si n\xE9cessaire, v\xE9rifiez la langue et connectez l\u2019application pour r\xE9gler l\u2019heure. Si le port manque, essayez un autre c\xE2ble ou port USB.",
@@ -62,7 +74,10 @@
       "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Pide la versi\xF3n con carcasa (1.8-EN) y bater\xEDa. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
       "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
       "language": "Elige el idioma del dispositivo. Abre las intenciones y selecciona un paquete o entradas individuales, o d\xE9jalo vac\xEDo. Revisa la selecci\xF3n antes de grabar.",
-      "voice": "Para la voz, elige Chatterbox u OmniVoice y comprueba el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+      "voice": "Para escuchar las oraciones debes instalar una voz. Elige Chatterbox u OmniVoice y selecciona el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+      "example": "El idioma del men\xFA y el de las oraciones se eligen por separado. Puedes usar el men\xFA en espa\xF1ol y escuchar las oraciones en lat\xEDn.",
+      "voiceUpdate": "Puedes instalar o cambiar la voz en cualquier momento sin reinstalar el firmware. En el instalador web, abre Bluetooth y busca \xABSubir audio por Bluetooth\xBB. Elige el conjunto de audio, el idioma y la voz. Pulsa \xABConectar y subir\xBB, selecciona tu Smart Rosary y autoriza el acceso en la pantalla del dispositivo. Espera la confirmaci\xF3n.",
+      "voiceAction": "Instalar o cambiar la voz",
       "silent": "El C3 no tiene salida de voz. La instalaci\xF3n USB omite los datos de audio en este modelo.",
       "write": "Pulsa \xABConectar y subir\xBB, selecciona el puerto serie y con\xE9ctate. Verifica el modelo y confirma \xABInstall\xBB. \xABErase User Data\xBB borra los datos. \xDAsalo solo para una instalaci\xF3n limpia tras guardar una copia.",
       "finish": "Mant\xE9n el cable conectado hasta que termine la instalaci\xF3n. Reinicia si hace falta, comprueba el idioma y conecta la aplicaci\xF3n para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
@@ -75,7 +90,10 @@
       "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Encomende a vers\xE3o com caixa (1.8-EN) e bateria. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
       "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
       "language": "Escolha o idioma do dispositivo. Abra as inten\xE7\xF5es e selecione um pacote ou entradas individuais, ou deixe a sele\xE7\xE3o vazia. Confirme antes de gravar.",
-      "voice": "Para a voz, escolha Chatterbox ou OmniVoice e confirme o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+      "voice": "Para ouvir as ora\xE7\xF5es, \xE9 necess\xE1rio instalar uma voz. Escolha Chatterbox ou OmniVoice e selecione o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+      "example": "O idioma dos menus e o das ora\xE7\xF5es s\xE3o independentes. Pode manter os menus em portugu\xEAs e ouvir as ora\xE7\xF5es em latim.",
+      "voiceUpdate": "Pode instalar ou mudar a voz a qualquer momento sem reinstalar o firmware. No instalador web, abra Bluetooth e procure \xABEnviar \xE1udio via Bluetooth\xBB. Escolha o conjunto de \xE1udio, o idioma e a voz. Prima \xABConectar e enviar\xBB, selecione o seu Smart Rosary e autorize o acesso no ecr\xE3 do dispositivo. Aguarde a confirma\xE7\xE3o.",
+      "voiceAction": "Instalar ou mudar a voz",
       "silent": "O C3 n\xE3o tem sa\xEDda de voz. A instala\xE7\xE3o USB ignora os dados de \xE1udio neste modelo.",
       "write": "Prima \xABConectar e enviar\xBB, selecione a porta s\xE9rie e ligue o dispositivo. Confirme o modelo e \xABInstall\xBB. \xABErase User Data\xBB apaga os dados. Use apenas numa instala\xE7\xE3o limpa ap\xF3s uma c\xF3pia de seguran\xE7a.",
       "finish": "Mantenha o cabo ligado at\xE9 concluir. Reinicie se necess\xE1rio, confirme o idioma e ligue a aplica\xE7\xE3o para acertar o rel\xF3gio. Se n\xE3o aparecer a porta, tente outro cabo ou porta USB.",
@@ -88,7 +106,10 @@
       "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Ordina la versione con custodia (1.8-EN) e batteria. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
       "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
       "language": "Scegli la lingua del dispositivo. Apri le intenzioni e scegli un pacchetto o singole voci, oppure lascia vuota la selezione. Verifica prima di scrivere.",
-      "voice": "Per la voce scegli Chatterbox o OmniVoice, poi verifica lingua audio e voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+      "voice": "Per ascoltare le preghiere devi installare una voce. Scegli Chatterbox o OmniVoice, poi la lingua dell\u2019audio e la voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+      "example": "La lingua dei menu e quella delle preghiere sono indipendenti. Puoi usare i menu in italiano e ascoltare le preghiere in latino.",
+      "voiceUpdate": "Puoi installare o cambiare la voce in qualsiasi momento senza reinstallare il firmware. Nel programma di installazione web apri Bluetooth, poi \xABCarica audio via Bluetooth\xBB. Scegli il set audio, la lingua e la voce. Premi \xABConnetti e carica\xBB, seleziona il tuo Smart Rosary e autorizza l\u2019accesso sullo schermo del dispositivo. Attendi la conferma.",
+      "voiceAction": "Installa o cambia voce",
       "silent": "Il C3 non ha uscita vocale. L\u2019installazione USB salta i dati audio su questo modello.",
       "write": "Premi \xABConnetti e carica\xBB, scegli la porta seriale e connettiti. Verifica il modello e conferma \xABInstall\xBB. \xABErase User Data\xBB elimina i dati. Usalo solo per un\u2019installazione pulita dopo il backup.",
       "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l\u2019app per regolare l\u2019ora. Se la porta non appare, prova un altro cavo o un\u2019altra porta USB.",
@@ -98,13 +119,15 @@
   function installation(language, id, name) {
     const t = instructions[language] ?? instructions.en;
     const rectangular = id.startsWith("esp32-s3-touch-amoled-1-8-");
+    const audio = id !== "esp32-c3-01";
     return {
       title: t.title,
+      voice: audio ? { example: t.example, update: t.voiceUpdate, action: t.voiceAction } : null,
       steps: [
         t.prepare,
         t.select + " " + name + ". " + (rectangular ? t.rect : t.round),
         t.language,
-        id === "esp32-c3-01" ? t.silent : t.voice,
+        audio ? t.voice + " " + t.example : t.silent,
         t.write,
         t.finish
       ],
@@ -275,9 +298,15 @@
     }
     grid.before(nav);
     select(location.hash.startsWith("#ota") ? "Bluetooth" : "USB");
+    document.getElementById("installation")?.addEventListener("click", (event) => {
+      if (event.target instanceof HTMLAnchorElement && event.target.hash === "#otaAudioBox") {
+        select("Bluetooth");
+      }
+    });
     addEventListener("hashchange", () => {
       if (["#usbBox", "#installation"].includes(location.hash)) select("USB");
       else if (location.hash.startsWith("#ota")) select("Bluetooth");
+      if (location.hash === "#otaAudioBox") document.getElementById("otaAudioBox")?.scrollIntoView();
     });
   }
   addEventListener("DOMContentLoaded", () => {
@@ -318,8 +347,15 @@
         li.textContent = step;
         return li;
       }));
-      guide.querySelector("p").textContent = info.update;
-      const link2 = guide.querySelector("a");
+      const update = guide.querySelector("p");
+      update.textContent = info.update;
+      if (info.voice) {
+        const audio = document.createElement("a");
+        audio.href = "#otaAudioBox";
+        audio.textContent = info.voice.action + " \u2193";
+        update.append(document.createElement("br"), info.voice.update, document.createElement("br"), audio);
+      }
+      const link2 = guide.querySelector(":scope > a");
       link2.textContent = (clockLabels[lang] ?? clockLabels.en) + " \u2197";
       const target = new URL(link2.href);
       target.searchParams.set("device", id);

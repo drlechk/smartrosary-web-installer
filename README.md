@@ -55,6 +55,8 @@ failed catalog load, and uploading through USB/current BLE/legacy BLE on hardwar
 
 ## Audio sets
 
+The [Bluetooth audio panel](https://drlechk.github.io/smartrosary-web-installer/#otaAudioBox) installs or replaces the voice independently of the menu language. The installation guide describes this for audio-capable models. Keep its steps aligned with the device manual.
+
 USB and Bluetooth audio pickers offer **Chatterbox** and **OmniVoice**. Switching
 sets preserves the language and speaker when available and synchronizes both
 pickers. USB regenerates its install manifest on either picker's selection change.

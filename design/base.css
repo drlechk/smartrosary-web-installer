@@ -234,6 +234,8 @@ html[data-site] .sr-status-line [role=status] {white-space:pre-wrap; font:inheri
   .sr-connected[data-view="landscape"] img {width:63px}
 }
 
+#otaAudioBox {scroll-margin-top:96px}
+.sr-install p a {padding:8px 0}
 .sr-install {margin:20px auto 0; border:1px solid var(--sr-line); border-radius:16px; padding:0 20px; color:var(--sr-ink); background:var(--sr-card); scroll-margin-top:96px; line-height:1.55; text-align:left}
 .sr-install summary {cursor:pointer; padding:16px 0; color:var(--sr-blue); font:700 17px/1.5 Manrope,sans-serif}
 .sr-install small {font-size:13px; font-weight:550; color:var(--sr-muted); margin-inline-start:16px}

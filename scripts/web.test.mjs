@@ -128,6 +128,16 @@ test('first installation defaults to portrait, with audio instructions only on S
       assert.equal(guide.steps.length,6);
       assert.ok(guide.steps[1].includes(model));
       assert.equal(guide.steps[3].includes('OmniVoice'),model!=='esp32-c3-01');
+      assert.equal(!!guide.voice,model!=='esp32-c3-01');
+      if(guide.voice){
+        assert.ok(guide.steps[3].includes(guide.voice.example));
+        assert.match(guide.voice.update,/Bluetooth/);
+        const copy=readFileSync('i18n/'+lang+'.js','utf8');
+        for(const key of ['audioTitle','connectUpload']){
+          const label=copy.match(new RegExp(key+': "([^"]+)"'))[1];
+          assert.ok(guide.voice.update.includes(label),lang+' '+label);
+        }
+      }
       assert.ok(guide.steps[4].includes('Erase User Data'));
     }
   }
