@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+  "version": "v1.73",
+  "releaseCommit": "61e24da",
+  "changes": [
+    {
+      "hash": "61e24da",
+      "text": "Firmware v1.73 unifies display handling for round and rectangular AMOLED models. Controls and stored data are unchanged."
+    }
+  ]
+},
+  {
   "version": "v1.72",
   "releaseCommit": "a828bf3",
   "changes": [
