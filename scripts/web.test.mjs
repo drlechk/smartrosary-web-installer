@@ -138,7 +138,9 @@ test('first installation defaults to portrait, with audio instructions only on S
           assert.ok(guide.voice.update.includes(label),lang+' '+label);
         }
       }
-      assert.ok(guide.steps[4].includes('Erase User Data'));
+      const labels = readFileSync('i18n/'+lang+'.js','utf8');
+      assert.ok(guide.steps[4].includes(labels.match(/usbEraseLabel: "([^"]+)"/)[1]));
+      assert.ok(guide.steps[4].includes(labels.match(/connectUpload: "([^"]+)"/)[1]));
     }
   }
   assert.equal(titles.size,7);

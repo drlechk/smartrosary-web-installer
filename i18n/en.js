@@ -3,6 +3,11 @@ window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   langLabel: "Language",
   title: "SmartRosary Installer",
+  usbMemory: "Storage",
+  usbEraseLabel: "Erase the entire device before flashing",
+  usbEraseHint: "Even without a full erase, selected data partitions will be overwritten.",
+  usbEraseWarning: "Warning! All data on the device will be permanently erased. This includes the firmware and all user data, including prayer history, settings and intentions. Back up your data before continuing.",
+  usbEraseAction: "Erase all and install",
   usbCaption: "Connect and flash",
   usbTitle: `Upload firmware ${FW_VERSION} via USB`,
   otaTitle: `Upload firmware ${FW_VERSION} via Bluetooth`,

@@ -602,7 +602,10 @@ import{e,_ as t,o as i,r,x as o,i as a,n as s,t as n,m as l,a as d,E as c,b as h
         <ew-list>
           <ew-list-item
             type="button"
-            @click=${()=>{this._manifest.new_install_prompt_erase?this._state="ASK_ERASE":this._startInstall(!0)}}
+            @click=${()=>{
+              // SmartRosary adaptation of ESP Web Tools 10.1.0. Only an explicit opt-in permits full erase.
+              this._startInstall(this._manifest.smartrosary_erase === true)
+            }}
           >
             ${Qt}
             <div slot="headline">${`Install ${this._manifest.name}`}</div>
@@ -787,7 +790,7 @@ import{e,_ as t,o as i,r,x as o,i as a,n as s,t as n,m as l,a as d,E as c,b as h
                 ${this._info.firmware}&nbsp;${this._info.version}.<br /><br />`:""}
           Do you want to ${r}
           ${this._manifest.name}&nbsp;${this._manifest.version}?
-          ${this._installErase?o`<br /><br />All data on the device will be erased.`:""}
+          ${this._installErase?o`<p role="alert"><strong>${this._manifest.smartrosary_warning || "All firmware and user data will be permanently erased."}</strong></p>`:""}
         </div>
         <div slot="actions">
           <ew-text-button
@@ -795,8 +798,8 @@ import{e,_ as t,o as i,r,x as o,i as a,n as s,t as n,m as l,a as d,E as c,b as h
           >
             Back
           </ew-text-button>
-          <ew-text-button @click=${this._confirmInstall}>
-            Install
+          <ew-text-button class=${this._installErase ? "danger" : ""} @click=${this._confirmInstall}>
+            ${this._installErase ? this._manifest.smartrosary_action || "Erase all and install" : "Install"}
           </ew-text-button>
         </div>
       `}return[e,t,!1]}_renderLogs(){let e;return e=o`

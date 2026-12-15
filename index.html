@@ -437,7 +437,7 @@
     <script src="intentions-nvs.js"></script>
     <script src="intentions-catalog.js"></script>
     <script src="audio-catalog.js"></script>
-    <script type="module" src="https://unpkg.com/esp-web-tools@10.1.0/dist/web/install-button.js"></script>
+    <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
     <link rel="stylesheet" href="design/base.css">
   <script defer src="design/site.js"></script>
 </head>
@@ -599,7 +599,18 @@
                 </p>
               </td>
             </tr>
-	          </table>
+            <tr>
+              <td><span id="usbMemory">Storage</span></td>
+              <td>
+                <label class="usb-erase" for="usbErase">
+                  <input id="usbErase" type="checkbox" autocomplete="off" aria-describedby="usbEraseHint">
+                  <span id="usbEraseLabel">Erase the entire device before flashing</span>
+                </label>
+                <p class="hint" id="usbEraseHint">Even without a full erase, selected data partitions will be overwritten.</p>
+                <p role="alert" id="usbEraseWarning" hidden>Warning! All firmware and user data on this device will be permanently erased. Back up your data first.</p>
+              </td>
+            </tr>
+          </table>
           <figure class="usb-visual">
             <div class="usb-device" aria-hidden="true">
               <div class="usb-case">
@@ -906,6 +917,7 @@
           if (hasMatchingBin) languageFileSelect.value = matchingLanguageBin;
         }
 
+        document.getElementById("usbErase").checked = false;
         const firmwareLanguageSelect = document.getElementById("language");
         if (firmwareLanguageSelect) {
           const hasMatchingLanguage = Array.from(firmwareLanguageSelect.options).some(option => option.value === currentLang);
@@ -919,6 +931,9 @@
         if (titleEl) titleEl.textContent = dict.title;
         const usbTitle = document.getElementById("usbTitle");
         if (usbTitle) usbTitle.textContent = dict.usbTitle;
+        for (const key of ['usbMemory','usbEraseLabel','usbEraseHint','usbEraseWarning']) {
+          if (t(key)) document.getElementById(key).textContent = t(key);
+        }
         const usbCaption = document.getElementById("usbCaption");
         if (usbCaption) usbCaption.textContent = dict.usbCaption || i18n.en.usbCaption || "Connect and flash";
         const otaTitle = document.getElementById("otaTitle");
@@ -1238,7 +1253,9 @@
         customElements.whenDefined("esp-web-install-button").then(() => {
           const btn     = document.querySelector("esp-web-install-button");
           const activateBtn = document.getElementById("usbInstallActivate");
-          if (activateBtn) activateBtn.disabled = false;
+          const erase = document.getElementById("usbErase");
+          const warning = document.getElementById("usbEraseWarning");
+          const hint = document.getElementById("usbEraseHint");
           const selHardware = document.getElementById("firmwareHardware");
           const selLang = document.getElementById("language");
           const selInt  = document.getElementById("intentions");
@@ -1263,6 +1280,10 @@
           }
 
           function buildManifest() {
+            const eraseAll = erase.checked === true;
+            warning.hidden = !eraseAll;
+            hint.hidden = eraseAll;
+            erase.setAttribute("aria-describedby", eraseAll ? warning.id : hint.id);
             if (btn._blobUrl) URL.revokeObjectURL(btn._blobUrl);
             if (btn._intentionsBlobUrl) URL.revokeObjectURL(btn._intentionsBlobUrl);
             btn._blobUrl = null;
@@ -1302,7 +1323,13 @@
               name:    `SmartRosary ${target.label} (${lang.name}${intent ? " / " + (intent.label || intent.id) : ""}${audio && target.audioOffset !== null ? " / " + audio.label + " audio" : ""})`,
               version: FW_VERSION,     // <-- uses single version variable
               funding_url: "",
+              // No Improv Serial. Our pinned dialog reads the explicit choice below.
+              // Keep the upstream prompt enabled as a fallback. False means automatic erase.
+              new_install_improv_wait_time: 0,
               new_install_prompt_erase: true,
+              smartrosary_erase: eraseAll,
+              smartrosary_warning: eraseAll ? warning.textContent : undefined,
+              smartrosary_action: eraseAll ? t('usbEraseAction') : undefined,
               builds: [
                 { name: target.label, chipFamily: target.chipFamily, improv: false, parts: absoluteParts(rawParts) }
               ]
@@ -1315,7 +1342,17 @@
             console.log("Using manifest blob URL:", blobUrl);
           }
 
-          selHardware?.addEventListener("change", buildManifest);
+          function resetErase() {
+            erase.checked = false;
+            buildManifest();
+          }
+          erase.checked = false;
+          erase.addEventListener("change", buildManifest);
+          selHardware.addEventListener("change", resetErase);
+          window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
+          document.addEventListener("closed", event => {
+            if (event.target.localName === "ewt-install-dialog") resetErase();
+          });
           selLang.addEventListener("change", buildManifest);
           selInt .addEventListener("change", buildManifest);
           document.addEventListener('audio-selection-change', buildManifest);

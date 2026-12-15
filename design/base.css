@@ -343,3 +343,19 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
   #usbBox .controls-table tr {margin:0 0 14px}
   #usbBox .controls-table td:first-child {padding-bottom:5px; text-align:left}
 }
+
+#usbBox #usbMemory {color:var(--sr-ink)}
+#usbBox .usb-erase {
+  display:flex; align-items:center; gap:10px; width:auto; min-height:44px;
+  margin:0; cursor:pointer; font-size:15px; line-height:1.4;
+}
+#usbErase {flex:none; width:18px; height:18px; margin:0; accent-color:#b42b20}
+#usbBox #usbEraseHint {margin-top:0}
+#usbEraseWarning {
+  margin:4px 0 0; padding:12px 14px; color:#842319; background:#fff0eb;
+  border-inline-start:4px solid #c63a27; border-radius:8px;
+  font-size:14px; line-height:1.55; font-weight:650;
+}
+html[data-sr-theme="dark"] #usbEraseWarning {
+  color:#ffddd3; background:#421f24; border-color:#ff8f78;
+}

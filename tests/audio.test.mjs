@@ -42,13 +42,15 @@ test('set changes preserve language and speaker and never fall back across sets'
 
 class Element extends EventTarget {
   constructor(value = '') { super(); this.value = value; this.options = []; }
+  setAttribute(name, value) { this[name] = value; }
   set innerHTML(value) { this.options = []; this.value = ''; }
   appendChild(option) { this.options.push(option); }
 }
 
 async function page() {
   const ids = ['audioFileSelect', 'audioLanguage', 'audioBackendBle', 'audioBackendUsb',
-    'audioVersionHint', 'audioUsbVersionHint', 'firmwareHardware', 'language', 'intentions', 'usbInstallActivate'];
+    'audioVersionHint', 'audioUsbVersionHint', 'firmwareHardware', 'language', 'intentions', 'usbInstallActivate',
+    'usbErase', 'usbEraseHint', 'usbEraseWarning'];
   const elements = Object.fromEntries(ids.map(id => [id, new Element()]));
   for (const id of ['audioBackendBle', 'audioBackendUsb']) {
     elements[id].options = ['chatterbox', 'omnivoice'].map(value => ({ value }));
@@ -74,6 +76,7 @@ async function page() {
     loadAudioManifest: async () => manifest, loadIntentionsCatalog: async () => null,
   });
   scope.window = scope;
+  scope.addEventListener = () => {};
   vm.runInContext(helper, scope);
   const start = html.indexOf('      function audioItems()');
   const end = html.indexOf('      async function loadIntentionsCatalog()', start);

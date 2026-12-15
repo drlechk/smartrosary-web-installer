@@ -93,7 +93,10 @@ function element(value = '') {
 }
 test('USB manifest uses one generated NVS image, correct hardware offset and revokes stale URLs', async () => {
   const elements = { firmwareHardware: element('c3'), language: element('pl'), intentions: element(),
-    audioLanguage: element(), usbInstallActivate: element() };
+    audioLanguage: element(), usbInstallActivate: element(),
+    usbErase: { ...element(), checked:true, setAttribute(key,value) { this[key]=value; } },
+    usbEraseHint: {id:'usbEraseHint'}, usbEraseWarning: {id:'usbEraseWarning', textContent:'All data will be lost.'} };
+  const handlers = {};
   const button = {};
   const blobs = new Map();
   const revoked = [];
@@ -106,8 +109,10 @@ test('USB manifest uses one generated NVS image, correct hardware offset and rev
   TestURL.revokeObjectURL = url => { revoked.push(url); blobs.delete(url); };
   const sandbox = vm.createContext({ Blob, URL: TestURL, console: { log() {} },
     customElements: { whenDefined: () => Promise.resolve() },
+    window: { addEventListener(type, handler) { handlers[type] = handler; } },
+    t: key => key === 'usbEraseAction' ? 'Erase all and install' : '',
     document: { baseURI: 'https://example.com/installer/', querySelector: () => button,
-      addEventListener() {},
+      addEventListener(type, handler) { handlers[type] = handler; },
       getElementById: id => elements[id] },
     FIRMWARE_TARGETS: { c3: target(0x2f0000), s3: target(0x7f0000) }, FW_VERSION: 'test',
     selectedIntentionsBundle: () => { if (selection instanceof Error) throw selection; return selection; },
@@ -120,12 +125,41 @@ test('USB manifest uses one generated NVS image, correct hardware offset and rev
   assert.equal(manifest.builds[0].parts.filter(part => part.path.startsWith('blob:')).length, 1);
   assert.deepEqual(new Uint8Array(await blobs.get(part.path).arrayBuffer()), selection.data);
   assert.equal(manifest.builds[0].parts[0].path, 'https://example.com/installer/firmware.bin');
+  const current = () => blobs.get(button.manifest).text().then(JSON.parse);
+  assert.equal(manifest.smartrosary_erase, false);
+  assert.equal(manifest.new_install_prompt_erase, true);
+  assert.equal(manifest.new_install_improv_wait_time, 0);
+  assert.equal(elements.usbErase.checked, false);
+  assert.equal(elements.usbEraseWarning.hidden, true);
+  const checkErase = () => {
+    elements.usbErase.checked = true;
+    elements.usbErase.listeners.change();
+  };
+  checkErase();
+  const destructive = await current();
+  assert.equal(destructive.smartrosary_erase, true);
+  assert.equal(destructive.smartrosary_warning, elements.usbEraseWarning.textContent);
+  assert.equal(destructive.smartrosary_action, 'Erase all and install');
+  assert.equal(elements.usbEraseWarning.hidden, false);
+  assert.equal(elements.usbErase['aria-describedby'], 'usbEraseWarning');
+  elements.usbErase.checked = false;
+  elements.usbErase.listeners.change();
+  assert.equal((await current()).smartrosary_erase, false);
+  assert.equal(elements.usbEraseWarning.hidden, true);
+  checkErase();
+  handlers.closed({target:{localName:'ewt-install-dialog'}});
+  assert.equal((await current()).smartrosary_erase, false);
+  checkErase();
+  handlers.pageshow({persisted:true});
+  assert.equal((await current()).smartrosary_erase, false);
+  checkErase();
   const oldManifest = button.manifest;
   elements.firmwareHardware.value = 's3';
   elements.firmwareHardware.listeners.change();
   assert.ok(revoked.includes(part.path));
   assert.ok(revoked.includes(oldManifest));
   const s3 = JSON.parse(await blobs.get(button.manifest).text());
+  assert.equal(s3.smartrosary_erase, false);
   assert.ok(s3.builds[0].parts.some(part => part.offset === 0x7f0000));
   selection = new Error('intentionsTooLarge');
   elements.intentions.listeners.change();

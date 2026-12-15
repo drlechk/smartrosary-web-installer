@@ -3,6 +3,11 @@ window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 window.SmartRosaryLocales.pt = (FW_VERSION, LANG_VERSION) => ({
   langLabel: "Idioma",
   title: "Instalador SmartRosary",
+  usbMemory: "Memória",
+  usbEraseLabel: "Apagar toda a memória antes de instalar",
+  usbEraseHint: "Mesmo sem apagar toda a memória, as áreas selecionadas serão substituídas.",
+  usbEraseWarning: "Atenção! Todos os dados do dispositivo serão apagados de forma permanente, incluindo o firmware e todos os dados do utilizador, como o histórico de oração, as definições e as intenções. Faça uma cópia de segurança antes de continuar.",
+  usbEraseAction: "Apagar tudo e instalar",
   usbCaption: "Ligar e instalar o firmware",
   usbTitle: `Enviar firmware ${FW_VERSION} via USB`,
   otaTitle: `Enviar firmware ${FW_VERSION} via Bluetooth`,

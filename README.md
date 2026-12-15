@@ -17,6 +17,12 @@ updates then use the C3 image. Recognized S3 hardware keeps its specific image;
 audio uploads still require a recognized S3 AMOLED ID and its audio characteristic.
 The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait build. Check the board and orientation before flashing. Use `?device=<firmware-id>#installation` for the expanded installation guide or `#otaFwBox` for Bluetooth. Only listed USB targets can be selected by a link. The USB selection never replaces Bluetooth identification.
 
+## USB storage
+
+Full erase is off by default. Checking it shows a warning and changes the final installation button. Confirming a full erase deletes the firmware and all user data, including history, settings and intentions. Back up the device first. Even without a full erase, installation writes the selected partitions.
+
+The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the boolean `smartrosary_erase` in the generated manifest for the non-Improv USB flow. Keep `new_install_prompt_erase` true as a fallback for upstream clients. Setting that flag to false can trigger automatic erase. When updating ESP Web Tools, verify both choices and cancellation before publishing.
+
 ## Intentions selection
 
 Both USB and Bluetooth offer checkboxes for multiple packages and single

@@ -3,6 +3,11 @@ window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   langLabel: "Język",
   title: "SmartRosary Instalator",
+  usbMemory: "Pamięć",
+  usbEraseLabel: "Wyczyść całą pamięć przed instalacją",
+  usbEraseHint: "Nawet bez pełnego kasowania wybrane obszary pamięci zostaną nadpisane.",
+  usbEraseWarning: "Uwaga! Wszystkie dane na urządzeniu zostaną trwale usunięte. Dotyczy to oprogramowania i wszystkich danych użytkownika, w tym historii modlitwy, ustawień i intencji. Najpierw wykonaj kopię zapasową.",
+  usbEraseAction: "Usuń wszystko i zainstaluj",
   usbCaption: "Podłącz i wgraj oprogramowanie",
   usbTitle: `Wgraj firmware ${FW_VERSION} przez USB`,
   otaTitle: `Wgraj firmware ${FW_VERSION} przez Bluetooth`,

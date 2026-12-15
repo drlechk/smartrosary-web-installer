@@ -7,7 +7,7 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 The decorative device view comes from the SmartRosary mockup and its Fátima wallpaper. The USB illustration uses the [portrait screen](https://github.com/drlechk/smartrosary-howto/blob/main/howto/screens/de/portrait/rosary.webp) and adapts the charging lesson’s case and cable from SmartRosary How-to.
 
-- [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.1.0 via unpkg provides the USB install button. The existing ESP dialog and vendor chunks include components from that project. NoSleep is loaded on demand from the existing CDN.
+- [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.1.0 is served locally under its [Apache 2.0 license](vendor/esp-web-tools/LICENSE). The SmartRosary adaptation of the installation dialog reads the explicit USB erase choice and shows a localized data-loss warning and confirmation. The existing ESP dialog and vendor chunks include components from that project. NoSleep is loaded on demand from the existing CDN.
 - Python, littlefs-python 0.18.0, FFmpeg and ffprobe build and inspect packages. See [requirements](https://github.com/drlechk/smartrosary-web-installer/blob/main/scripts/requirements-build.txt).
 - [The vendored NVS codec](https://github.com/drlechk/smartrosary-web-installer/blob/main/scripts/vendor/README.md) retains its separate PolyForm license. Pinned language, audio and intention checkouts and firmware binaries retain their own licenses.
 

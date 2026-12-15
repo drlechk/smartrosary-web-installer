@@ -12,7 +12,7 @@ const instructions = {
     "voiceUpdate": "You can install a missing voice or replace it at any time without reinstalling the firmware. In the web installer, open Bluetooth, then “Upload audio via Bluetooth”. Choose the audio set, language and voice. Click “Connect & Upload”, select your Smart Rosary and approve the transfer on its display. Wait for confirmation.",
     "voiceAction": "Install or change a voice",
     "silent": "The C3 has no speech output. USB installation skips audio on this model.",
-    "write": "Click Connect & Upload, choose the board’s serial port and connect. Check the model again and confirm Install. Erase User Data deletes stored data. Only select it for an intentional clean install after backup.",
+    "write": "Select “Erase the entire device before flashing” only for a clean install after a backup. This deletes all device data, including prayer history, settings and intentions. Click Connect & Upload, choose the serial port and check the model and erase option before confirming.",
     "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
     "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display."
   },
@@ -28,7 +28,7 @@ const instructions = {
     "voiceUpdate": "Du kannst eine Stimme jederzeit nachinstallieren oder wechseln. Die Firmware musst du dafür nicht neu installieren. Öffne im Web-Installer unter „Bluetooth“ den Bereich „Audio per Bluetooth hochladen“. Wähle Audioset, Sprache und Stimme. Klicke auf „Verbinden & Hochladen“, wähle deinen Smart Rosary und bestätige den Zugriff auf dem Gerät. Warte auf die Erfolgsmeldung.",
     "voiceAction": "Stimme installieren oder wechseln",
     "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation überspringt bei diesem Modell die Audiodaten.",
-    "write": "Klicke auf „Verbinden & Hochladen“, wähle den seriellen Anschluss des Geräts und verbinde es. Prüfe das Modell erneut und bestätige „Install“. „Erase User Data“ löscht gespeicherte Daten. Wähle das nur für eine bewusst vollständige Neuinstallation nach der Sicherung.",
+    "write": "Aktiviere „Vor dem Flashen vollständig löschen“ nur für eine Neuinstallation nach der Datensicherung. Dadurch gehen alle Daten auf dem Gerät verloren, auch der Gebetsverlauf, die Einstellungen und die Intentionen. Klicke auf „Verbinden & Hochladen“, wähle den seriellen Anschluss und prüfe Modell und Löschoption vor der Bestätigung.",
     "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Gerät bei Bedarf neu, prüfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
     "update": "Bluetooth ist für bereits installierte Geräte gedacht. Wähle das gewünschte Update, dann den passenden Smart Rosary und bestätige den Zugriff auf seinem Display."
   },
@@ -44,7 +44,7 @@ const instructions = {
     "voiceUpdate": "Głos możesz doinstalować lub zmienić w dowolnej chwili bez ponownej instalacji oprogramowania. W instalatorze internetowym wybierz Bluetooth i przejdź do sekcji „Wgraj audio przez Bluetooth”. Wybierz zestaw nagrań, język i głos. Kliknij „Połącz i wgraj”, wybierz swój Smart Rosary i zezwól na dostęp na ekranie urządzenia. Poczekaj na potwierdzenie.",
     "voiceAction": "Zainstaluj lub zmień głos",
     "silent": "C3 nie obsługuje mowy. Instalator USB pomija nagrania dla tego modelu.",
-    "write": "Kliknij „Połącz i wgraj”, wybierz port szeregowy urządzenia i połącz się. Sprawdź model i potwierdź „Install”. „Erase User Data” usuwa dane. Zaznacz tę opcję tylko przy celowej czystej instalacji po wykonaniu kopii.",
+    "write": "Wybierz „Wyczyść całą pamięć przed instalacją” tylko przy czystej instalacji po wykonaniu kopii zapasowej. Utracisz wszystkie dane urządzenia, w tym historię modlitwy, ustawienia i intencje. Kliknij „Połącz i wgraj”, wybierz port szeregowy i przed potwierdzeniem sprawdź model i opcję kasowania.",
     "finish": "Nie odłączaj kabla do zakończenia instalacji. W razie potrzeby uruchom urządzenie ponownie. Sprawdź język i połącz aplikację, aby ustawić zegar. Jeśli nie ma portu, wypróbuj inny kabel lub port USB.",
     "update": "Bluetooth służy do aktualizacji po instalacji. Wybierz aktualizację i właściwy Smart Rosary, a następnie zezwól na dostęp na ekranie urządzenia."
   },
@@ -60,7 +60,7 @@ const instructions = {
     "voiceUpdate": "Vous pouvez installer ou remplacer une voix à tout moment sans réinstaller le micrologiciel. Dans l’installateur web, ouvrez Bluetooth, puis « Téléverser l’audio via Bluetooth ». Choisissez le jeu audio, la langue et la voix. Cliquez sur « Connecter et téléverser », sélectionnez votre Smart Rosary et autorisez le transfert sur son écran. Attendez la confirmation.",
     "voiceAction": "Installer ou changer de voix",
     "silent": "Le C3 ne propose pas de synthèse vocale. L’installation USB ignore les données audio de ce modèle.",
-    "write": "Cliquez sur « Connecter et téléverser », choisissez le port série de la carte et connectez-vous. Vérifiez le modèle et confirmez « Install ». « Erase User Data » efface les données. Réservez cette option à une installation à neuf après sauvegarde.",
+    "write": "Cochez « Tout effacer avant l’installation » uniquement pour une installation à neuf après sauvegarde. Toutes les données seront perdues, y compris l’historique de prière, les réglages et les intentions. Cliquez sur « Connecter et téléverser », choisissez le port série et vérifiez le modèle et l’option d’effacement avant de confirmer.",
     "finish": "Laissez le câble branché jusqu’à la fin. Redémarrez si nécessaire, vérifiez la langue et connectez l’application pour régler l’heure. Si le port manque, essayez un autre câble ou port USB.",
     "update": "Bluetooth sert aux mises à jour après installation. Choisissez la mise à jour et le bon Smart Rosary, puis autorisez l’accès sur son écran."
   },
@@ -76,7 +76,7 @@ const instructions = {
     "voiceUpdate": "Puedes instalar o cambiar la voz en cualquier momento sin reinstalar el firmware. En el instalador web, abre Bluetooth y busca «Subir audio por Bluetooth». Elige el conjunto de audio, el idioma y la voz. Pulsa «Conectar y subir», selecciona tu Smart Rosary y autoriza el acceso en la pantalla del dispositivo. Espera la confirmación.",
     "voiceAction": "Instalar o cambiar la voz",
     "silent": "El C3 no tiene salida de voz. La instalación USB omite los datos de audio en este modelo.",
-    "write": "Pulsa «Conectar y subir», selecciona el puerto serie y conéctate. Verifica el modelo y confirma «Install». «Erase User Data» borra los datos. Úsalo solo para una instalación limpia tras guardar una copia.",
+    "write": "Marca «Borrar toda la memoria antes de instalar» solo para una instalación limpia tras hacer una copia de seguridad. Se perderán todos los datos, incluidos el historial de oración, los ajustes y las intenciones. Pulsa «Conectar y subir», elige el puerto serie y comprueba el modelo y la opción de borrado antes de confirmar.",
     "finish": "Mantén el cable conectado hasta que termine la instalación. Reinicia si hace falta, comprueba el idioma y conecta la aplicación para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
     "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualización y el Smart Rosary correcto y autoriza el acceso en la pantalla."
   },
@@ -92,7 +92,7 @@ const instructions = {
     "voiceUpdate": "Pode instalar ou mudar a voz a qualquer momento sem reinstalar o firmware. No instalador web, abra Bluetooth e procure «Enviar áudio via Bluetooth». Escolha o conjunto de áudio, o idioma e a voz. Prima «Conectar e enviar», selecione o seu Smart Rosary e autorize o acesso no ecrã do dispositivo. Aguarde a confirmação.",
     "voiceAction": "Instalar ou mudar a voz",
     "silent": "O C3 não tem saída de voz. A instalação USB ignora os dados de áudio neste modelo.",
-    "write": "Prima «Conectar e enviar», selecione a porta série e ligue o dispositivo. Confirme o modelo e «Install». «Erase User Data» apaga os dados. Use apenas numa instalação limpa após uma cópia de segurança.",
+    "write": "Selecione «Apagar toda a memória antes de instalar» apenas para uma instalação de raiz após uma cópia de segurança. Todos os dados serão perdidos, incluindo o histórico de oração, as definições e as intenções. Prima «Conectar e enviar», escolha a porta série e verifique o modelo e a opção de apagar antes de confirmar.",
     "finish": "Mantenha o cabo ligado até concluir. Reinicie se necessário, confirme o idioma e ligue a aplicação para acertar o relógio. Se não aparecer a porta, tente outro cabo ou porta USB.",
     "update": "O Bluetooth permite atualizar um dispositivo já instalado. Selecione a atualização e o Smart Rosary correto e autorize o acesso no ecrã."
   },
@@ -108,7 +108,7 @@ const instructions = {
     "voiceUpdate": "Puoi installare o cambiare la voce in qualsiasi momento senza reinstallare il firmware. Nel programma di installazione web apri Bluetooth, poi «Carica audio via Bluetooth». Scegli il set audio, la lingua e la voce. Premi «Connetti e carica», seleziona il tuo Smart Rosary e autorizza l’accesso sullo schermo del dispositivo. Attendi la conferma.",
     "voiceAction": "Installa o cambia voce",
     "silent": "Il C3 non ha uscita vocale. L’installazione USB salta i dati audio su questo modello.",
-    "write": "Premi «Connetti e carica», scegli la porta seriale e connettiti. Verifica il modello e conferma «Install». «Erase User Data» elimina i dati. Usalo solo per un’installazione pulita dopo il backup.",
+    "write": "Seleziona «Cancella tutta la memoria prima di installare» solo per un’installazione pulita dopo il backup. Perderai tutti i dati, compresi la cronologia delle preghiere, le impostazioni e le intenzioni. Premi «Connetti e carica», scegli la porta seriale e verifica il modello e l’opzione di cancellazione prima di confermare.",
     "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l’app per regolare l’ora. Se la porta non appare, prova un altro cavo o un’altra porta USB.",
     "update": "Bluetooth serve per aggiornare un dispositivo già configurato. Scegli l’aggiornamento e lo Smart Rosary corretto, poi autorizza l’accesso sullo schermo."
   }
