@@ -600,6 +600,15 @@
               </td>
             </tr>
 	          </table>
+          <figure class="usb-visual">
+            <div class="usb-device" aria-hidden="true">
+              <div class="usb-case">
+                <img src="design/rosary-usb.webp" alt="" width="368" height="448">
+              </div>
+              <div class="usb-cable"><span class="usb-plug"></span></div>
+            </div>
+            <figcaption id="usbCaption">Connect and flash</figcaption>
+          </figure>
 	        </div>
         <p align="center">
           <esp-web-install-button>
@@ -910,6 +919,8 @@
         if (titleEl) titleEl.textContent = dict.title;
         const usbTitle = document.getElementById("usbTitle");
         if (usbTitle) usbTitle.textContent = dict.usbTitle;
+        const usbCaption = document.getElementById("usbCaption");
+        if (usbCaption) usbCaption.textContent = dict.usbCaption || i18n.en.usbCaption || "Connect and flash";
         const otaTitle = document.getElementById("otaTitle");
         if (otaTitle) otaTitle.textContent = dict.otaTitle;
         const langTitle = document.getElementById("langTitle");

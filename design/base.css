@@ -263,3 +263,83 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
   .sr-install {padding-inline:15px; font-size:15px}
   html[data-site] #usbBox select {width:100%; min-width:0; text-overflow:ellipsis}
 }
+
+/* USB installation form and portrait device */
+#usbBox .controls-container {
+  display:grid; grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);
+  align-items:center; gap:clamp(24px,4vw,60px);
+}
+#usbBox .controls-table {margin:0; min-width:0}
+#usbBox .controls-table td {padding:6px 0}
+#usbBox td:first-child {
+  width:28%; padding:16px 16px 6px 0; text-align:right; overflow-wrap:anywhere;
+  font-size:15px; font-weight:700;
+}
+#usbBox td:first-child label {width:auto; margin:0}
+#usbBox #intentionsLabel {color:var(--sr-ink)}
+#usbBox #audioBackendUsb {margin-bottom:0}
+#usbBox .hint {text-align:left}
+#usbBox [data-audio-preview-link] {display:inline-block}
+#usbBox .intentions-disclosure summary {border-radius:8px; align-items:center}
+/* Static portrait view from the Quick Start charging lesson, without callouts. */
+.usb-visual {
+  --case-width:min(67.7%,221px);
+  margin:0 -24px 0 0; color:var(--sr-muted); font:600 15px/1.5 Manrope,sans-serif;
+}
+.usb-visual figcaption {width:var(--case-width); text-align:center; text-wrap:balance}
+.usb-device {position:relative; margin-bottom:16px}
+.usb-case {
+  position:relative; width:var(--case-width); aspect-ratio:.836;
+  border-radius:17.2% / 14.4%;
+  background:linear-gradient(to right,transparent 93%,#10101366 94%,#fff1 97%,#08090c99),
+    linear-gradient(#17191e,#777d86 6%,#474c54 17%,#2f3238 48%,#43464b 80%,#17181d 96%,#090a0d);
+  box-shadow:inset 0 0 0 1px #12151a99,0 1px 3px #02061745,0 9px 16px #0f172a30;
+}
+.usb-case::before {
+  content:""; position:absolute; inset:0 6.2% 0 0; border-radius:inherit;
+  background:linear-gradient(145deg,#676b72,#292c31 14%,#101115 52%,#282a30 75%,#111316);
+  box-shadow:inset 0 1px 2px #ffffff61,inset 0 -2px 3px #050608ac,0 0 3px #000b;
+}
+.usb-case::after {
+  content:""; position:absolute; right:1.6%; top:20%; bottom:20%; width:3%;
+  background:linear-gradient(to right,#1a1b20,#53565d 38%,#36383e 87%,#15161b);
+  mask-image:linear-gradient(#000 16%, transparent 16% 84%,#000 84%);
+}
+.usb-case img {
+  position:absolute; left:3.8%; top:6.17%; width:86.2%; height:auto; border-radius:14.5% / 11.9%;
+  box-shadow:0 0 0 2px #060709,0 1px 1px 3px #ffffff32;
+}
+.usb-cable {
+  position:absolute; left:calc(var(--case-width)*.957); right:0; top:47.8%; height:4.4%;
+}
+.usb-cable::before {
+  content:""; position:absolute; inset:0;
+  background:repeating-linear-gradient(58deg,#ffffff0a 0 1px,transparent 1px 3px),
+    repeating-linear-gradient(-58deg,#0003 0 1px,transparent 1px 3px),
+    linear-gradient(#08090b,#373b42 28%,#191b20 54%,#050608 87%,#25272c);
+  box-shadow:inset 0 1px 1px #ffffff38,inset 0 -1px 1px #0008;
+}
+.usb-plug {
+  position:absolute; left:0; top:50%; transform:translateY(-50%);
+  height:395%; aspect-ratio:185/174; border:1px solid #06070a; border-radius:5% 20% 20% 5%;
+  background:linear-gradient(-90deg,#ffffff10,transparent 18% 90%,#050608 91%,#25262a 94%,#101114),
+    linear-gradient(#131419,#41454c 15%,#282a30 34%,#18191d 65%,#0b0c10 90%,#23252b);
+  box-shadow:inset 0 1px 1px #ffffff36,inset 1px 0 2px #ffffff12,0 2px 4px #0003;
+}
+.usb-plug::after {
+  content:""; position:absolute; left:100%; top:31%; height:38%; width:44%; border-radius:0 30% 30% 0;
+  background:repeating-linear-gradient(90deg,transparent 0 18%,#05060899 18% 23%),
+    linear-gradient(#15161a,#42464d 25%,#181a1d 60%,#08090c);
+}
+@media(max-width:940px) {
+  #usbBox .controls-container {grid-template-columns:minmax(0,1fr); gap:16px}
+  .usb-visual {margin:0; display:flex; align-items:center; justify-content:center; gap:16px}
+  .usb-device {width:min(38%,168px); margin:0}
+  .usb-cable::before {mask-image:linear-gradient(to right,#000 76%,transparent)}
+  .usb-visual figcaption {width:auto; max-width:16ch; text-align:left}
+}
+@media(max-width:800px) {
+  #usbBox .controls-table :is(td,tr,tbody) {display:block; width:100%; padding:0}
+  #usbBox .controls-table tr {margin:0 0 14px}
+  #usbBox .controls-table td:first-child {padding-bottom:5px; text-align:left}
+}

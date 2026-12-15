@@ -5,7 +5,7 @@ The [SmartRosary Noncommercial Attribution License 1.0](LICENSE) permits noncomm
 
 ## Components and external services
 
-The decorative device view comes from the SmartRosary mockup and its Fátima wallpaper.
+The decorative device view comes from the SmartRosary mockup and its Fátima wallpaper. The USB illustration uses the [portrait screen](https://github.com/drlechk/smartrosary-howto/blob/main/howto/screens/de/portrait/rosary.webp) and adapts the charging lesson’s case and cable from SmartRosary How-to.
 
 - [ESP Web Tools](https://github.com/esphome/esp-web-tools) 10.1.0 via unpkg provides the USB install button. The existing ESP dialog and vendor chunks include components from that project. NoSleep is loaded on demand from the existing CDN.
 - Python, littlefs-python 0.18.0, FFmpeg and ffprobe build and inspect packages. See [requirements](https://github.com/drlechk/smartrosary-web-installer/blob/main/scripts/requirements-build.txt).

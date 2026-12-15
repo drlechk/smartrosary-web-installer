@@ -3,6 +3,7 @@ window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   langLabel: "Język",
   title: "SmartRosary Instalator",
+  usbCaption: "Podłącz i wgraj oprogramowanie",
   usbTitle: `Wgraj firmware ${FW_VERSION} przez USB`,
   otaTitle: `Wgraj firmware ${FW_VERSION} przez Bluetooth`,
   langTitle: `Wgraj język${LANG_VERSION} przez Bluetooth`,
