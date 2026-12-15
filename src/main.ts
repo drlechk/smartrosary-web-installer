@@ -1,5 +1,4 @@
 import { installation } from './installation';
-import './device-preview';
 import './browser-hint';
 import './language-links';
 import { enableTheme } from './theme';

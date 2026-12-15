@@ -92,26 +92,11 @@ test('device feedback follows the last content card outside the sticky header', 
   assert.match(html.slice(feedback),/role="status"/);
 });
 
-test('Waveshare preview follows firmware orientation and clears stale hardware', async () => {
-  const {buildSync} = await import('esbuild');
-  const code = buildSync({entryPoints:['src/device-preview.ts'],bundle:true,write:false}).outputFiles[0].text;
-  const screen={removeAttribute(name){delete this[name]}};
-  const link={dataset:{},href:'https://example.test/guide',querySelector:()=>screen};
-  let publish;
-  new Script(code).runInNewContext({URL,document:{querySelector:()=>link,documentElement:{lang:'pl'},
-    addEventListener(name,fn){assert.equal(name,'sr-hardware');publish=detail=>fn({detail})}}});
-  for (const shape of ['portrait','landscape']) {
-    const id='esp32-s3-touch-amoled-1-8-'+shape;
-    publish(id);
-    assert.equal(link.hidden,false);
-    assert.equal(new URL(link.href).searchParams.get('device'),id);
-    assert.equal(new URL(link.href).searchParams.get('lang'),'pl');
-    assert.equal(screen.src,'design/rosary-'+shape+'.webp');
-    assert.ok(existsSync('dist/'+screen.src));
-    publish(shape==='portrait'?'esp32-c3-01':null);
-    assert.equal(link.hidden,true);
-    assert.equal(screen.src,undefined);
-  }
+test('the Marian emblem stays independent of hardware and orientation', () => {
+  const page = readFileSync('dist/index.html','utf8');
+  assert.match(page, /class="sr-mini"[^]*?class="sr-marian" src="favicon.svg"/);
+  assert.doesNotMatch(page, /class="sr-connected"/);
+  assert.doesNotMatch(readFileSync('dist/design/site.js','utf8'), /sr-connected/);
 });
 
 test('first installation defaults to portrait, with audio instructions only on S3', async () => {
@@ -144,4 +129,19 @@ test('first installation defaults to portrait, with audio instructions only on S
     }
   }
   assert.equal(titles.size,7);
+});
+
+test('Bluetooth warns about replacing the full set and offers single images', () => {
+  const panel = readFileSync('dist/index.html','utf8').split('id="otaWallpaperBox"')[1].split('id="usbBox"')[0];
+  assert.match(panel, /id="wallpaperWarning" data-wp="wallpaperPackHint"/);
+  assert.match(panel, /aria-describedby="wallpaperWarning"/);
+  assert.ok(panel.includes('https://drlechk.github.io/smartrosary-dashboard/#wpTitle'));
+  assert.ok(panel.includes('https://drlechk.github.io/smartrosary/app.html'));
+  for (const lang of ['en','pl','de','es','fr','pt','it']) {
+    const window = {};
+    new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
+    const strings = window.SmartRosaryLocales[lang]('1.75','1');
+    assert.match(strings.wallpaperPackHint, /Bluetooth/);
+    for (const [,key] of panel.matchAll(/data-wp="([^"]+)"/g)) assert.ok(strings[key],lang+' '+key);
+  }
 });

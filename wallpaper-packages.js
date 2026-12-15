@@ -179,7 +179,7 @@ const WallpaperPackages = (() => {
       await preview(ble);
       const items = await byId('previewBle').job;
       const label = ble.selectedOptions[0].textContent;
-      if (!confirm(label+' · '+FIRMWARE_TARGETS[detected].label+'\n\n'+t('wallpaperPackHint'))) {
+      if (!confirm(label+' · '+FIRMWARE_TARGETS[detected].label+'\n\n'+t('wallpaperPackHint')+' '+t('wallpaperPackRestart'))) {
         window.GlobalUI?.setStatus(t('statusReady'));
         return;
       }
