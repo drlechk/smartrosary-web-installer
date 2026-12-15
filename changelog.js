@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+  "version": "v1.74",
+  "releaseCommit": "8ab0a9e",
+  "changes": [
+    {
+      "hash": "8ab0a9e",
+      "text": "Firmware v1.74 keeps the wallpaper visible while you download it. The dashboard checks each block and requests missing or damaged blocks again."
+    }
+  ]
+},
+  {
   "version": "v1.73",
   "releaseCommit": "61e24da",
   "changes": [

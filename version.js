@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.73";
+window.SMARTROSARY_VERSION = "v1.74";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Firmware v1.73 unifies display handling for round and rectangular AMOLED models. Controls and stored data are unchanged.",
-  "de": "Firmware v1.73 vereinheitlicht die Displaysteuerung für runde und rechteckige AMOLED-Modelle. Bedienung und gespeicherte Daten bleiben unverändert.",
-  "pl": "Firmware v1.73 ujednolica obsługę okrągłych i prostokątnych wyświetlaczy AMOLED. Sposób korzystania z urządzenia i zapisane dane pozostają bez zmian.",
-  "fr": "Le firmware v1.73 harmonise la gestion des écrans AMOLED ronds et rectangulaires. Les commandes et les données enregistrées restent inchangées.",
-  "es": "El firmware v1.73 unifica la gestión de las pantallas AMOLED redondas y rectangulares. Los controles y los datos guardados no cambian.",
-  "it": "Il firmware v1.73 uniforma la gestione degli schermi AMOLED rotondi e rettangolari. I comandi e i dati salvati restano invariati.",
-  "pt": "O firmware v1.73 unifica a gestão dos ecrãs AMOLED redondos e retangulares. Os controlos e os dados guardados permanecem inalterados."
+  "en": "Firmware v1.74 keeps the wallpaper visible while you download it. The dashboard checks each block and requests missing or damaged blocks again.",
+  "de": "Mit Firmware v1.74 bleibt das Hintergrundbild beim Herunterladen sichtbar. Das Dashboard prüft jeden Block und fordert fehlende oder beschädigte Blöcke erneut an.",
+  "pl": "W wersji v1.74 tapeta pozostaje widoczna podczas pobierania. Panel sprawdza każdy blok i ponownie pobiera brakujące lub uszkodzone bloki.",
+  "fr": "Avec le firmware v1.74, le fond d’écran reste visible pendant le téléchargement. Le tableau de bord vérifie chaque bloc et redemande les blocs manquants ou endommagés.",
+  "es": "Con el firmware v1.74, el fondo de pantalla permanece visible durante la descarga. El panel verifica cada bloque y vuelve a solicitar los que faltan o están dañados.",
+  "it": "Con il firmware v1.74 lo sfondo resta visibile durante il download. Il pannello verifica ogni blocco e richiede di nuovo quelli mancanti o danneggiati.",
+  "pt": "Com o firmware v1.74, a imagem de fundo continua visível durante a transferência. O painel verifica cada bloco e volta a pedir os blocos em falta ou danificados."
 };
