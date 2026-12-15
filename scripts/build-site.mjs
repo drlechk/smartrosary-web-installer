@@ -130,6 +130,7 @@ try {
     format: 'smartrosary-intentions-manifest-v1', version: '1.0', items,
   });
 
+  run(process.env.PYTHON || "python3", [path.join(root, "scripts/wallpaper-packages.py"), site]);
   run(process.env.PYTHON || 'python3', [path.join(root, 'scripts/build-audio.py'),
     '--source', sources['smartrosary-audio'], '--output', site]);
   writeJson(path.join(site, 'content-sources.json'), provenance);

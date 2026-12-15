@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.pt = (FW_VERSION, LANG_VERSION) => ({
+  wallpaperPackage: "Pacote de fundos",
+  paintedPackage: "Pinturas (predefinido)",
+  graphicPackage: "Ilustrações",
+  divineMercyImage: "Divina Misericórdia",
+  wallpaperUsbWarning: "A instalação por USB substitui todos os fundos guardados.",
+  wallpaperPackHint: "Substitui os fundos de fábrica e reinicia após a quinta imagem. Mantém os fundos pessoais.",
+  wallpaperPackRequires: "Requer firmware v1.75 ou superior.",
+  installWallpaperPack: "Instalar pacote",
+  wallpaperPackDone: "Os cinco fundos foram transferidos.",
+  wallpaperPackFailed: "Pacote indisponível. Tenta novamente.",
+  wallpaperPackFull: "Espaço insuficiente. Guarda as imagens e liberta espaço.",
   langLabel: "Idioma",
   title: "Instalador SmartRosary",
   usbMemory: "Memória",

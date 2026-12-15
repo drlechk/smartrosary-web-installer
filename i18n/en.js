@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
+  wallpaperPackage: "Wallpaper package",
+  paintedPackage: "Painted (default)",
+  graphicPackage: "Graphic",
+  divineMercyImage: "Divine Mercy",
+  wallpaperUsbWarning: "USB replaces all stored wallpapers.",
+  wallpaperPackHint: "Replaces the factory images and restarts after the fifth image. Personal wallpapers are kept.",
+  wallpaperPackRequires: "Requires firmware v1.75 or later.",
+  installWallpaperPack: "Install package",
+  wallpaperPackDone: "All five wallpapers transferred.",
+  wallpaperPackFailed: "Package unavailable. Please try again.",
+  wallpaperPackFull: "Not enough space. Back up your images and free some storage.",
   langLabel: "Language",
   title: "SmartRosary Installer",
   usbMemory: "Storage",

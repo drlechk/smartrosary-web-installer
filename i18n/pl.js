@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
+  wallpaperPackage: "Pakiet tapet",
+  paintedPackage: "Malarskie (domyślne)",
+  graphicPackage: "Graficzne",
+  divineMercyImage: "Jezus Miłosierny",
+  wallpaperUsbWarning: "Instalacja przez USB zastępuje wszystkie tapety.",
+  wallpaperPackHint: "Zastępuje tapety fabryczne i uruchamia urządzenie ponownie po piątym obrazie. Własne tapety pozostają.",
+  wallpaperPackRequires: "Wymaga wersji v1.75 lub nowszej.",
+  installWallpaperPack: "Zainstaluj pakiet",
+  wallpaperPackDone: "Przesłano pięć tapet.",
+  wallpaperPackFailed: "Nie udało się wczytać pakietu. Spróbuj ponownie.",
+  wallpaperPackFull: "Brak miejsca. Zapisz kopię tapet i zwolnij miejsce.",
   langLabel: "Język",
   title: "SmartRosary Instalator",
   usbMemory: "Pamięć",

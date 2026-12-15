@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+  "version": "v1.75",
+  "releaseCommit": "78a04da",
+  "changes": [
+    {
+      "hash": "78a04da",
+      "text": "Firmware v1.75 shows the Marian emblem on deep blue for two seconds at startup. USB installations include the new painted wallpapers with Fátima as the default. Firmware-only updates keep your existing wallpapers. With firmware v1.75 or later, switch packages under Bluetooth in the web installer or Updates in the app. Approve access and wait for the restart after the fifth image. PMK Düsseldorf is available separately."
+    }
+  ]
+},
+  {
   "version": "v1.74",
   "releaseCommit": "8ab0a9e",
   "changes": [

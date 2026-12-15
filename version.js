@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.74";
+window.SMARTROSARY_VERSION = "v1.75";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Firmware v1.74 keeps the wallpaper visible while you download it. The dashboard checks each block and requests missing or damaged blocks again.",
-  "de": "Mit Firmware v1.74 bleibt das Hintergrundbild beim Herunterladen sichtbar. Das Dashboard prüft jeden Block und fordert fehlende oder beschädigte Blöcke erneut an.",
-  "pl": "W wersji v1.74 tapeta pozostaje widoczna podczas pobierania. Panel sprawdza każdy blok i ponownie pobiera brakujące lub uszkodzone bloki.",
-  "fr": "Avec le firmware v1.74, le fond d’écran reste visible pendant le téléchargement. Le tableau de bord vérifie chaque bloc et redemande les blocs manquants ou endommagés.",
-  "es": "Con el firmware v1.74, el fondo de pantalla permanece visible durante la descarga. El panel verifica cada bloque y vuelve a solicitar los que faltan o están dañados.",
-  "it": "Con il firmware v1.74 lo sfondo resta visibile durante il download. Il pannello verifica ogni blocco e richiede di nuovo quelli mancanti o danneggiati.",
-  "pt": "Com o firmware v1.74, a imagem de fundo continua visível durante a transferência. O painel verifica cada bloco e volta a pedir os blocos em falta ou danificados."
+  "en": "Firmware v1.75 shows the Marian emblem on deep blue for two seconds at startup. USB installations include the new painted wallpapers with Fátima as the default. Firmware-only updates keep your existing wallpapers. With firmware v1.75 or later, switch packages under Bluetooth in the web installer or Updates in the app. Approve access and wait for the restart after the fifth image. PMK Düsseldorf is available separately.",
+  "de": "Die Firmware v1.75 zeigt beim Start zwei Sekunden lang das Marienlogo auf tiefblauem Grund. Bei der USB-Installation erhältst du die neuen gemalten Hintergründe mit Fátima als Standard. Wenn du nur die Firmware aktualisierst, bleiben deine Bilder erhalten. Ab Firmware v1.75 kannst du im Web-Installer unter Bluetooth oder in der App unter Updates das Hintergrundpaket wechseln. Bestätige den Zugriff und warte nach dem fünften Bild auf den Neustart. PMK Düsseldorf ist als Einzelbild verfügbar.",
+  "pl": "Wersja v1.75 przy uruchomieniu przez dwie sekundy wyświetla symbol Maryi na granatowym tle. Instalacja przez USB zawiera nowe malowane tapety z domyślnym wizerunkiem Matki Bożej Fatimskiej. Aktualizacja samego oprogramowania zachowuje dotychczasowe tapety. Od wersji v1.75 możesz zmienić pakiet przez Bluetooth w instalatorze lub w sekcji aktualizacji w aplikacji. Zezwól na dostęp i poczekaj na restart po piątej tapecie. PMK Düsseldorf jest dostępna osobno.",
+  "fr": "Au démarrage, la version v1.75 affiche pendant deux secondes l’emblème de Marie sur fond bleu profond. L’installation par USB inclut les nouveaux fonds peints, avec Fátima par défaut. La mise à jour du micrologiciel seul conserve vos images. Dès la version v1.75, changez de pack via Bluetooth dans l’installateur web ou dans les mises à jour de l’application. Autorisez l’accès et attendez le redémarrage après la cinquième image. PMK Düsseldorf est disponible séparément.",
+  "es": "Al arrancar, la versión v1.75 muestra durante dos segundos el emblema de María sobre un fondo azul intenso. La instalación por USB incluye los nuevos fondos pintados, con Fátima como opción predeterminada. Si solo actualizas el firmware, se conservan tus fondos. Desde la versión v1.75, cambia el paquete en Bluetooth del instalador web o en Actualizaciones de la app. Autoriza el acceso y espera al reinicio tras la quinta imagen. PMK Düsseldorf se ofrece por separado.",
+  "it": "All’avvio la versione v1.75 mostra per due secondi l’emblema di Maria su fondo blu intenso. L’installazione via USB include i nuovi sfondi dipinti, con Fátima come sfondo predefinito. Se aggiorni solo il firmware, conservi gli sfondi attuali. Dalla versione v1.75 puoi cambiare pacchetto tramite Bluetooth nel programma di installazione web o in Aggiornamenti nell’app. Autorizza l’accesso e attendi il riavvio dopo la quinta immagine. PMK Düsseldorf è disponibile separatamente.",
+  "pt": "Ao iniciar, a versão v1.75 mostra durante dois segundos o emblema de Maria sobre um fundo azul profundo. A instalação por USB inclui os novos fundos pintados, com Fátima como predefinição. Se atualizares apenas o firmware, manténs os teus fundos. Desde a versão v1.75, muda o pacote por Bluetooth no instalador web ou em Atualizações na aplicação. Autoriza o acesso e aguarda o reinício após a quinta imagem. O fundo PMK Düsseldorf está disponível separadamente."
 };

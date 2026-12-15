@@ -544,6 +544,16 @@
       </div>
 
       <!-- USB -->
+      <div class="uploadBox" id="otaWallpaperBox">
+        <h2><label for="wallpaperBle" data-wp="wallpaperPackage">Wallpaper package</label></h2>
+        <select id="wallpaperBle" autocomplete="off">
+                <option value="painted" data-wp="paintedPackage">Painted (default)</option>
+                <option value="graphic" data-wp="graphicPackage">Graphic</option>
+              </select>
+              <div id="previewBle" class="wallpaper-strip" aria-live="polite"></div>
+        <p class="hint"><span data-wp="wallpaperPackHint"></span> <span data-wp="wallpaperPackRequires"></span></p>
+        <button id="uploadWallpaperBtn" type="button" class="uploadBtn" disabled>Connect &amp; Upload</button>
+      </div>
       <div class="uploadBox" id="usbBox">
 	        <h2 id="usbTitle">Upload firmware via USB</h2>
         <div class="controls-container">
@@ -597,6 +607,17 @@
                   <span data-audio-preview-hint>Audio voices can be previewed before installing.</span>
                   <a href="https://drlechk.github.io/smartrosary-audio/" target="_blank" rel="noopener" data-audio-preview-link>Open audio preview</a>
                 </p>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="wallpaperUsb" data-wp="wallpaperPackage">Wallpaper package</label></td>
+              <td>
+                <select id="wallpaperUsb" autocomplete="off">
+                <option value="painted" data-wp="paintedPackage">Painted (default)</option>
+                <option value="graphic" data-wp="graphicPackage">Graphic</option>
+              </select>
+              <div id="previewUsb" class="wallpaper-strip" aria-live="polite"></div>
+                <p class="hint" data-wp="wallpaperUsbWarning"></p>
               </td>
             </tr>
             <tr>
@@ -900,6 +921,7 @@
         const dict = getTranslation();
 
         document.documentElement.lang = currentLang;
+        document.dispatchEvent(new Event('wallpaper-locale'));
         document.title = dict.title;
 
         const uiLangSelect = document.getElementById("uiLangSelect");
@@ -1260,6 +1282,7 @@
           const selLang = document.getElementById("language");
           const selInt  = document.getElementById("intentions");
           const selAudio = document.getElementById("audioLanguage");
+          const wallpaper = document.getElementById("wallpaperUsb");
 
           const languages = {
             pl: { name: "Polski",  path: "lang/nvs-lang-pl.bin" },
@@ -1299,7 +1322,10 @@
             }
 
             const target = FIRMWARE_TARGETS[selHardware?.value] || FIRMWARE_TARGETS['esp32-c3-01'];
-            const rawParts = [...target.parts];
+            const rawParts = target.parts.map(part =>
+              wallpaper?.value === 'graphic' && part.path.endsWith('/littlefs.bin')
+                ? { ...part, path: part.path.replace(/littlefs\.bin$/, 'graphic.bin') }
+                : part);
 
             // include chosen language
             const lang = languages[selLang.value];
@@ -1349,6 +1375,7 @@
           erase.checked = false;
           erase.addEventListener("change", buildManifest);
           selHardware.addEventListener("change", resetErase);
+          wallpaper?.addEventListener("change", resetErase);
           window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
           document.addEventListener("closed", event => {
             if (event.target.localName === "ewt-install-dialog") resetErase();
@@ -1367,6 +1394,7 @@
     <script>
       // UUIDs — MUST match firmware (lowercase)
       const SERVICE_UUID       = '12345678-1234-5678-1234-56789abcdef0';
+      const WALL_SERVICE = '12345678-1234-5678-1234-56789abcf000';
       const FIRMWARE_CHAR_UUID = '12345678-1234-5678-1234-56789abcdef1';
       const INTENTS_CHAR_UUID  = '12345678-1234-5678-1234-56789abcde10';
       const LANG_CHAR_UUID     = '12345678-1234-5678-1234-56789abcde20';
@@ -1557,7 +1585,7 @@
         return profile;
       }
 
-      async function readFirmwareVersion(svc) {
+      async function readFirmwareVersion(svc, requireKnownHardware = false) {
         connectedHardwareId = '';
         let fwVersion = '';
         try {
@@ -1585,6 +1613,7 @@
         }
 
         if (!Object.hasOwn(FIRMWARE_TARGETS, connectedHardwareId)) {
+          if (requireKnownHardware) return "";
           console.warn(`[BLE OTA] Unknown hardware target; assuming ESP32-C3.`);
           connectedHardwareId = 'esp32-c3-01';
         }
@@ -1598,16 +1627,17 @@
       // More robust BLE discovery: prefer service filter, fallback to acceptAllDevices
       async function connectBLE(svcUuid, charUuid, options = {}){
         if (window.GlobalUI) GlobalUI.setStatus(t('statusConnecting'));
+        const optionalServices = [svcUuid, SERVICE_UUID, ...(options.wallpapers ? [WALL_SERVICE] : [])];
         // 1) Pick device (prefer service filter; fallback acceptAllDevices)
         try {
           device = await navigator.bluetooth.requestDevice({
             filters: [{ services: [svcUuid] }],
-            optionalServices: [svcUuid, SERVICE_UUID] // ensure our main service is always discoverable
+            optionalServices // ensure our main service is always discoverable
           });
         } catch (e) {
           device = await navigator.bluetooth.requestDevice({
             acceptAllDevices: true,
-            optionalServices: [svcUuid, SERVICE_UUID]
+            optionalServices
           });
           if (!device.name || !device.name.toLowerCase().startsWith('rosary')) {
             throw new Error(t('errorNotRosary'));
@@ -1635,7 +1665,12 @@
           throw new Error(t('errorConsent'));
         }
 
-        connectedFirmwareVersion = await readFirmwareVersion(svc);
+        connectedFirmwareVersion = await readFirmwareVersion(svc, options.wallpapers);
+        if (options.wallpapers) {
+          if (!connectedFirmwareVersion || compareFirmwareVersions(connectedFirmwareVersion, '1.75') < 0)
+            throw new Error(t('wallpaperPackRequires'));
+          return gatt.getPrimaryService(WALL_SERVICE);
+        }
         console.log(`[BLE OTA] Connected device version:`, connectedFirmwareVersion);
         updateBleAudioCardVisibility();
 
@@ -1896,5 +1931,6 @@
         setProgress(1, 1);
       }
     </script>
+    <script src="wallpaper-packages.js"></script>
   </body>
 </html>

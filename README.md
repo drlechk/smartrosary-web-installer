@@ -17,6 +17,20 @@ updates then use the C3 image. Recognized S3 hardware keeps its specific image;
 audio uploads still require a recognized S3 AMOLED ID and its audio characteristic.
 The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait build. Check the board and orientation before flashing. Use `?device=<firmware-id>#installation` for the expanded installation guide or `#otaFwBox` for Bluetooth. Only listed USB targets can be selected by a link. The USB selection never replaces Bluetooth identification.
 
+## Wallpaper packages
+
+USB installs five painted images by default or five graphic images on request.
+Both selections replace the entire wallpaper partition. Each hardware directory
+under `wallpaper/` contains the painted `littlefs.bin` and the alternative
+`graphic.bin`. The build extracts the exact five LVGL files from each image
+for previews and Bluetooth. Keep all eight filesystems in sync with firmware.
+
+Bluetooth package uploads require a recognized board and firmware v1.75 or
+later. After device consent, verify the preview and confirm replacement of
+factory images. Personal files are kept. If space is insufficient, back up
+your files before freeing space. After interruption reconnect and resend all
+five images. PMK Düsseldorf is available separately in the preset catalog.
+
 ## USB storage
 
 Full erase is off by default. Checking it shows a warning and changes the final installation button. Confirming a full erase deletes the firmware and all user data, including history, settings and intentions. Back up the device first. Even without a full erase, installation writes the selected partitions.

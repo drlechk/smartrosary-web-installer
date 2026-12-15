@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.fr = (FW_VERSION, LANG_VERSION) => ({
+  wallpaperPackage: "Pack de fonds d’écran",
+  paintedPackage: "Peintures (par défaut)",
+  graphicPackage: "Illustrations",
+  divineMercyImage: "Miséricorde divine",
+  wallpaperUsbWarning: "L’installation USB remplace tous les fonds enregistrés.",
+  wallpaperPackHint: "Remplace les fonds d’usine et redémarre après la cinquième image. Vos images personnelles sont conservées.",
+  wallpaperPackRequires: "Micrologiciel v1.75 ou ultérieur requis.",
+  installWallpaperPack: "Installer le pack",
+  wallpaperPackDone: "Les cinq images ont été transférées.",
+  wallpaperPackFailed: "Pack indisponible. Réessayez.",
+  wallpaperPackFull: "Espace insuffisant. Sauvegardez vos images et libérez de la place.",
   langLabel: "Langue",
   title: "Installeur SmartRosary",
   usbMemory: "Mémoire",
