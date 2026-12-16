@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.80",
+    "releaseCommit": "15730a5",
+    "changes": [
+      {
+        "hash": "15730a5",
+        "text": "Idle shutdown now defaults to Never on all models. Saved timers are kept. Prayer wallpaper assignments load in one request on a new rosary. AMOLED devices report speaker mute to Dashboard and Companion."
+      }
+    ]
+  },
+  {
     "version": "v1.79",
     "releaseCommit": "fa4ea04",
     "changes": [
