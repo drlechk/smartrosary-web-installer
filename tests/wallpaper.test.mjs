@@ -48,11 +48,21 @@ test('the offline USB gallery includes both styles for each mystery and enforces
       const jesus=items.filter(item=>item.category==='jesus' && item.id.endsWith('-graphic')===!!suffix);
       for(const id of ['sacred','blood','holyname','shepherd']) assert(jesus.some(item=>item.id===id+suffix));
       const saints=items.filter(item=>item.category==='saints' && item.id.endsWith('-graphic')===!!suffix);
-      const chiara=saints.find(item=>item.id==='chiara'+suffix);
-      assert.equal(chiara.names.de,'Sel. Chiara Luce Badano');
-      assert.equal(chiara.name,'Bl. Chiara Luce Badano');
-      assert.equal(chiara.names.pl,'bł. Chiara Luce Badano');
-      assert.ok(saints.every(item=>item===chiara || (item.names.de.startsWith('Hl. ') && item.name.startsWith('St. '))));
+      const blessed = new Map([
+        ['chiara','Chiara Luce Badano'],
+        ['popiel','Jerzy Popiełuszko'],
+        ['sopocko','Michał Sopoćko']
+      ]);
+      for (const [id, name] of blessed) {
+        const entry = saints.find(item=>item.id===id+suffix);
+        assert.equal(entry.names.de,'Sel. '+name);
+        assert.equal(entry.name,'Bl. '+name);
+        assert.equal(entry.names.pl,(id==='chiara'?'bł. ':'bł. ks. ')+name);
+      }
+      for (const item of saints) {
+        if (blessed.has(item.id.replace(/-graphic$/, ''))) continue;
+        assert.ok(item.names.de.startsWith('Hl. ') && item.name.startsWith('St. '));
+      }
       for(const id of ['frassati','aquinas','stein','jacinta','francisco','romero','peterrot','troncatti']) assert(saints.some(item=>item.id===id+suffix));
       for(const id of 'fatima guadalupe czestochowa medjugorje neviges gietrzwald lasalette lourdes aparecida lujan elcobre velankanni lavang manaoag kibeho algiers harissa knock montserrat lichen walsingham sydney zaragoza akita sheshan loreto pompeii syracuse mariazell einsiedeln altoet banneux beauraing pontmain paris lepuy rocamadour vilnius siluva mariabist zarvany levoca kalwaria nazareth carmel zeitoun yama kiwamir meryemana chiquin lajas copacabana cartago quebec champion'.split(' ')) assert(items.some(item=>item.category==='mary' && item.id===id+suffix));
     }

@@ -2390,6 +2390,36 @@
       }
     },
     {
+      "id": "popiel",
+      "label": "bł. ks. Jerzy Popiełuszko",
+      "url": "wallpaper/gallery/240/popiel.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko",
+      "label": "bł. ks. Michał Sopoćko",
+      "url": "wallpaper/gallery/240/sopocko.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
+      }
+    },
+    {
       "id": "gianna",
       "label": "św. Joanna Beretta Molla",
       "url": "wallpaper/gallery/240/gianna.png",
@@ -3767,6 +3797,36 @@
         "es": "Bta. Chiara Luce Badano",
         "pt": "B. Chiara Luce Badano",
         "pl": "bł. Chiara Luce Badano"
+      }
+    },
+    {
+      "id": "popiel-graphic",
+      "label": "bł. ks. Jerzy Popiełuszko · grafika",
+      "url": "wallpaper/gallery/240/popiel-graphic.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko-graphic",
+      "label": "bł. ks. Michał Sopoćko · grafika",
+      "url": "wallpaper/gallery/240/sopocko-graphic.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
       }
     },
     {
@@ -6692,6 +6752,36 @@
       }
     },
     {
+      "id": "popiel",
+      "label": "bł. ks. Jerzy Popiełuszko",
+      "url": "wallpaper/gallery/466/popiel.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko",
+      "label": "bł. ks. Michał Sopoćko",
+      "url": "wallpaper/gallery/466/sopocko.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
+      }
+    },
+    {
       "id": "gianna",
       "label": "św. Joanna Beretta Molla",
       "url": "wallpaper/gallery/466/gianna.png",
@@ -8069,6 +8159,36 @@
         "es": "Bta. Chiara Luce Badano",
         "pt": "B. Chiara Luce Badano",
         "pl": "bł. Chiara Luce Badano"
+      }
+    },
+    {
+      "id": "popiel-graphic",
+      "label": "bł. ks. Jerzy Popiełuszko · grafika",
+      "url": "wallpaper/gallery/466/popiel-graphic.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko-graphic",
+      "label": "bł. ks. Michał Sopoćko · grafika",
+      "url": "wallpaper/gallery/466/sopocko-graphic.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
       }
     },
     {
@@ -10994,6 +11114,36 @@
       }
     },
     {
+      "id": "popiel",
+      "label": "bł. ks. Jerzy Popiełuszko",
+      "url": "wallpaper/gallery/368x448/popiel.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko",
+      "label": "bł. ks. Michał Sopoćko",
+      "url": "wallpaper/gallery/368x448/sopocko.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
+      }
+    },
+    {
       "id": "gianna",
       "label": "św. Joanna Beretta Molla",
       "url": "wallpaper/gallery/368x448/gianna.png",
@@ -12371,6 +12521,36 @@
         "es": "Bta. Chiara Luce Badano",
         "pt": "B. Chiara Luce Badano",
         "pl": "bł. Chiara Luce Badano"
+      }
+    },
+    {
+      "id": "popiel-graphic",
+      "label": "bł. ks. Jerzy Popiełuszko · grafika",
+      "url": "wallpaper/gallery/368x448/popiel-graphic.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko-graphic",
+      "label": "bł. ks. Michał Sopoćko · grafika",
+      "url": "wallpaper/gallery/368x448/sopocko-graphic.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
       }
     },
     {
@@ -15296,6 +15476,36 @@
       }
     },
     {
+      "id": "popiel",
+      "label": "bł. ks. Jerzy Popiełuszko",
+      "url": "wallpaper/gallery/448x368/popiel.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko",
+      "label": "bł. ks. Michał Sopoćko",
+      "url": "wallpaper/gallery/448x368/sopocko.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
+      }
+    },
+    {
       "id": "gianna",
       "label": "św. Joanna Beretta Molla",
       "url": "wallpaper/gallery/448x368/gianna.png",
@@ -16673,6 +16883,36 @@
         "es": "Bta. Chiara Luce Badano",
         "pt": "B. Chiara Luce Badano",
         "pl": "bł. Chiara Luce Badano"
+      }
+    },
+    {
+      "id": "popiel-graphic",
+      "label": "bł. ks. Jerzy Popiełuszko · grafika",
+      "url": "wallpaper/gallery/448x368/popiel-graphic.png",
+      "category": "saints",
+      "name": "Bl. Jerzy Popiełuszko",
+      "names": {
+        "de": "Sel. Jerzy Popiełuszko",
+        "fr": "Bx Jerzy Popiełuszko",
+        "it": "B. Jerzy Popiełuszko",
+        "es": "Bto. Jerzy Popiełuszko",
+        "pt": "B. Jerzy Popiełuszko",
+        "pl": "bł. ks. Jerzy Popiełuszko"
+      }
+    },
+    {
+      "id": "sopocko-graphic",
+      "label": "bł. ks. Michał Sopoćko · grafika",
+      "url": "wallpaper/gallery/448x368/sopocko-graphic.png",
+      "category": "saints",
+      "name": "Bl. Michał Sopoćko",
+      "names": {
+        "de": "Sel. Michał Sopoćko",
+        "fr": "Bx Michał Sopoćko",
+        "it": "B. Michał Sopoćko",
+        "es": "Bto. Michał Sopoćko",
+        "pt": "B. Michał Sopoćko",
+        "pl": "bł. ks. Michał Sopoćko"
       }
     },
     {
