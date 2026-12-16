@@ -9,6 +9,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackHint: "Całe pakiety tapet instaluj tylko przez USB. Zastąpi to wszystkie tapety, również własne.",
   wallpaperIndividual: "Dodaj pojedyncze obrazy",
   wallpaperOr: "lub",
+  wallpaperGalleryFailed: "Galeria wymaga połączenia z internetem. Spróbuj ponownie lub wybierz pakiet Quick Start.",
   wallpaperPackFailed: "Nie udało się wczytać pakietu. Spróbuj ponownie.",
   langLabel: "Język",
   title: "SmartRosary Instalator",

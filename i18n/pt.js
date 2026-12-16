@@ -9,6 +9,7 @@ window.SmartRosaryLocales.pt = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackHint: "Os pacotes completos instalam-se apenas por USB. Todos os fundos são substituídos, incluindo os pessoais.",
   wallpaperIndividual: "Adicionar imagens individuais",
   wallpaperOr: "ou",
+  wallpaperGalleryFailed: "A galeria precisa de uma ligação à Internet. Tenta novamente ou escolhe um pacote Quick Start.",
   wallpaperPackFailed: "Pacote indisponível. Tenta novamente.",
   langLabel: "Idioma",
   title: "Instalador SmartRosary",

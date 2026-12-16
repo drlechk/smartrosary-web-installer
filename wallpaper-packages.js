@@ -27,6 +27,9 @@
 
   async function decodeImage(item, width, height) {
     const image = new Image(width,height);
+    // Custom images must remain readable by the RGB565 canvas encoder.
+    image.crossOrigin = 'anonymous';
+    image.referrerPolicy = 'no-referrer';
     image.src = item.url;
     await image.decode();
     if (image.naturalWidth !== width || image.naturalHeight !== height)
@@ -106,18 +109,15 @@
     const [width,height]=sizes[model];
     launch.disabled=true;
     try{
-      const [data,categories]=await Promise.all([
-        get('wallpaper/gallery/catalog.json').then(response=>response.json()),
-        wallpaperGallery.loadCategories()
-      ]);
+      const {items,categories}=await wallpaperGallery.loadCatalog(catalogKey(sizes[model]));
       if(model!==hardware.value)return;
-      const items=data[catalogKey(sizes[model])];
-      const ids=defaultsFor(width);
-      const initial=usb.value==='custom' ? previousIds.filter(id=>items.some(item=>item.id===id))
-        : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''));
+      const available=new Set(items.map(item=>item.id));
+      const ids=defaultsFor(width).filter(id=>available.has(id));
+      const initial=(usb.value==='custom' ? previousIds
+        : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''))).filter(id=>available.has(id));
       wallpaperGallery.show({items,categories,round:width===height,initial,defaults:ids,
         limit:width===240?5:10,apply:chosen=>buildSelection(model,chosen),error:t('wallpaperPackFailed')});
-    }catch{alert(t('wallpaperPackFailed'))}
+    }catch{if(model===hardware.value)alert(t('wallpaperGalleryFailed'))}
     finally{launch.disabled=false}
   };
   hardware.addEventListener('change',()=>{

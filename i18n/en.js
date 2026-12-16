@@ -9,6 +9,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackHint: "Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures.",
   wallpaperIndividual: "Add individual images",
   wallpaperOr: "or",
+  wallpaperGalleryFailed: "The gallery needs an internet connection. Try again or choose a Quick Start package.",
   wallpaperPackFailed: "Package unavailable. Please try again.",
   langLabel: "Language",
   title: "SmartRosary Installer",

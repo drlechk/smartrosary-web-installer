@@ -24,7 +24,10 @@ The Painted and Graphic checkboxes filter the gallery. Leave both checked to see
 All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
 `graphic.bin`. The preview strip and zoom dialog use the original full-color
-PNGs from the offline gallery for both presets and custom selections.
+PNGs. Quick Start uses locally bundled previews. Opening the custom gallery fetches
+the two manifests from [smartrosary-wallpaper](https://github.com/drlechk/smartrosary-wallpaper).
+The browser loads PNGs for the selected screen size as needed. If the gallery is
+unavailable, the fixed painted and graphic packages remain selectable.
 Only the device uses RGB565. The build extracts the native LVGL files
 for validation. Keep all eight filesystems in sync with firmware and the
 gallery PNGs.
@@ -196,7 +199,7 @@ The Marian emblem stays the same for every device and connection state. The USB 
 
 ### Gallery assets
 
-Keep the PNGs and catalog in `wallpaper/gallery` in sync with the device sizes in smartrosary-wallpaper. Mystery IDs are joyful, luminous, sorrowful and glorious. Check that the generated USB manifest has exactly one wallpaper partition at the selected board offset. The custom package uses a local Blob URL.
+Keep only the Quick Start previews in `wallpaper/gallery`. Update them alongside the matching fixed packages. Add custom images and categories in the wallpaper repository alone. Mystery IDs are joyful, luminous, sorrowful and glorious. Check that the generated USB manifest has exactly one wallpaper partition at the selected board offset. The custom package uses a local Blob URL.
 
 The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlefs/LICENSE.md). To rebuild the bundled WebAssembly module, install Emscripten and run `sh scripts/build-wallpaper-fs.sh /path/to/littlefs` from the installer root. Normal web builds use the checked-in module.
 

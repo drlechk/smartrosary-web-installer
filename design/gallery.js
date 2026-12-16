@@ -26,20 +26,32 @@ const wallpaperGallery = (() => {
     const name = i>=0 ? t[i+11] : id==='jezus' ? t[15] : names[id] || item.names?.[document.documentElement.lang] || item.name || item.label;
     return {name,category,style:id===item.id ? 6 : 7};
   }
-  async function loadCategories() {
-    try {
-      const response = await fetch('https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/categories.json',
-        {cache:'no-cache',signal:AbortSignal.timeout(4200)});
-      if (response.ok) {
-        const groups = categoryRows(await response.json());
-        if (groups.length) return groups;
-      }
-    } catch { /* Continue with the offline labels. */ }
-    try {
-      const response=await fetch('wallpaper/gallery/categories.json');
-      if(response.ok)return categoryRows(await response.json());
-    } catch { /* Older installer bundle. */ }
-    return [];
+  const repository='https://raw.githubusercontent.com/drlechk/smartrosary-wallpaper/main/';
+  async function loadCatalog(size) {
+    const [manifest,meta]=await Promise.all(['manifest.json','categories.json'].map(async file=>{
+      const response=await fetch(repository+file,{
+        cache:'no-cache',signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'
+      });
+      if(!response.ok)throw Error('Gallery unavailable');
+      return response.json();
+    }));
+    const categories=categoryRows(meta);
+    const groups=new Set(categories.map(row=>row.id));
+    const items=[];
+    const seen=new Set();
+    if(!Array.isArray(manifest?.[size]))throw Error('Device gallery missing');
+    for(const row of manifest[size]){
+      if(typeof row?.id!=='string' || seen.has(row.id) || !groups.has(row.category) ||
+         !/^[a-z0-9_-]{1,25}$/.test(row.id.replace(/-graphic$/,'-g')) ||
+         typeof row.label!=='string' || typeof row.url!=='string') continue;
+      const url=new URL(row.url,repository);
+      if(!url.href.startsWith(repository+'img-'+size+'-png/') || !url.pathname.endsWith('.png'))continue;
+      const {id,category,label,name,names,infoUrl,infoGroup}=row;
+      items.push({id,category,label,name,names,infoUrl,infoGroup,url:url.href});
+      seen.add(id);
+    }
+    if(!items.length)throw Error('Empty gallery');
+    return {categories,items};
   }
   function categoryRows(data) {
     if (data?.version!==1 || !Array.isArray(data.categories)) return [];
@@ -88,8 +100,7 @@ const wallpaperGallery = (() => {
     close.onclick=()=>dialog.close();
     const filters=make(dialog,'div','','wg-filters');
     const tabs=[];
-    const groups = categories.length ? categories :
-      ['mary','jesus','mysteries','saints','community'].map((id,i)=>({id,names:{en:t[[2,3,4,20,5][i]]}}));
+    const groups=categories;
     const language=document.documentElement.lang.split('-')[0];
     let category='all';
     for(const {id:i,names} of [{id:'all',names:{en:t[1]}},...groups]){
@@ -149,7 +160,7 @@ const wallpaperGallery = (() => {
       hero.classList.toggle('wg-linked',!!page);
       hero.hidden=title.hidden=!item;
       if(!item)return;
-      hero.src=item.fullUrl||item.url;
+      hero.crossOrigin='anonymous';hero.referrerPolicy='no-referrer';hero.src=item.url;
       const info=describe(item);
       title.textContent=info.name+' · '+t[info.style];
       if(page){
@@ -197,7 +208,7 @@ const wallpaperGallery = (() => {
         const item=items.find(a=>a.id===id);
         const b=make(tray,'button');
         b.title=t[9]+' · '+describe(item).name;
-        const thumb=make(b,'img');thumb.src=item.fullUrl||item.url;thumb.alt=b.title;
+        const thumb=make(b,'img');thumb.crossOrigin='anonymous';thumb.referrerPolicy='no-referrer';thumb.src=item.url;thumb.alt=b.title;
         b.onclick=()=>{selected.delete(id);update()};
       }
       submit.disabled=!selected.size || selected.size>limit;
@@ -211,7 +222,7 @@ const wallpaperGallery = (() => {
       for(const row of groups)if(row.include?.includes(base))info.groups.add(row.id);
       const card=make(grid,'button','','wg-card');
       const img=make(card,'img');
-      img.alt='';img.loading='lazy';img.src=item.fullUrl||item.url;
+      img.alt='';img.loading='lazy';img.crossOrigin='anonymous';img.referrerPolicy='no-referrer';img.src=item.url;
       make(card,'strong',info.name);
       make(card,'small',t[info.style]);
       card.onclick=()=>{
@@ -237,5 +248,5 @@ const wallpaperGallery = (() => {
     document.body.append(dialog);
     filter();dialog.showModal();
   }
-  return {labels,describe,loadCategories,show};
+  return {labels,describe,loadCatalog,show};
 })();

@@ -9,6 +9,7 @@ window.SmartRosaryLocales.it = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackHint: "I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali.",
   wallpaperIndividual: "Aggiungi singole immagini",
   wallpaperOr: "oppure",
+  wallpaperGalleryFailed: "La galleria richiede una connessione a Internet. Riprova o scegli un pacchetto Quick Start.",
   wallpaperPackFailed: "Pacchetto non disponibile. Riprova.",
   langLabel: "Lingua",
   title: "Installer SmartRosary",
