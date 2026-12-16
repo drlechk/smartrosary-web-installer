@@ -1,3 +1,4 @@
+import './project-links';
 import { installation } from './installation';
 import './browser-hint';
 import './language-links';
