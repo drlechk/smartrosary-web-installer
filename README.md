@@ -42,6 +42,8 @@ PMK Düsseldorf is available separately in the preset catalog.
 
 Before either USB or Bluetooth is shown, choose **Existing device** for **Selected components only** or **New device** for **Full installation** over USB. Use **Back** beside USB to change the initial choice. This clears the erase checkbox and keeps the selected hardware. Only existing devices offer Bluetooth. New devices stay on USB even with a Bluetooth deep link. The guide follows the initial choice. Neither choice starts a transfer or authorizes erasing the device. Choose the exact model and orientation. All supported components start checked. Intentions are written only after selecting at least one entry or package. Select any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
 
+When the browser asks for a serial port, choose the rosary. The native USB port often appears as `USB JTAG/serial debug unit`. Examples include `COM3` on Windows, `cu.usbmodem…` on macOS and `/dev/ttyACM0` on Linux. A USB-to-UART adapter can appear as `/dev/ttyUSB0`. Before flashing, identify the port by unplugging and reconnecting the board. Never disconnect during a write. See [Espressif’s connection guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
+
 Before writing, the pinned dialog checks the device partition table against the shipped layout and validates all image sizes. Firmware updates follow the latest valid ESP-IDF OTA sequence and write the selected application slot in place. Keep USB connected throughout. If interrupted, retry via USB. Bluetooth firmware transfers use the other slot and activate the new image only after successful verification.
 
 When changing the layout or ESP Web Tools, review `vendor/esp-web-tools/smartrosary-usb.js`, its import before the erase step, the table checksums and the serial stub’s trailing MD5 frame. Test partial updates after both USB and Bluetooth firmware installs.
@@ -97,6 +99,8 @@ sets preserves the language and speaker when available and synchronizes both
 pickers. USB regenerates its install manifest on either picker's selection change.
 Audio is included only for S3 AMOLED targets; BLE still requires recognized S3
 hardware and its audio-upload characteristic.
+
+USB and Bluetooth start with OmniVoice selected. Users can switch to Chatterbox.
 
 Packages live under `audio/chatterbox/<language>-<speaker>/audio-rosary.bin` and
 `audio/omnivoice/<language>-<speaker>/audio-rosary.bin`. Each backend has 16

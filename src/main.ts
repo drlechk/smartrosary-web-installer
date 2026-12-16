@@ -125,6 +125,9 @@ function setupGuide(){
     const id=hardware.value;
     const name=hardware.selectedOptions[0]!.text;
     const info=installation(lang,id,name,!!guide.closest('[data-new-device]'));
+    document.getElementById('portTitle')!.textContent=info.port.title;
+    document.getElementById('portPick')!.textContent=info.port.pick;
+    document.getElementById('portCheck')!.textContent=info.port.check;
     guide.querySelector('summary span')!.textContent=info.title;
     guide.querySelector('small')!.textContent=name.replace('Waveshare 1.8','Waveshare ESP32-S3 Touch AMOLED 1.8');
     guide.querySelector('ol')!.replaceChildren(...info.steps.map(step=>{

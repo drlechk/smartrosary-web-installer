@@ -551,7 +551,7 @@
         </p>
         <div style="text-align: center; margin-top: 1em;">
           <label for="audioBackendBle" data-audio-backend-label>Audio set:</label>
-          <select id="audioBackendBle"><option value="chatterbox">Chatterbox</option><option value="omnivoice">OmniVoice</option></select>
+          <select id="audioBackendBle"><option value="omnivoice" selected>OmniVoice</option><option value="chatterbox">Chatterbox</option></select>
           <select id="audioFileSelect" aria-label="Audio language and voice"></select>
         </div>
         <div style="text-align: center; margin-top: 1em;">
@@ -647,7 +647,7 @@
 	            </tr>
             <tr>
               <td><label for="audioBackendUsb" data-audio-backend-label>Audio set:</label></td>
-              <td><select id="audioBackendUsb"><option value="chatterbox">Chatterbox</option><option value="omnivoice">OmniVoice</option></select></td>
+              <td><select id="audioBackendUsb"><option value="omnivoice" selected>OmniVoice</option><option value="chatterbox">Chatterbox</option></select></td>
             </tr>
             <tr>
               <td><label for="audioLanguage" id="audioLanguageLabel">Audio language:</label></td>
@@ -700,10 +700,20 @@
 	        </div>
         <p align="center">
           <esp-web-install-button>
-            <button slot="activate" id="usbInstallActivate" class="uploadBtn" type="button" disabled>Connect & Upload</button>
+            <button slot="activate" id="usbInstallActivate" aria-describedby="portPick" class="uploadBtn" type="button" disabled>Connect & Upload</button>
             <span slot="unsupported" id="ewtUnsupported">Your browser does not support installing things on ESP devices. Use Google Chrome or Microsoft Edge.</span>
           </esp-web-install-button>
         </p>
+        <aside class="usb-port-help" aria-labelledby="portTitle">
+          <h3 id="portTitle"></h3>
+          <p id="portPick"></p>
+          <dl>
+            <div><dt>Windows</dt><dd><code>COM3</code></dd></div>
+            <div><dt>macOS</dt><dd><code>cu.usbmodem…</code></dd></div>
+            <div><dt>Linux</dt><dd><code>/dev/ttyACM0</code> · <code>/dev/ttyUSB0</code></dd></div>
+          </dl>
+          <p id="portCheck"></p>
+        </aside>
         <div class="footer">USB Installer powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</div>
       </div>
 
@@ -894,7 +904,7 @@
           ],
         },
       };
-      let audioBackend = 'chatterbox';
+      let audioBackend = 'omnivoice';
       let audioManifest = null;
       let audioManifestLoadPromise = null;
       let intentionsCatalog = null;

@@ -118,7 +118,12 @@ test('first installation defaults to portrait, with audio instructions only on S
       titles.add(guide.title);
       assert.equal(!!guide.battery,model.includes('1-8-'));
       if(guide.battery) assert.match(guide.battery.href,/QyjqcGFo9sU$/);
-      assert.equal(guide.steps.length,6);
+      assert.equal(guide.steps.length,8);
+      assert.equal(fresh.steps[5],guide.steps[5]);
+      for(const token of ['USB JTAG/serial debug unit','COM3','cu.usbmodem','/dev/ttyACM0','/dev/ttyUSB0']){
+        assert.ok(guide.steps[5].includes(token));
+      }
+      assert.ok(guide.steps[5].includes(guide.port.check));
       assert.ok(guide.steps[1].includes(model));
       assert.equal(guide.steps[3].includes('OmniVoice'),model!=='esp32-c3-01');
       assert.equal(!!guide.voice,model!=='esp32-c3-01');

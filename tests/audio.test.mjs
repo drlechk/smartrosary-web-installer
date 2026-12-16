@@ -74,7 +74,7 @@ async function page() {
     querySelector: selector => selector === 'esp-web-install-button' ? button : null,
   });
   const scope = vm.createContext({ document, URL: TestURL, Blob, Event, console: { log() {} },
-    currentLang: 'pl', audioBackend: 'chatterbox', audioManifest: manifest,
+    currentLang: 'pl', audioManifest: manifest,
     getTranslation: () => ({ audioVersionHint: 'v{version} {label}' }), i18n: { en: {} },
     customElements: { whenDefined: () => Promise.resolve() },
     t:key=>key, updateIntentionsSummaries() {}, FW_VERSION: 'test', selectedIntentionsBundle: () => null,
@@ -87,7 +87,7 @@ async function page() {
   const end = html.indexOf('      async function loadIntentionsCatalog()', start);
   vm.runInContext(html.slice(start, end), scope);
   const targetsStart = html.indexOf('      const FIRMWARE_TARGETS =');
-  const targetsEnd = html.indexOf('      let audioBackend', targetsStart);
+  const targetsEnd = html.indexOf('\n',html.indexOf('      let audioBackend', targetsStart));
   vm.runInContext(html.slice(targetsStart, targetsEnd), scope);
   scope.populateAudioSelectors();
   const usbEnd = html.indexOf('    <!-- Bluetooth uploader');
@@ -99,7 +99,16 @@ async function page() {
 
 test('actual page synchronizes both pickers and rebuilds S3 USB image on a BLE set change', async () => {
   const { scope, elements, readManifest } = await page();
-  assert.equal(elements.audioLanguage.value, 'pl-seraphina');
+  for (const id of ['audioBackendUsb','audioBackendBle']) {
+    assert.equal(elements[id].value, 'omnivoice');
+    assert.ok(html.includes('id="'+id+'"><option value="omnivoice" selected>'));
+  }
+  assert.equal(elements.audioLanguage.value, 'pl-seraphina-omnivoice');
+  assert.equal(elements.audioFileSelect.value, elements.audioLanguage.value);
+  const preset = await readManifest();
+  assert.ok(preset.builds[0].parts.some(p=>p.path.endsWith('/audio/omnivoice/pl-seraphina/audio-rosary.bin')));
+  elements.audioBackendBle.value = 'chatterbox';
+  scope.changeAudioBackend('audioBackendBle');
   elements.audioFileSelect.value = 'de-florian';
   scope.syncAudioSelects('audioFileSelect');
   elements.audioBackendBle.value = 'omnivoice';
