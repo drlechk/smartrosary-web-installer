@@ -20,7 +20,7 @@ The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait buil
 ## Wallpaper packages
 
 A full USB installation includes five painted images by default or five graphic images on request.
-The gallery can also combine individual images from both styles. Choose up to five on C3 or ten on AMOLED, consistent with the management clients. Quick Start restores the five painted defaults. Applying the selection prepares a local LittleFS image. Only the USB install button writes to the device.
+The Painted and Graphic checkboxes filter the gallery. Leave both checked to see both styles. Filtering preserves your package selection. The Saints category contains both Maximilian Kolbe portraits. Choose up to five on C3 or ten on AMOLED, consistent with the management clients. Quick Start restores the five painted defaults. Applying the selection prepares a local LittleFS image. Only the USB install button writes to the device.
 All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
 `graphic.bin`. The build extracts the exact five LVGL files from each image

@@ -33,7 +33,7 @@ test('the offline USB gallery includes both styles for each mystery and enforces
   for(const [dir,w,h] of models){
     const items=catalog[w===h?w:w+'x'+h];
     assert(!items.some(item=>item.id==='uczniowie-misjonarze'));
-    for(const id of ['acutis', 'jp2', 'faustina', 'bernadette', 'therese', 'bosco', 'pio', 'teresa', 'kolbe','joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
+    for(const id of ['acutis', 'jp2', 'faustina', 'bernadette', 'therese', 'bosco', 'pio', 'teresa', 'kolbe', 'kolbe41','joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
       for(const suffix of ['','-graphic']){
         const item=items.find(a=>a.id===id+suffix);
         const png=readFileSync(new URL('dist/'+item.url,root));

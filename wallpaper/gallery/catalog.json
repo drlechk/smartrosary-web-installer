@@ -176,6 +176,11 @@
       "url": "wallpaper/gallery/240/kolbe.png"
     },
     {
+      "id": "kolbe41",
+      "label": "Maksymilian Kolbe · Auschwitz",
+      "url": "wallpaper/gallery/240/kolbe41.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/240/acutis-graphic.png"
@@ -219,6 +224,11 @@
       "id": "kolbe-graphic",
       "label": "Maksymilian Kolbe · grafika",
       "url": "wallpaper/gallery/240/kolbe-graphic.png"
+    },
+    {
+      "id": "kolbe41-graphic",
+      "label": "Maksymilian Kolbe · Auschwitz · grafika",
+      "url": "wallpaper/gallery/240/kolbe41-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -408,6 +418,11 @@
       "url": "wallpaper/gallery/466/kolbe.png"
     },
     {
+      "id": "kolbe41",
+      "label": "Maksymilian Kolbe · Auschwitz",
+      "url": "wallpaper/gallery/466/kolbe41.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/466/acutis-graphic.png"
@@ -451,6 +466,11 @@
       "id": "kolbe-graphic",
       "label": "Maksymilian Kolbe · grafika",
       "url": "wallpaper/gallery/466/kolbe-graphic.png"
+    },
+    {
+      "id": "kolbe41-graphic",
+      "label": "Maksymilian Kolbe · Auschwitz · grafika",
+      "url": "wallpaper/gallery/466/kolbe41-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -635,6 +655,11 @@
       "url": "wallpaper/gallery/368x448/kolbe.png"
     },
     {
+      "id": "kolbe41",
+      "label": "Maksymilian Kolbe · Auschwitz",
+      "url": "wallpaper/gallery/368x448/kolbe41.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/368x448/acutis-graphic.png"
@@ -678,6 +703,11 @@
       "id": "kolbe-graphic",
       "label": "Maksymilian Kolbe · grafika",
       "url": "wallpaper/gallery/368x448/kolbe-graphic.png"
+    },
+    {
+      "id": "kolbe41-graphic",
+      "label": "Maksymilian Kolbe · Auschwitz · grafika",
+      "url": "wallpaper/gallery/368x448/kolbe41-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -862,6 +892,11 @@
       "url": "wallpaper/gallery/448x368/kolbe.png"
     },
     {
+      "id": "kolbe41",
+      "label": "Maksymilian Kolbe · Auschwitz",
+      "url": "wallpaper/gallery/448x368/kolbe41.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/448x368/acutis-graphic.png"
@@ -905,6 +940,11 @@
       "id": "kolbe-graphic",
       "label": "Maksymilian Kolbe · grafika",
       "url": "wallpaper/gallery/448x368/kolbe-graphic.png"
+    },
+    {
+      "id": "kolbe41-graphic",
+      "label": "Maksymilian Kolbe · Auschwitz · grafika",
+      "url": "wallpaper/gallery/448x368/kolbe41-graphic.png"
     },
     {
       "id": "pmkdus",
