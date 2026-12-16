@@ -508,6 +508,7 @@
           <p></p>
           <a href="https://drlechk.github.io/smartrosary-howto/howto/guide.html#clock"></a>
         </details>
+        <button type="button" id="startBack" aria-controls="deviceStart"></button>
         <div class="action-grid">
 
       <!-- Bluetooth: Firmware -->
@@ -1018,7 +1019,7 @@
         if (titleEl) titleEl.textContent = dict.title;
         const usbTitle = document.getElementById("usbTitle");
         if (usbTitle) usbTitle.textContent = dict.usbTitle;
-        for (const key of ['startTitle','startExisting','startExistingHint','startNew','startNewHint','startNote',
+        for (const key of ['startTitle','startBack','startExisting','startExistingHint','startNew','startNewHint','startNote',
                            'usbMemory','usbEraseLabel','usbEraseHint','usbEraseWarning','otaRetry',
                            'usbModeLabel','usbFull','usbPartial','usbFirmware','usbLanguage',
                            'usbIntentions','usbAudio','usbPictures','usbScope',

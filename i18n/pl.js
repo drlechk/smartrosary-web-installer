@@ -12,6 +12,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackFailed: "Nie udało się wczytać pakietu. Spróbuj ponownie.",
   langLabel: "Język",
   title: "SmartRosary Instalator",
+  startBack: "Wstecz",
   startTitle: "Które urządzenie chcesz skonfigurować?",
   startExisting: "Używane urządzenie",
   startExistingHint: "Smart Rosary jest już zainstalowany. Wybierz składniki aktualizacji przez USB lub użyj Bluetooth.",

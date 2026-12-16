@@ -416,3 +416,9 @@ html[data-site] #deviceStart button:is(:hover,:focus-visible) {border-color:var(
   #deviceStart strong {font-size:18px}
   #deviceStart h2 {margin-bottom:16px}
 }
+
+html[data-site] .sr-tabs #startBack {gap:6px;white-space:nowrap}
+#startBack::before {content:"←";font-size:1.15em}
+@media (max-width:480px) {
+  html[data-site] body .sr-tabs button {padding-inline:6px;font-size:13px;min-width:0;flex:auto}
+}

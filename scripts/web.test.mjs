@@ -167,6 +167,7 @@ test('both setup choices precede USB and Bluetooth in every installer language',
     new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
     const strings=window.SmartRosaryLocales[lang]('1','1');
     for(const [,key] of gate.matchAll(/id="(start\w+)"/g)) assert.ok(strings[key],lang+' '+key);
+    assert.ok(strings.startBack, lang);
     assert.notEqual(strings.startExisting,strings.startNew);
   }
 });

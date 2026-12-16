@@ -37,14 +37,37 @@ function installationTabs() {
   const start = document.querySelector<HTMLElement>('#deviceStart');
   const scope = document.querySelector<HTMLSelectElement>('#usbMode');
   const main = start?.closest('main');
-  if (main && scope) {
+  const back = document.querySelector<HTMLButtonElement>('#startBack');
+  if (main && scope && back) {
+    nav.prepend(back);
+    const progress = document.getElementById('globalProg');
+    if (progress) {
+      const updateBack = () => { back.disabled = progress.classList.contains('is-active'); };
+      new MutationObserver(updateBack).observe(progress, {attributes:true, attributeFilter:['class']});
+      updateBack();
+    }
+    back.addEventListener('click', () => {
+      if (progress?.classList.contains('is-active')) return;
+      const previous = usbOnly ? 'full' : 'partial';
+      main.setAttribute('data-choosing', '');
+      main.removeAttribute('data-new-device');
+      usbOnly = false;
+      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      // A new choice must never inherit consent to erase the device.
+      scope.value = 'partial';
+      scope.dispatchEvent(new Event('change'));
+      main.querySelector<HTMLButtonElement>('[data-install="' + previous + '"]')?.focus({preventScroll:true});
+      start?.scrollIntoView({block:'center'});
+    });
     for (const option of main.querySelectorAll<HTMLButtonElement>('[data-install]')) {
       option.addEventListener('click', () => {
         if (!main.hasAttribute('data-choosing')) return;
         const full = option.dataset.install === 'full';
         usbOnly = full;
         main.toggleAttribute('data-new-device',full);
-        if (full) buttons.get('Bluetooth')?.remove();
+        const wireless = buttons.get('Bluetooth')!;
+        if (full) wireless.remove();
+        else nav.append(wireless);
         scope.value = full ? 'full' : 'partial';
         scope.dispatchEvent(new Event('change'));
         const bluetooth = !full && location.hash.startsWith('#ota');

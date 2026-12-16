@@ -12,6 +12,7 @@ window.SmartRosaryLocales.pt = (FW_VERSION, LANG_VERSION) => ({
   wallpaperPackFailed: "Pacote indisponível. Tenta novamente.",
   langLabel: "Idioma",
   title: "Instalador SmartRosary",
+  startBack: "Voltar",
   startTitle: "Que dispositivo pretende configurar?",
   startExisting: "Dispositivo existente",
   startExistingHint: "O Smart Rosary já está instalado. Selecione os componentes a atualizar por USB ou use Bluetooth.",
