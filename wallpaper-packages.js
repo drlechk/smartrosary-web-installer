@@ -1,13 +1,14 @@
-// The five USB previews use the exact LVGL files extracted from each filesystem.
+// The USB previews use the exact LVGL files extracted from each filesystem.
 (() => {
-  const ids = ['fatima','jezus','guadalupe','czestochowa','medjugorje'];
+  const base = ['fatima','jezus','guadalupe','czestochowa','medjugorje'];
   const sizes = {
     'esp32-c3-01': [240,240],
     'esp32-s3-touch-amoled-1-75': [466,466],
     'esp32-s3-touch-amoled-1-8-portrait': [368,448],
     'esp32-s3-touch-amoled-1-8-landscape': [448,368],
   };
-  const names = () => ['Fátima', t('divineMercyImage'), 'Guadalupe', 'Częstochowa', 'Medjugorje'];
+  const amoled = [...base, 'joyful', 'luminous', 'sorrowful', 'glorious'];
+  const defaultsFor = width => width === 240 ? base : amoled;
   const byId = id => document.getElementById(id);
   const hardware = byId('firmwareHardware');
   const usb = byId('wallpaperUsb');
@@ -17,14 +18,14 @@
     const [width,height] = sizes[model];
     const part = FIRMWARE_TARGETS[model].parts.find(p => p.path.endsWith('/littlefs.bin'));
     const dir = part.path.slice(0, -'littlefs.bin'.length) + style + '/';
-    return Promise.all(ids.map(async (id,i) => {
+    return Promise.all(defaultsFor(width).map(async (id,i) => {
       const response = await fetch(dir+'0'+(i+1)+'_'+id+'.bin', {cache:'no-cache'});
       if (!response.ok) throw Error(t('wallpaperPackFailed'));
       const bytes = new Uint8Array(await response.arrayBuffer());
       if (bytes.length !== width*height*2+4 ||
           new DataView(bytes.buffer).getUint32(0,true) !== ((height<<21)|(width<<10)|4))
         throw Error(t('wallpaperPackFailed'));
-      return {width,height,bytes};
+      return {width,height,bytes,label:wallpaperGallery.describe({id}).name};
     }));
   }
 
@@ -123,7 +124,8 @@
       const data=await (await get('wallpaper/gallery/catalog.json')).json();
       if(model!==hardware.value)return;
       const items=data[catalogKey(sizes[model])];
-      const initial=usb.value==='custom'||previousIds.length ? previousIds.filter(id=>items.some(item=>item.id===id))
+      const ids=defaultsFor(width);
+      const initial=usb.value==='custom' ? previousIds.filter(id=>items.some(item=>item.id===id))
         : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''));
       wallpaperGallery.show({items,round:width===height,initial,defaults:ids,
         limit:width===240?5:10,apply:chosen=>buildSelection(model,chosen),error:t('wallpaperPackFailed')});
@@ -131,6 +133,7 @@
     finally{launch.disabled=false}
   };
   hardware.addEventListener('change',()=>{
+    previousIds=[];
     if(active){
       discardPackage();
       usb.value='painted';
@@ -159,7 +162,7 @@
     try {
       const items = await job;
       if (strip.job !== job) return;
-      strip.replaceChildren(...items.map((item,i) => thumbnail(item,item.label||names()[i])));
+      strip.replaceChildren(...items.map(item => thumbnail(item,item.label)));
     } catch {
       if (strip.job !== job) return;
       const retry = document.createElement('button');

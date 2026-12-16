@@ -1,15 +1,16 @@
-"""Use the exact USB pixels for the five previews and Bluetooth uploads."""
+"""Extract and validate the native USB previews for each model."""
 from pathlib import Path
 import sys
 import hashlib
 from littlefs import LittleFS
 
-names = ['fatima', 'jezus', 'guadalupe', 'czestochowa', 'medjugorje']
+base = ['fatima', 'jezus', 'guadalupe', 'czestochowa', 'medjugorje']
 root = Path(sys.argv[1]) / 'wallpaper'
 for folder, w, h in [('', 240, 240), ('s3', 466, 466),
                      ('s3-amoled-1-8-portrait', 368, 448),
                      ('s3-amoled-1-8-landscape', 448, 368)]:
     folder = root / folder
+    names = base if w == 240 else base + ['joyful', 'luminous', 'sorrowful', 'glorious']
     hashes = set()
     for package, filename in [('painted', 'littlefs.bin'), ('graphic', 'graphic.bin')]:
         raw = (folder / filename).read_bytes()

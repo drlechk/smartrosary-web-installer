@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.77",
+    "releaseCommit": "ca3bd0f",
+    "changes": [
+      {
+        "hash": "ca3bd0f",
+        "text": "Firmware v1.77 uses a matching wallpaper for each mystery group on AMOLED. The new USB sets include nine images. C3 keeps five. Updating firmware alone keeps your pictures and choices. Installing wallpapers by USB replaces all pictures. Back up personal images first."
+      }
+    ]
+  },
+  {
     "version": "v1.76",
     "releaseCommit": "dbcbbc7",
     "changes": [
