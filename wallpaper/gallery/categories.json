@@ -78,6 +78,44 @@
       ]
     },
     {
+      "id": "martyrs",
+      "names": {
+        "en": "Martyrs",
+        "de": "Märtyrer",
+        "pl": "Męczennicy",
+        "fr": "Martyrs",
+        "es": "Mártires",
+        "pt": "Mártires",
+        "it": "Martiri"
+      },
+      "include": [
+        "stephen",
+        "lawrence",
+        "cecilia",
+        "kolbe",
+        "kolbe41",
+        "peter",
+        "paul",
+        "andrew",
+        "james",
+        "adalbert",
+        "stanislaus",
+        "stein",
+        "lwanga",
+        "goretti",
+        "bobola",
+        "popiel",
+        "joselito",
+        "romero",
+        "brandsma",
+        "toribio",
+        "magallanes",
+        "peterrot",
+        "maloyan",
+        "foucauld"
+      ]
+    },
+    {
       "id": "community",
       "names": {
         "en": "Parish",

@@ -57,7 +57,12 @@ test('the offline USB gallery includes both styles for each mystery and enforces
   for(const [dir,w,h] of models){
     const items=catalog[w===h?w:w+'x'+h];
     assert(!items.some(item=>['uczniowie-misjonarze','zywyrozaniec'].includes(item.id)));
-    for(const id of ['acutis', 'jp2', 'faustina', 'bernadette', 'therese', 'bosco', 'pio', 'teresa', 'kolbe', 'kolbe41', 'joseph', 'peter', 'paul', 'magdalene', 'augustine', 'nicholas', 'benedict', 'francis', 'anthony', 'clare', 'catherine', 'avila', 'adalbert', 'jadwiga', 'stanislaus','joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
+    const libya = Array.from({length:21},(_,n)=>'libya'+String(n+1).padStart(2,'0'));
+    const martyrs = [...libya,'hamel','bashir','bhatti','leonella','ganni','santoro'];
+    for(const id of martyrs) for(const suffix of ['', '-graphic']) {
+      assert.equal(items.find(row=>row.id===id+suffix)?.category,'martyrs');
+    }
+    for(const id of [...martyrs,'stephen','lawrence','cecilia','acutis', 'jp2', 'faustina', 'bernadette', 'therese', 'bosco', 'pio', 'teresa', 'kolbe', 'kolbe41', 'joseph', 'peter', 'paul', 'magdalene', 'augustine', 'nicholas', 'benedict', 'francis', 'anthony', 'clare', 'catherine', 'avila', 'adalbert', 'jadwiga', 'stanislaus','joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
       for(const suffix of ['','-graphic']){
         const item=items.find(a=>a.id===id+suffix);
         const png=readFileSync(new URL('dist/'+item.url,root));
