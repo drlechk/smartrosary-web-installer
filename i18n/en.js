@@ -18,7 +18,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   startExisting: "Existing device",
   startExistingHint: "Smart Rosary is already installed. Select components for a USB update or use Bluetooth.",
   startNew: "New device",
-  startNewHint: "Install Smart Rosary for the first time over USB. Full installation is preselected.",
+  startNewHint: "Install Smart Rosary for the first time over USB. Full installation and erasing all data are preselected.",
   startNote: "Choosing an option does not start a transfer or erase any data.",
   usbModeLabel: "Installation",
   usbFull: "Full installation",

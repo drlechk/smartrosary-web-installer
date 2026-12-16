@@ -1006,7 +1006,6 @@
           if (hasMatchingBin) languageFileSelect.value = matchingLanguageBin;
         }
 
-        document.getElementById("usbErase").checked = false;
         const firmwareLanguageSelect = document.getElementById("language");
         if (firmwareLanguageSelect) {
           const hasMatchingLanguage = Array.from(firmwareLanguageSelect.options).some(option => option.value === currentLang);
@@ -1539,17 +1538,24 @@
             erase.checked = false;
             buildManifest();
           }
-          erase.checked = false;
+          // Only the start screen can preselect erase. A manual mode switch cannot.
+          const newDevice = () => mode?.value === 'full' && !!document.querySelector('main[data-new-device]');
+          function refreshOptions() {
+            if (!newDevice()) erase.checked = false;
+            buildManifest();
+          }
+          // The web component may finish loading after the start screen was used.
+          erase.checked = newDevice();
           erase.addEventListener("change", buildManifest);
-          // Preserve explicit exclusions across mode, device and language changes.
           mode?.addEventListener('change', () => {
-            resetErase();
+            erase.checked = newDevice() && !!document.querySelector('main[data-choosing]');
+            buildManifest();
             updateIntentionsSummaries();
           });
           choices?.addEventListener('change', resetErase);
-          document.addEventListener('usb-locale', resetErase);
-          selHardware.addEventListener("change", resetErase);
-          wallpaper?.addEventListener("change", resetErase);
+          document.addEventListener('usb-locale', refreshOptions);
+          selHardware.addEventListener("change", refreshOptions);
+          wallpaper?.addEventListener("change", refreshOptions);
           window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
           document.addEventListener("closed", event => {
             if (event.target.localName === "ewt-install-dialog") resetErase();

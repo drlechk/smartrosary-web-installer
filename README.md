@@ -46,7 +46,7 @@ Before writing, the pinned dialog checks the device partition table against the 
 
 When changing the layout or ESP Web Tools, review `vendor/esp-web-tools/smartrosary-usb.js`, its import before the erase step, the table checksums and the serial stub’s trailing MD5 frame. Test partial updates after both USB and Bluetooth firmware installs.
 
-Full erase is off by default. Checking it shows a warning and changes the final installation button. Confirming a full erase deletes the firmware and all user data, including history, settings and intentions. Back up the device first. Even without a full erase, installation writes the selected partitions.
+Only **New device** preselects full erase and displays the data loss warning. You can uncheck it. Changing the model, language or wallpaper preserves your choice during new-device setup. Going back, switching to selected components or closing the install dialog clears it. Review the final action before confirming. Confirming a full erase deletes the firmware and all user data, including history, settings and intentions. Back up the device first. Even without a full erase, installation writes the selected partitions.
 
 The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the boolean `smartrosary_erase` in the generated manifest for the non-Improv USB flow. Keep `new_install_prompt_erase` true as a fallback for upstream clients. Setting that flag to false can trigger automatic erase. When updating ESP Web Tools, verify both choices and cancellation before publishing.
 

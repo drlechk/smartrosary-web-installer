@@ -207,6 +207,55 @@ test('partial USB writes only selected addresses for every supported combination
   }
 });
 
+test('only New device presets erase, preserves opt-out and clears it on Back', async () => {
+  const {scope,elements,readManifest}=await page();
+  const {usbMode:mode,usbErase:erase,usbEraseWarning:warning}=elements;
+  const change=el=>el.dispatchEvent(new Event('change'));
+  const query=scope.document.querySelector;
+  let fresh=true, choosing=true;
+  scope.document.querySelector=selector=>selector==='main[data-new-device]' ? fresh :
+    selector==='main[data-choosing]' ? choosing : query(selector);
+  warning.textContent='Erase all user data';
+  mode.value='full';
+  change(mode);
+  choosing=false;
+  async function check(expected) {
+    const data=await readManifest();
+    assert.equal(erase.checked,expected);
+    assert.equal(warning.hidden,!expected);
+    assert.equal(data.smartrosary_erase,expected);
+    assert.equal(data.smartrosary_warning,expected?warning.textContent:undefined);
+    assert.equal(data.new_install_prompt_erase,true);
+  }
+  await check(true);
+  for(const expected of [true,false]){
+    if(!expected){erase.checked=false;change(erase);}
+    change(elements.firmwareHardware);
+    change(elements.wallpaperUsb);
+    scope.document.dispatchEvent(new Event('usb-locale'));
+    await check(expected);
+  }
+  erase.checked=true;
+  change(erase);
+  mode.value='partial';
+  change(mode);
+  await check(false);
+  mode.value='full';
+  change(mode);
+  await check(false);
+  choosing=true;
+  change(mode);
+  await check(true);
+  fresh=false;
+  mode.value='partial';
+  change(mode);
+  await check(false);
+  assert.equal(erase.disabled,true);
+  mode.value='full';
+  change(mode);
+  await check(false);
+});
+
 test('detected first installation replaces the partial manifest only after fresh consent', async () => {
   const {scope,elements,readManifest} = await page();
   const dispatch = () => {
