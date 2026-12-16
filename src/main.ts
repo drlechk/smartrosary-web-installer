@@ -26,6 +26,8 @@ function installationTabs() {
   }
   document.getElementById('openUsbWallpapers')?.addEventListener('click', () => {
     select('USB');
+    const wallpaper=document.querySelector<HTMLInputElement>('#usbChoices input[value="wallpaper"]');
+    if (document.querySelector<HTMLSelectElement>('#usbMode')?.value==='partial' && !wallpaper?.checked) wallpaper?.click();
     document.getElementById('wallpaperUsb')?.focus({preventScroll:true});
   });
   grid.before(nav);
@@ -102,10 +104,7 @@ function setupGuide(){
     target.searchParams.set('device',id);
     target.searchParams.set('lang',lang);
     link.href=target.href;
-    for(const element of document.querySelectorAll('#audioLanguage,#audioBackendUsb')){
-      const row=element.closest('tr');
-      if(row)row.hidden=id==='esp32-c3-01';
-    }
+
   }
   hardware.addEventListener('change',render);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});

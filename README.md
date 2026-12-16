@@ -19,7 +19,7 @@ The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait buil
 
 ## Wallpaper packages
 
-USB installs five painted images by default or five graphic images on request.
+A full USB installation includes five painted images by default or five graphic images on request.
 The gallery can also combine individual images from both styles. Choose up to five on C3 or ten on AMOLED, consistent with the management clients. Quick Start restores the five painted defaults. Applying the selection prepares a local LittleFS image. Only the USB install button writes to the device.
 All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
@@ -33,6 +33,12 @@ or the [Smart Rosary app](https://drlechk.github.io/smartrosary/app.html).
 PMK Düsseldorf is available separately in the preset catalog.
 
 ## USB storage
+
+Choose **Full installation** for a new device. To update an existing rosary, select the exact model and orientation, then choose **Selected components only**. Check any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
+
+Before writing, the pinned dialog checks the device partition table against the shipped layout and validates all image sizes. Firmware updates follow the latest valid ESP-IDF OTA sequence and write the selected application slot in place. Keep USB connected throughout. If interrupted, retry via USB. Bluetooth firmware transfers use the other slot and activate the new image only after successful verification.
+
+When changing the layout or ESP Web Tools, review `vendor/esp-web-tools/smartrosary-usb.js`, its import before the erase step, the table checksums and the serial stub’s trailing MD5 frame. Test partial updates after both USB and Bluetooth firmware installs.
 
 Full erase is off by default. Checking it shows a warning and changes the final installation button. Confirming a full erase deletes the firmware and all user data, including history, settings and intentions. Back up the device first. Even without a full erase, installation writes the selected partitions.
 

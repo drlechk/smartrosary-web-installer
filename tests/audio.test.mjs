@@ -57,6 +57,11 @@ async function page() {
   }
   elements.language.value = 'pl';
   elements.firmwareHardware.value = 'esp32-s3-touch-amoled-1-75';
+  const checks = ['firmware','language','intentions','audio','wallpaper'].map(value =>
+    Object.assign(new Element(value), { parentElement:{}, nextElementSibling:{textContent:value} }));
+  Object.assign(elements, { usbMode:new Element('full'), usbChoices:new Element(), usbProblem:new Element(), usbTitle:new Element(), wallpaperUsb:new Element('painted') });
+  elements.usbChoices.querySelectorAll = () => checks;
+  for (const element of Object.values(elements)) element.closest = () => ({});
   const button = {}, blobs = new Map(); let serial = 0;
   class TestURL extends URL {
     static createObjectURL(blob) { const id = `blob:test-${serial++}`; blobs.set(id, blob); return id; }
@@ -72,7 +77,7 @@ async function page() {
     currentLang: 'pl', audioBackend: 'chatterbox', audioManifest: manifest,
     getTranslation: () => ({ audioVersionHint: 'v{version} {label}' }), i18n: { en: {} },
     customElements: { whenDefined: () => Promise.resolve() },
-    FW_VERSION: 'test', selectedIntentionsBundle: () => null,
+    t:key=>key, updateIntentionsSummaries() {}, FW_VERSION: 'test', selectedIntentionsBundle: () => null,
     loadAudioManifest: async () => manifest, loadIntentionsCatalog: async () => null,
   });
   scope.window = scope;
@@ -89,7 +94,7 @@ async function page() {
   const usbStart = html.lastIndexOf('      (() => {', usbEnd);
   vm.runInContext(html.slice(usbStart, html.lastIndexOf('    </script>', usbEnd)), scope);
   await new Promise(resolve => setImmediate(resolve));
-  return { scope, elements, button, blobs, readManifest: async () => JSON.parse(await blobs.get(button.manifest).text()) };
+  return { scope, elements, checks, button, blobs, readManifest: async () => JSON.parse(await blobs.get(button.manifest).text()) };
 }
 
 test('actual page synchronizes both pickers and rebuilds S3 USB image on a BLE set change', async () => {
@@ -149,4 +154,40 @@ test('BLE uploads the selected backend image and retains recognized-S3 checks', 
   calls.length = 0;
   await assert.rejects(scope.startAudioBluetooth(), /unsupported board/);
   assert.ok(!calls.some(call => call[0] === 'send'));
+});
+
+test('partial USB writes only selected addresses for every supported combination', async () => {
+  const {scope,elements,button,checks,readManifest} = await page();
+  const change = el => el.dispatchEvent(new Event('change'));
+  elements.usbErase.checked = true;
+  elements.usbMode.value = 'partial';
+  change(elements.usbMode);
+  assert.equal(elements.usbErase.disabled,true);
+  assert.equal(elements.usbErase.checked,false);
+  assert.equal(button.manifest,'');
+  const targets = vm.runInContext('FIRMWARE_TARGETS',scope);
+  for (const [id,target] of Object.entries(targets)) {
+    elements.firmwareHardware.value = id;
+    change(elements.firmwareHardware);
+    assert.equal(button.manifest,'');
+    assert.equal(checks[3].disabled,target.audioOffset === null);
+    const offsets = [65536,target.languageOffset,target.intentionsOffset,target.audioOffset,
+      target.parts.find(p=>p.path.endsWith('littlefs.bin')).offset];
+    scope.selectedIntentionsBundle = () => null;
+    checks[2].checked = true;
+    change(elements.usbChoices);
+    assert.equal(button.manifest,'');
+    scope.selectedIntentionsBundle = () => ({data:new Uint8Array(20480)});
+    for (let mask=1; mask<32; mask++) {
+      if (!target.audioOffset && (mask & 8)) continue;
+      checks.forEach((c,i)=>c.checked=Boolean(mask & (1<<i)));
+      elements.usbErase.checked = true;
+      change(elements.usbChoices);
+      const data = await readManifest();
+      assert.equal(data.smartrosary_partial,true);
+      assert.equal(data.smartrosary_erase,false);
+      assert.deepEqual(data.builds[0].parts.map(p=>p.offset).sort(),
+        offsets.filter((_,i)=>checks[i].checked).sort());
+    }
+  }
 });

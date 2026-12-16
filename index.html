@@ -437,7 +437,7 @@
     <script src="intentions-nvs.js"></script>
     <script src="intentions-catalog.js"></script>
     <script src="audio-catalog.js"></script>
-    <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
+    <script type="module" src="vendor/esp-web-tools/install-button.js?usb=2"></script>
     <link rel="stylesheet" href="design/rosary-frame.css">
     <link rel="stylesheet" href="design/base.css">
   <link rel="stylesheet" href="design/gallery.css">
@@ -482,8 +482,9 @@
       <!-- Bluetooth: Firmware -->
       <div class="uploadBox" id="otaFwBox">
 	        <h2 id="otaTitle">Upload firmware via Bluetooth</h2>
+        <p class="hint" id="otaRetry"></p>
         <div style="text-align: center; margin-top: 1em;">
-          <button id="uploadFirmwareBtn" class="uploadBtn">Connect & Upload</button>
+          <button id="uploadFirmwareBtn" aria-describedby="otaRetry" class="uploadBtn">Connect & Upload</button>
         </div>
       </div>
 
@@ -568,6 +569,24 @@
                   <option value="esp32-s3-touch-amoled-1-8-portrait" selected>Waveshare 1.8 V2 · portrait</option>
                   <option value="esp32-s3-touch-amoled-1-8-landscape">Waveshare 1.8 V2 · landscape</option>
                 </select>
+              </td>
+            </tr>
+            <tr>
+              <td><label for="usbMode" id="usbModeLabel">Installation</label></td>
+              <td>
+                <select id="usbMode" autocomplete="off">
+                  <option value="full" id="usbFull">Full installation</option>
+                  <option value="partial" id="usbPartial">Selected components only</option>
+                </select>
+                <fieldset id="usbChoices" hidden aria-labelledby="usbPartial" aria-describedby="usbScope">
+                  <label><input type="checkbox" value="firmware"><span id="usbFirmware">Firmware</span></label>
+                  <label><input type="checkbox" value="language"><span id="usbLanguage">Device language</span></label>
+                  <label><input type="checkbox" value="intentions"><span id="usbIntentions">Intentions</span></label>
+                  <label><input type="checkbox" value="audio"><span id="usbAudio">Audio</span></label>
+                  <label><input type="checkbox" value="wallpaper"><span id="usbPictures">Wallpapers</span></label>
+                  <p class="hint" id="usbScope"></p>
+                  <p class="hint" id="usbProblem" role="status"></p>
+                </fieldset>
               </td>
             </tr>
             <tr>
@@ -958,7 +977,9 @@
         if (titleEl) titleEl.textContent = dict.title;
         const usbTitle = document.getElementById("usbTitle");
         if (usbTitle) usbTitle.textContent = dict.usbTitle;
-        for (const key of ['usbMemory','usbEraseLabel','usbEraseHint','usbEraseWarning']) {
+        for (const key of ['usbMemory','usbEraseLabel','usbEraseHint','usbEraseWarning','otaRetry',
+                           'usbModeLabel','usbFull','usbPartial','usbFirmware','usbLanguage',
+                           'usbIntentions','usbAudio','usbPictures','usbScope']) {
           if (t(key)) document.getElementById(key).textContent = t(key);
         }
         const usbCaption = document.getElementById("usbCaption");
@@ -1024,6 +1045,7 @@
 
         renderChangelog();
         updateAudioVersionHint();
+        document.dispatchEvent(new Event('usb-locale'));
       }
 
       async function loadAudioManifest() {
@@ -1166,7 +1188,7 @@
             summary.textContent = !intentionsCatalog
               ? t(intentionsCatalogFailed ? 'intentionsCatalogError' : 'intentionsCatalogLoading')
               : bundle ? t('intentionsSelected').replace('{count}', bundle.model.numIntentions)
-                : t(id === 'intentions' ? 'intentionsOptional' : 'intentionsChoose');
+                : t(id === 'intentions' && document.getElementById('usbMode').value !== 'partial' ? 'intentionsOptional' : 'intentionsChoose');
           } catch (error) {
             summary.textContent = t(error.message) || t('errorIntentionsFailed');
           }
@@ -1288,6 +1310,38 @@
           const selInt  = document.getElementById("intentions");
           const selAudio = document.getElementById("audioLanguage");
           const wallpaper = document.getElementById("wallpaperUsb");
+          const mode = document.getElementById("usbMode");
+          const choices = document.getElementById("usbChoices");
+          const problem = document.getElementById("usbProblem");
+          const options = choices ? [...choices.querySelectorAll('input')] : [];
+          const rows = { language: [selLang], intentions: [selInt], wallpaper: [wallpaper],
+            audio: [selAudio, document.getElementById('audioBackendUsb')] };
+
+          function selection(target, partial) {
+            const selected = new Set();
+            if (!choices) return selected;
+            choices.hidden = !partial;
+            document.getElementById('usbTitle').textContent = partial
+              ? 'USB · ' + t('usbPartial') : t('usbTitle');
+            problem.textContent = '';
+            for (const option of options) {
+              const available = option.value !== 'audio' || target.audioOffset !== null;
+              option.disabled = !available;
+              option.parentElement.hidden = !available;
+              if (!available) option.checked = false;
+              if (option.checked) selected.add(option.value);
+            }
+            for (const [key, controls] of Object.entries(rows)) {
+              for (const control of controls) {
+                control.closest('tr').hidden = (partial && !selected.has(key)) ||
+                  (key === 'audio' && target.audioOffset === null);
+              }
+            }
+            erase.closest('tr').hidden = partial;
+            erase.disabled = partial;
+            if (partial) erase.checked = false;
+            return selected;
+          }
 
           const languages = {
             pl: { name: "Polski",  path: "lang/nvs-lang-pl.bin" },
@@ -1308,7 +1362,11 @@
           }
 
           function buildManifest() {
-            const eraseAll = erase.checked === true;
+            const partial = mode?.value === 'partial';
+            const target = FIRMWARE_TARGETS[selHardware.value];
+            const selected = selection(target, partial);
+            const include = key => !partial || selected.has(key);
+            const eraseAll = !partial && erase.checked === true;
             warning.hidden = !eraseAll;
             hint.hidden = eraseAll;
             erase.setAttribute("aria-describedby", eraseAll ? warning.id : hint.id);
@@ -1318,19 +1376,30 @@
             btn._intentionsBlobUrl = null;
             btn.manifest = '';
             if (activateBtn) activateBtn.disabled = true;
+            if (partial && !selected.size) {
+              problem.textContent = t('usbEmpty');
+              return;
+            }
             let intent;
             try {
-              intent = selectedIntentionsBundle('intentions');
+              if (include('intentions')) intent = selectedIntentionsBundle('intentions');
+              if (partial && selected.has('intentions') && !intent) {
+                problem.textContent = t('usbNeedIntent');
+                return;
+              }
             } catch (error) {
               updateIntentionsSummaries();
               return;
             }
 
-            const target = FIRMWARE_TARGETS[selHardware?.value] || FIRMWARE_TARGETS['esp32-c3-01'];
-            const custom = wallpaper?.value === 'custom';
+            const custom = include('wallpaper') && wallpaper?.value === 'custom';
             const imageUrl = custom && window.usbWallpaperPackage?.(selHardware.value);
             if (custom && !imageUrl) return;
-            const rawParts = target.parts.map(part =>
+            // Full installs include the boot chain. Partial updates never write it.
+            const rawParts = target.parts.filter(part => !partial ||
+              (selected.has('firmware') && part.offset === 0x10000) ||
+              (selected.has('wallpaper') && part.path.endsWith('/littlefs.bin'))
+            ).map(part =>
               imageUrl && part.path.endsWith('/littlefs.bin') ? { ...part, path: imageUrl } :
               wallpaper?.value === 'graphic' && part.path.endsWith('/littlefs.bin')
                 ? { ...part, path: part.path.replace(/littlefs\.bin$/, 'graphic.bin') }
@@ -1338,7 +1407,7 @@
 
             // include chosen language
             const lang = languages[selLang.value];
-            rawParts.splice(1, 0, { path: lang.path, offset: target.languageOffset });
+            if (include('language')) rawParts.splice(1, 0, { path: lang.path, offset: target.languageOffset });
 
             // include chosen intentions (optional)
             if (intent) {
@@ -1346,7 +1415,11 @@
               rawParts.push({ path: btn._intentionsBlobUrl, offset: target.intentionsOffset });
             }
 
-            const audio = selectedAudioItem('audioLanguage');
+            const audio = include('audio') ? selectedAudioItem('audioLanguage') : null;
+            if (partial && selected.has('audio') && !audio) {
+              problem.textContent = t('usbNeedAudio');
+              return;
+            }
             if (audio && target.audioOffset !== null) {
               rawParts.push({
                 path: audio.path,
@@ -1354,9 +1427,17 @@
               });
             }
 
+            if (partial && rawParts.length !== selected.size) {
+              problem.textContent = t('usbUnsafe');
+              return;
+            }
+            const summary = options.filter(option => selected.has(option.value))
+              .map(option => option.nextElementSibling.textContent).join(' · ');
             const manifest = {
-              name:    `SmartRosary ${target.label} (${lang.name}${intent ? " / " + (intent.label || intent.id) : ""}${audio && target.audioOffset !== null ? " / " + audio.label + " audio" : ""})`,
-              version: FW_VERSION,     // <-- uses single version variable
+              smartrosary_partial: partial,
+              smartrosary_invalid: partial ? t('usbUnsafe') : undefined,
+              name: partial ? `${target.label} (${summary})` : `SmartRosary ${target.label} (${lang.name}${intent ? " / " + (intent.label || intent.id) : ""}${audio && target.audioOffset !== null ? " / " + audio.label + " audio" : ""})`,
+              version: include('firmware') ? FW_VERSION : '',
               funding_url: "",
               // No Improv Serial. Our pinned dialog reads the explicit choice below.
               // Keep the upstream prompt enabled as a fallback. False means automatic erase.
@@ -1383,7 +1464,17 @@
           }
           erase.checked = false;
           erase.addEventListener("change", buildManifest);
-          selHardware.addEventListener("change", resetErase);
+          function resetComponents() {
+            for (const option of options) option.checked = false;
+            resetErase();
+          }
+          mode?.addEventListener('change', () => {
+            resetComponents();
+            updateIntentionsSummaries();
+          });
+          choices?.addEventListener('change', resetErase);
+          document.addEventListener('usb-locale', resetErase);
+          selHardware.addEventListener("change", resetComponents);
           wallpaper?.addEventListener("change", resetErase);
           window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
           document.addEventListener("closed", event => {
