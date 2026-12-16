@@ -181,6 +181,81 @@
       "url": "wallpaper/gallery/240/kolbe41.png"
     },
     {
+      "id": "joseph",
+      "label": "Józef z Nazaretu",
+      "url": "wallpaper/gallery/240/joseph.png"
+    },
+    {
+      "id": "peter",
+      "label": "Piotr Apostoł",
+      "url": "wallpaper/gallery/240/peter.png"
+    },
+    {
+      "id": "paul",
+      "label": "Paweł Apostoł",
+      "url": "wallpaper/gallery/240/paul.png"
+    },
+    {
+      "id": "magdalene",
+      "label": "Maria Magdalena",
+      "url": "wallpaper/gallery/240/magdalene.png"
+    },
+    {
+      "id": "augustine",
+      "label": "Augustyn z Hippony",
+      "url": "wallpaper/gallery/240/augustine.png"
+    },
+    {
+      "id": "nicholas",
+      "label": "Mikołaj z Miry",
+      "url": "wallpaper/gallery/240/nicholas.png"
+    },
+    {
+      "id": "benedict",
+      "label": "Benedykt z Nursji",
+      "url": "wallpaper/gallery/240/benedict.png"
+    },
+    {
+      "id": "francis",
+      "label": "Franciszek z Asyżu",
+      "url": "wallpaper/gallery/240/francis.png"
+    },
+    {
+      "id": "anthony",
+      "label": "Antoni z Padwy",
+      "url": "wallpaper/gallery/240/anthony.png"
+    },
+    {
+      "id": "clare",
+      "label": "Klara z Asyżu",
+      "url": "wallpaper/gallery/240/clare.png"
+    },
+    {
+      "id": "catherine",
+      "label": "Katarzyna ze Sieny",
+      "url": "wallpaper/gallery/240/catherine.png"
+    },
+    {
+      "id": "avila",
+      "label": "Teresa z Ávili",
+      "url": "wallpaper/gallery/240/avila.png"
+    },
+    {
+      "id": "adalbert",
+      "label": "Wojciech",
+      "url": "wallpaper/gallery/240/adalbert.png"
+    },
+    {
+      "id": "jadwiga",
+      "label": "Jadwiga Królowa",
+      "url": "wallpaper/gallery/240/jadwiga.png"
+    },
+    {
+      "id": "stanislaus",
+      "label": "Stanisław ze Szczepanowa",
+      "url": "wallpaper/gallery/240/stanislaus.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/240/acutis-graphic.png"
@@ -229,6 +304,81 @@
       "id": "kolbe41-graphic",
       "label": "Maksymilian Kolbe · Auschwitz · grafika",
       "url": "wallpaper/gallery/240/kolbe41-graphic.png"
+    },
+    {
+      "id": "joseph-graphic",
+      "label": "Józef z Nazaretu · grafika",
+      "url": "wallpaper/gallery/240/joseph-graphic.png"
+    },
+    {
+      "id": "peter-graphic",
+      "label": "Piotr Apostoł · grafika",
+      "url": "wallpaper/gallery/240/peter-graphic.png"
+    },
+    {
+      "id": "paul-graphic",
+      "label": "Paweł Apostoł · grafika",
+      "url": "wallpaper/gallery/240/paul-graphic.png"
+    },
+    {
+      "id": "magdalene-graphic",
+      "label": "Maria Magdalena · grafika",
+      "url": "wallpaper/gallery/240/magdalene-graphic.png"
+    },
+    {
+      "id": "augustine-graphic",
+      "label": "Augustyn z Hippony · grafika",
+      "url": "wallpaper/gallery/240/augustine-graphic.png"
+    },
+    {
+      "id": "nicholas-graphic",
+      "label": "Mikołaj z Miry · grafika",
+      "url": "wallpaper/gallery/240/nicholas-graphic.png"
+    },
+    {
+      "id": "benedict-graphic",
+      "label": "Benedykt z Nursji · grafika",
+      "url": "wallpaper/gallery/240/benedict-graphic.png"
+    },
+    {
+      "id": "francis-graphic",
+      "label": "Franciszek z Asyżu · grafika",
+      "url": "wallpaper/gallery/240/francis-graphic.png"
+    },
+    {
+      "id": "anthony-graphic",
+      "label": "Antoni z Padwy · grafika",
+      "url": "wallpaper/gallery/240/anthony-graphic.png"
+    },
+    {
+      "id": "clare-graphic",
+      "label": "Klara z Asyżu · grafika",
+      "url": "wallpaper/gallery/240/clare-graphic.png"
+    },
+    {
+      "id": "catherine-graphic",
+      "label": "Katarzyna ze Sieny · grafika",
+      "url": "wallpaper/gallery/240/catherine-graphic.png"
+    },
+    {
+      "id": "avila-graphic",
+      "label": "Teresa z Ávili · grafika",
+      "url": "wallpaper/gallery/240/avila-graphic.png"
+    },
+    {
+      "id": "adalbert-graphic",
+      "label": "Wojciech · grafika",
+      "url": "wallpaper/gallery/240/adalbert-graphic.png"
+    },
+    {
+      "id": "jadwiga-graphic",
+      "label": "Jadwiga Królowa · grafika",
+      "url": "wallpaper/gallery/240/jadwiga-graphic.png"
+    },
+    {
+      "id": "stanislaus-graphic",
+      "label": "Stanisław ze Szczepanowa · grafika",
+      "url": "wallpaper/gallery/240/stanislaus-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -423,6 +573,81 @@
       "url": "wallpaper/gallery/466/kolbe41.png"
     },
     {
+      "id": "joseph",
+      "label": "Józef z Nazaretu",
+      "url": "wallpaper/gallery/466/joseph.png"
+    },
+    {
+      "id": "peter",
+      "label": "Piotr Apostoł",
+      "url": "wallpaper/gallery/466/peter.png"
+    },
+    {
+      "id": "paul",
+      "label": "Paweł Apostoł",
+      "url": "wallpaper/gallery/466/paul.png"
+    },
+    {
+      "id": "magdalene",
+      "label": "Maria Magdalena",
+      "url": "wallpaper/gallery/466/magdalene.png"
+    },
+    {
+      "id": "augustine",
+      "label": "Augustyn z Hippony",
+      "url": "wallpaper/gallery/466/augustine.png"
+    },
+    {
+      "id": "nicholas",
+      "label": "Mikołaj z Miry",
+      "url": "wallpaper/gallery/466/nicholas.png"
+    },
+    {
+      "id": "benedict",
+      "label": "Benedykt z Nursji",
+      "url": "wallpaper/gallery/466/benedict.png"
+    },
+    {
+      "id": "francis",
+      "label": "Franciszek z Asyżu",
+      "url": "wallpaper/gallery/466/francis.png"
+    },
+    {
+      "id": "anthony",
+      "label": "Antoni z Padwy",
+      "url": "wallpaper/gallery/466/anthony.png"
+    },
+    {
+      "id": "clare",
+      "label": "Klara z Asyżu",
+      "url": "wallpaper/gallery/466/clare.png"
+    },
+    {
+      "id": "catherine",
+      "label": "Katarzyna ze Sieny",
+      "url": "wallpaper/gallery/466/catherine.png"
+    },
+    {
+      "id": "avila",
+      "label": "Teresa z Ávili",
+      "url": "wallpaper/gallery/466/avila.png"
+    },
+    {
+      "id": "adalbert",
+      "label": "Wojciech",
+      "url": "wallpaper/gallery/466/adalbert.png"
+    },
+    {
+      "id": "jadwiga",
+      "label": "Jadwiga Królowa",
+      "url": "wallpaper/gallery/466/jadwiga.png"
+    },
+    {
+      "id": "stanislaus",
+      "label": "Stanisław ze Szczepanowa",
+      "url": "wallpaper/gallery/466/stanislaus.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/466/acutis-graphic.png"
@@ -471,6 +696,81 @@
       "id": "kolbe41-graphic",
       "label": "Maksymilian Kolbe · Auschwitz · grafika",
       "url": "wallpaper/gallery/466/kolbe41-graphic.png"
+    },
+    {
+      "id": "joseph-graphic",
+      "label": "Józef z Nazaretu · grafika",
+      "url": "wallpaper/gallery/466/joseph-graphic.png"
+    },
+    {
+      "id": "peter-graphic",
+      "label": "Piotr Apostoł · grafika",
+      "url": "wallpaper/gallery/466/peter-graphic.png"
+    },
+    {
+      "id": "paul-graphic",
+      "label": "Paweł Apostoł · grafika",
+      "url": "wallpaper/gallery/466/paul-graphic.png"
+    },
+    {
+      "id": "magdalene-graphic",
+      "label": "Maria Magdalena · grafika",
+      "url": "wallpaper/gallery/466/magdalene-graphic.png"
+    },
+    {
+      "id": "augustine-graphic",
+      "label": "Augustyn z Hippony · grafika",
+      "url": "wallpaper/gallery/466/augustine-graphic.png"
+    },
+    {
+      "id": "nicholas-graphic",
+      "label": "Mikołaj z Miry · grafika",
+      "url": "wallpaper/gallery/466/nicholas-graphic.png"
+    },
+    {
+      "id": "benedict-graphic",
+      "label": "Benedykt z Nursji · grafika",
+      "url": "wallpaper/gallery/466/benedict-graphic.png"
+    },
+    {
+      "id": "francis-graphic",
+      "label": "Franciszek z Asyżu · grafika",
+      "url": "wallpaper/gallery/466/francis-graphic.png"
+    },
+    {
+      "id": "anthony-graphic",
+      "label": "Antoni z Padwy · grafika",
+      "url": "wallpaper/gallery/466/anthony-graphic.png"
+    },
+    {
+      "id": "clare-graphic",
+      "label": "Klara z Asyżu · grafika",
+      "url": "wallpaper/gallery/466/clare-graphic.png"
+    },
+    {
+      "id": "catherine-graphic",
+      "label": "Katarzyna ze Sieny · grafika",
+      "url": "wallpaper/gallery/466/catherine-graphic.png"
+    },
+    {
+      "id": "avila-graphic",
+      "label": "Teresa z Ávili · grafika",
+      "url": "wallpaper/gallery/466/avila-graphic.png"
+    },
+    {
+      "id": "adalbert-graphic",
+      "label": "Wojciech · grafika",
+      "url": "wallpaper/gallery/466/adalbert-graphic.png"
+    },
+    {
+      "id": "jadwiga-graphic",
+      "label": "Jadwiga Królowa · grafika",
+      "url": "wallpaper/gallery/466/jadwiga-graphic.png"
+    },
+    {
+      "id": "stanislaus-graphic",
+      "label": "Stanisław ze Szczepanowa · grafika",
+      "url": "wallpaper/gallery/466/stanislaus-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -660,6 +960,81 @@
       "url": "wallpaper/gallery/368x448/kolbe41.png"
     },
     {
+      "id": "joseph",
+      "label": "Józef z Nazaretu",
+      "url": "wallpaper/gallery/368x448/joseph.png"
+    },
+    {
+      "id": "peter",
+      "label": "Piotr Apostoł",
+      "url": "wallpaper/gallery/368x448/peter.png"
+    },
+    {
+      "id": "paul",
+      "label": "Paweł Apostoł",
+      "url": "wallpaper/gallery/368x448/paul.png"
+    },
+    {
+      "id": "magdalene",
+      "label": "Maria Magdalena",
+      "url": "wallpaper/gallery/368x448/magdalene.png"
+    },
+    {
+      "id": "augustine",
+      "label": "Augustyn z Hippony",
+      "url": "wallpaper/gallery/368x448/augustine.png"
+    },
+    {
+      "id": "nicholas",
+      "label": "Mikołaj z Miry",
+      "url": "wallpaper/gallery/368x448/nicholas.png"
+    },
+    {
+      "id": "benedict",
+      "label": "Benedykt z Nursji",
+      "url": "wallpaper/gallery/368x448/benedict.png"
+    },
+    {
+      "id": "francis",
+      "label": "Franciszek z Asyżu",
+      "url": "wallpaper/gallery/368x448/francis.png"
+    },
+    {
+      "id": "anthony",
+      "label": "Antoni z Padwy",
+      "url": "wallpaper/gallery/368x448/anthony.png"
+    },
+    {
+      "id": "clare",
+      "label": "Klara z Asyżu",
+      "url": "wallpaper/gallery/368x448/clare.png"
+    },
+    {
+      "id": "catherine",
+      "label": "Katarzyna ze Sieny",
+      "url": "wallpaper/gallery/368x448/catherine.png"
+    },
+    {
+      "id": "avila",
+      "label": "Teresa z Ávili",
+      "url": "wallpaper/gallery/368x448/avila.png"
+    },
+    {
+      "id": "adalbert",
+      "label": "Wojciech",
+      "url": "wallpaper/gallery/368x448/adalbert.png"
+    },
+    {
+      "id": "jadwiga",
+      "label": "Jadwiga Królowa",
+      "url": "wallpaper/gallery/368x448/jadwiga.png"
+    },
+    {
+      "id": "stanislaus",
+      "label": "Stanisław ze Szczepanowa",
+      "url": "wallpaper/gallery/368x448/stanislaus.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/368x448/acutis-graphic.png"
@@ -708,6 +1083,81 @@
       "id": "kolbe41-graphic",
       "label": "Maksymilian Kolbe · Auschwitz · grafika",
       "url": "wallpaper/gallery/368x448/kolbe41-graphic.png"
+    },
+    {
+      "id": "joseph-graphic",
+      "label": "Józef z Nazaretu · grafika",
+      "url": "wallpaper/gallery/368x448/joseph-graphic.png"
+    },
+    {
+      "id": "peter-graphic",
+      "label": "Piotr Apostoł · grafika",
+      "url": "wallpaper/gallery/368x448/peter-graphic.png"
+    },
+    {
+      "id": "paul-graphic",
+      "label": "Paweł Apostoł · grafika",
+      "url": "wallpaper/gallery/368x448/paul-graphic.png"
+    },
+    {
+      "id": "magdalene-graphic",
+      "label": "Maria Magdalena · grafika",
+      "url": "wallpaper/gallery/368x448/magdalene-graphic.png"
+    },
+    {
+      "id": "augustine-graphic",
+      "label": "Augustyn z Hippony · grafika",
+      "url": "wallpaper/gallery/368x448/augustine-graphic.png"
+    },
+    {
+      "id": "nicholas-graphic",
+      "label": "Mikołaj z Miry · grafika",
+      "url": "wallpaper/gallery/368x448/nicholas-graphic.png"
+    },
+    {
+      "id": "benedict-graphic",
+      "label": "Benedykt z Nursji · grafika",
+      "url": "wallpaper/gallery/368x448/benedict-graphic.png"
+    },
+    {
+      "id": "francis-graphic",
+      "label": "Franciszek z Asyżu · grafika",
+      "url": "wallpaper/gallery/368x448/francis-graphic.png"
+    },
+    {
+      "id": "anthony-graphic",
+      "label": "Antoni z Padwy · grafika",
+      "url": "wallpaper/gallery/368x448/anthony-graphic.png"
+    },
+    {
+      "id": "clare-graphic",
+      "label": "Klara z Asyżu · grafika",
+      "url": "wallpaper/gallery/368x448/clare-graphic.png"
+    },
+    {
+      "id": "catherine-graphic",
+      "label": "Katarzyna ze Sieny · grafika",
+      "url": "wallpaper/gallery/368x448/catherine-graphic.png"
+    },
+    {
+      "id": "avila-graphic",
+      "label": "Teresa z Ávili · grafika",
+      "url": "wallpaper/gallery/368x448/avila-graphic.png"
+    },
+    {
+      "id": "adalbert-graphic",
+      "label": "Wojciech · grafika",
+      "url": "wallpaper/gallery/368x448/adalbert-graphic.png"
+    },
+    {
+      "id": "jadwiga-graphic",
+      "label": "Jadwiga Królowa · grafika",
+      "url": "wallpaper/gallery/368x448/jadwiga-graphic.png"
+    },
+    {
+      "id": "stanislaus-graphic",
+      "label": "Stanisław ze Szczepanowa · grafika",
+      "url": "wallpaper/gallery/368x448/stanislaus-graphic.png"
     },
     {
       "id": "pmkdus",
@@ -897,6 +1347,81 @@
       "url": "wallpaper/gallery/448x368/kolbe41.png"
     },
     {
+      "id": "joseph",
+      "label": "Józef z Nazaretu",
+      "url": "wallpaper/gallery/448x368/joseph.png"
+    },
+    {
+      "id": "peter",
+      "label": "Piotr Apostoł",
+      "url": "wallpaper/gallery/448x368/peter.png"
+    },
+    {
+      "id": "paul",
+      "label": "Paweł Apostoł",
+      "url": "wallpaper/gallery/448x368/paul.png"
+    },
+    {
+      "id": "magdalene",
+      "label": "Maria Magdalena",
+      "url": "wallpaper/gallery/448x368/magdalene.png"
+    },
+    {
+      "id": "augustine",
+      "label": "Augustyn z Hippony",
+      "url": "wallpaper/gallery/448x368/augustine.png"
+    },
+    {
+      "id": "nicholas",
+      "label": "Mikołaj z Miry",
+      "url": "wallpaper/gallery/448x368/nicholas.png"
+    },
+    {
+      "id": "benedict",
+      "label": "Benedykt z Nursji",
+      "url": "wallpaper/gallery/448x368/benedict.png"
+    },
+    {
+      "id": "francis",
+      "label": "Franciszek z Asyżu",
+      "url": "wallpaper/gallery/448x368/francis.png"
+    },
+    {
+      "id": "anthony",
+      "label": "Antoni z Padwy",
+      "url": "wallpaper/gallery/448x368/anthony.png"
+    },
+    {
+      "id": "clare",
+      "label": "Klara z Asyżu",
+      "url": "wallpaper/gallery/448x368/clare.png"
+    },
+    {
+      "id": "catherine",
+      "label": "Katarzyna ze Sieny",
+      "url": "wallpaper/gallery/448x368/catherine.png"
+    },
+    {
+      "id": "avila",
+      "label": "Teresa z Ávili",
+      "url": "wallpaper/gallery/448x368/avila.png"
+    },
+    {
+      "id": "adalbert",
+      "label": "Wojciech",
+      "url": "wallpaper/gallery/448x368/adalbert.png"
+    },
+    {
+      "id": "jadwiga",
+      "label": "Jadwiga Królowa",
+      "url": "wallpaper/gallery/448x368/jadwiga.png"
+    },
+    {
+      "id": "stanislaus",
+      "label": "Stanisław ze Szczepanowa",
+      "url": "wallpaper/gallery/448x368/stanislaus.png"
+    },
+    {
       "id": "acutis-graphic",
       "label": "Carlo Acutis · grafika",
       "url": "wallpaper/gallery/448x368/acutis-graphic.png"
@@ -945,6 +1470,81 @@
       "id": "kolbe41-graphic",
       "label": "Maksymilian Kolbe · Auschwitz · grafika",
       "url": "wallpaper/gallery/448x368/kolbe41-graphic.png"
+    },
+    {
+      "id": "joseph-graphic",
+      "label": "Józef z Nazaretu · grafika",
+      "url": "wallpaper/gallery/448x368/joseph-graphic.png"
+    },
+    {
+      "id": "peter-graphic",
+      "label": "Piotr Apostoł · grafika",
+      "url": "wallpaper/gallery/448x368/peter-graphic.png"
+    },
+    {
+      "id": "paul-graphic",
+      "label": "Paweł Apostoł · grafika",
+      "url": "wallpaper/gallery/448x368/paul-graphic.png"
+    },
+    {
+      "id": "magdalene-graphic",
+      "label": "Maria Magdalena · grafika",
+      "url": "wallpaper/gallery/448x368/magdalene-graphic.png"
+    },
+    {
+      "id": "augustine-graphic",
+      "label": "Augustyn z Hippony · grafika",
+      "url": "wallpaper/gallery/448x368/augustine-graphic.png"
+    },
+    {
+      "id": "nicholas-graphic",
+      "label": "Mikołaj z Miry · grafika",
+      "url": "wallpaper/gallery/448x368/nicholas-graphic.png"
+    },
+    {
+      "id": "benedict-graphic",
+      "label": "Benedykt z Nursji · grafika",
+      "url": "wallpaper/gallery/448x368/benedict-graphic.png"
+    },
+    {
+      "id": "francis-graphic",
+      "label": "Franciszek z Asyżu · grafika",
+      "url": "wallpaper/gallery/448x368/francis-graphic.png"
+    },
+    {
+      "id": "anthony-graphic",
+      "label": "Antoni z Padwy · grafika",
+      "url": "wallpaper/gallery/448x368/anthony-graphic.png"
+    },
+    {
+      "id": "clare-graphic",
+      "label": "Klara z Asyżu · grafika",
+      "url": "wallpaper/gallery/448x368/clare-graphic.png"
+    },
+    {
+      "id": "catherine-graphic",
+      "label": "Katarzyna ze Sieny · grafika",
+      "url": "wallpaper/gallery/448x368/catherine-graphic.png"
+    },
+    {
+      "id": "avila-graphic",
+      "label": "Teresa z Ávili · grafika",
+      "url": "wallpaper/gallery/448x368/avila-graphic.png"
+    },
+    {
+      "id": "adalbert-graphic",
+      "label": "Wojciech · grafika",
+      "url": "wallpaper/gallery/448x368/adalbert-graphic.png"
+    },
+    {
+      "id": "jadwiga-graphic",
+      "label": "Jadwiga Królowa · grafika",
+      "url": "wallpaper/gallery/448x368/jadwiga-graphic.png"
+    },
+    {
+      "id": "stanislaus-graphic",
+      "label": "Stanisław ze Szczepanowa · grafika",
+      "url": "wallpaper/gallery/448x368/stanislaus-graphic.png"
     },
     {
       "id": "pmkdus",
