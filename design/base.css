@@ -270,6 +270,13 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
 .usb-device[data-shape=round] .usb-case {width:var(--case-width)}
 .usb-case img {display:block;width:100%;height:100%}
 .usb-device .usb-cable {z-index:2}
+/* Seat the plug against the round case and tuck its metal tip behind the rim. */
+.usb-device[data-shape=round] .usb-case {z-index:3}
+.usb-device[data-shape=round] .usb-cable {left:var(--case-width)}
+.usb-device[data-shape=round] .usb-plug::before {
+  content:""; position:absolute; right:100%; top:18%; width:12%; height:64%;
+  background:linear-gradient(#525861,#b8bcc1 35%,#555a61 78%,#24272d);
+}
 .usb-cable {
   position:absolute; left:calc(var(--case-width)*.978); right:0; top:47.8%; height:4.4%;
 }
