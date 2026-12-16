@@ -24,6 +24,10 @@ function installationTabs() {
     buttons.set(id, button);
     nav.append(button);
   }
+  document.getElementById('openUsbWallpapers')?.addEventListener('click', () => {
+    select('USB');
+    document.getElementById('wallpaperUsb')?.focus({preventScroll:true});
+  });
   grid.before(nav);
   select(location.hash.startsWith('#ota') ? 'Bluetooth' : 'USB');
   // The fragment can already be set after switching back to the USB tab.

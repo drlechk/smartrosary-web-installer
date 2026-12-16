@@ -336,7 +336,7 @@ html[data-sr-theme="dark"] #usbEraseWarning {
   color:#ffddd3; background:#421f24; border-color:#ff8f78;
 }
 
-/* The two transports share the five device-native previews. */
+/* Full sets are part of USB installation only. */
 #otaWallpaperBox {grid-column:1/-1; text-align:center}
 .wallpaper-notice {
   max-width:64ch; margin:16px auto 0; padding:14px 18px; text-align:left;
@@ -345,8 +345,7 @@ html[data-sr-theme="dark"] #usbEraseWarning {
 }
 .wallpaper-notice p {margin:8px 0 0}
 .wallpaper-notice a {color:var(--sr-blue); font-weight:700; text-underline-offset:3px}
-#otaWallpaperBox h2 label {font:inherit; color:inherit}
-#otaWallpaperBox .hint {margin:8px auto 16px; max-width:64ch}
+#openUsbWallpapers {display:inline-block; padding:12px 24px; color:var(--sr-blue); font-weight:700}
 .wallpaper-strip {
   display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center;
   gap:clamp(4px,.75vw,10px); margin:10px auto 6px; max-width:510px;

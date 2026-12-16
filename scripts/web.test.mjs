@@ -131,17 +131,19 @@ test('first installation defaults to portrait, with audio instructions only on S
   assert.equal(titles.size,7);
 });
 
-test('Bluetooth warns about replacing the full set and offers single images', () => {
+test('Bluetooth links to single images and USB without offering a package upload', () => {
   const panel = readFileSync('dist/index.html','utf8').split('id="otaWallpaperBox"')[1].split('id="usbBox"')[0];
   assert.match(panel, /id="wallpaperWarning" data-wp="wallpaperPackHint"/);
-  assert.match(panel, /aria-describedby="wallpaperWarning"/);
+  assert.match(panel, /href="#usbBox"/);
+  assert.doesNotMatch(panel, /uploadBtn|wallpaperBle|previewBle|<select/);
+  assert.match(readFileSync('dist/index.html','utf8'), /id="wallpaperUsb"/);
   assert.ok(panel.includes('https://drlechk.github.io/smartrosary-dashboard/#wpTitle'));
   assert.ok(panel.includes('https://drlechk.github.io/smartrosary/app.html'));
   for (const lang of ['en','pl','de','es','fr','pt','it']) {
     const window = {};
     new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
     const strings = window.SmartRosaryLocales[lang]('1.75','1');
-    assert.match(strings.wallpaperPackHint, /Bluetooth/);
+    assert.match(strings.wallpaperPackHint, /USB/);
     for (const [,key] of panel.matchAll(/data-wp="([^"]+)"/g)) assert.ok(strings[key],lang+' '+key);
   }
 });

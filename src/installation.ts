@@ -14,7 +14,7 @@ const instructions = {
     "silent": "The C3 has no speech output. USB installation skips audio on this model.",
     "write": "Select “Erase the entire device before flashing” only for a clean install after a backup. This deletes all device data, including prayer history, settings and intentions. Click Connect & Upload, choose the serial port and check the model and erase option before confirming.",
     "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
-    "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. With firmware v1.75 or later, switch packages under Bluetooth in the web installer or Updates in the app. Approve access and wait for the restart after the fifth image. PMK Düsseldorf is available separately. Warning! Installing via Bluetooth deletes all five previous package wallpapers and replaces them with the selected set. Personal wallpapers are kept. Use the dashboard or the Smart Rosary app to add individual images."
+    "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK Düsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
   },
   "de": {
     "title": "Installationsanleitung",
@@ -30,7 +30,7 @@ const instructions = {
     "silent": "Der C3 hat keine Sprachausgabe. Die USB-Installation überspringt bei diesem Modell die Audiodaten.",
     "write": "Aktiviere „Vor dem Flashen vollständig löschen“ nur für eine Neuinstallation nach der Datensicherung. Dadurch gehen alle Daten auf dem Gerät verloren, auch der Gebetsverlauf, die Einstellungen und die Intentionen. Klicke auf „Verbinden & Hochladen“, wähle den seriellen Anschluss und prüfe Modell und Löschoption vor der Bestätigung.",
     "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Gerät bei Bedarf neu, prüfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
-    "update": "Bluetooth ist für bereits installierte Geräte gedacht. Wähle das gewünschte Update, dann den passenden Smart Rosary und bestätige den Zugriff auf seinem Display. Ab Firmware v1.75 kannst du im Web-Installer unter Bluetooth oder in der App unter Updates das Hintergrundpaket wechseln. Bestätige den Zugriff und warte nach dem fünften Bild auf den Neustart. PMK Düsseldorf ist als Einzelbild verfügbar. Achtung! Über Bluetooth werden alle fünf bisherigen Paketbilder gelöscht und durch das gewählte Paket ersetzt. Eigene Bilder bleiben erhalten. Einzelne Bilder kannst du über das Dashboard oder die Smart Rosary App hinzufügen."
+    "update": "Bluetooth ist für bereits installierte Geräte gedacht. Wähle das gewünschte Update, dann den passenden Smart Rosary und bestätige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK Düsseldorf überträgst du per Bluetooth mit dem Dashboard oder der Smart Rosary App."
   },
   "pl": {
     "title": "Instrukcja instalacji",
@@ -46,7 +46,7 @@ const instructions = {
     "silent": "C3 nie obsługuje mowy. Instalator USB pomija nagrania dla tego modelu.",
     "write": "Wybierz „Wyczyść całą pamięć przed instalacją” tylko przy czystej instalacji po wykonaniu kopii zapasowej. Utracisz wszystkie dane urządzenia, w tym historię modlitwy, ustawienia i intencje. Kliknij „Połącz i wgraj”, wybierz port szeregowy i przed potwierdzeniem sprawdź model i opcję kasowania.",
     "finish": "Nie odłączaj kabla do zakończenia instalacji. W razie potrzeby uruchom urządzenie ponownie. Sprawdź język i połącz aplikację, aby ustawić zegar. Jeśli nie ma portu, wypróbuj inny kabel lub port USB.",
-    "update": "Bluetooth służy do aktualizacji po instalacji. Wybierz aktualizację i właściwy Smart Rosary, a następnie zezwól na dostęp na ekranie urządzenia. Od wersji v1.75 możesz zmienić pakiet przez Bluetooth w instalatorze lub w sekcji aktualizacji w aplikacji. Zezwól na dostęp i poczekaj na restart po piątej tapecie. PMK Düsseldorf jest dostępna osobno. Uwaga! Instalacja przez Bluetooth usuwa wszystkie pięć tapet z poprzedniego pakietu i zastępuje je wybranym zestawem. Własne tapety pozostają. Pojedyncze obrazy można dodać w panelu lub w aplikacji Smart Rosary."
+    "update": "Bluetooth służy do aktualizacji po instalacji. Wybierz aktualizację i właściwy Smart Rosary, a następnie zezwól na dostęp na ekranie urządzenia. Całe pakiety tapet instaluj tylko przez USB. Zastąpi to wszystkie tapety, również własne. Pojedyncze tapety, np. PMK Düsseldorf, prześlij przez Bluetooth w panelu lub aplikacji Smart Rosary."
   },
   "fr": {
     "title": "Guide d’installation",
@@ -62,7 +62,7 @@ const instructions = {
     "silent": "Le C3 ne propose pas de synthèse vocale. L’installation USB ignore les données audio de ce modèle.",
     "write": "Cochez « Tout effacer avant l’installation » uniquement pour une installation à neuf après sauvegarde. Toutes les données seront perdues, y compris l’historique de prière, les réglages et les intentions. Cliquez sur « Connecter et téléverser », choisissez le port série et vérifiez le modèle et l’option d’effacement avant de confirmer.",
     "finish": "Laissez le câble branché jusqu’à la fin. Redémarrez si nécessaire, vérifiez la langue et connectez l’application pour régler l’heure. Si le port manque, essayez un autre câble ou port USB.",
-    "update": "Bluetooth sert aux mises à jour après installation. Choisissez la mise à jour et le bon Smart Rosary, puis autorisez l’accès sur son écran. Dès la version v1.75, changez de pack via Bluetooth dans l’installateur web ou dans les mises à jour de l’application. Autorisez l’accès et attendez le redémarrage après la cinquième image. PMK Düsseldorf est disponible séparément. Attention ! L’installation par Bluetooth supprime les cinq fonds d’écran du pack précédent et les remplace par ceux du pack choisi. Vos images personnelles sont conservées. Pour ajouter une seule image, utilisez le tableau de bord ou l’application Smart Rosary."
+    "update": "Bluetooth sert aux mises à jour après installation. Choisissez la mise à jour et le bon Smart Rosary, puis autorisez l’accès sur son écran. Les packs complets s’installent uniquement par USB. Toutes les images de fond sont remplacées, y compris les images personnelles. Pour une seule image comme PMK Düsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l’application Smart Rosary."
   },
   "es": {
     "title": "Guía de instalación",
@@ -78,7 +78,7 @@ const instructions = {
     "silent": "El C3 no tiene salida de voz. La instalación USB omite los datos de audio en este modelo.",
     "write": "Marca «Borrar toda la memoria antes de instalar» solo para una instalación limpia tras hacer una copia de seguridad. Se perderán todos los datos, incluidos el historial de oración, los ajustes y las intenciones. Pulsa «Conectar y subir», elige el puerto serie y comprueba el modelo y la opción de borrado antes de confirmar.",
     "finish": "Mantén el cable conectado hasta que termine la instalación. Reinicia si hace falta, comprueba el idioma y conecta la aplicación para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
-    "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualización y el Smart Rosary correcto y autoriza el acceso en la pantalla. Desde la versión v1.75, cambia el paquete en Bluetooth del instalador web o en Actualizaciones de la app. Autoriza el acceso y espera al reinicio tras la quinta imagen. PMK Düsseldorf se ofrece por separado. ¡Atención! La instalación por Bluetooth elimina los cinco fondos del paquete anterior y los sustituye por los del paquete elegido. Tus imágenes personales se conservan. Puedes añadir imágenes individuales desde el panel o la aplicación Smart Rosary."
+    "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualización y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, también los personales. Envía imágenes individuales como PMK Düsseldorf por Bluetooth desde el panel o la aplicación Smart Rosary."
   },
   "pt": {
     "title": "Guia de instalação",
@@ -94,7 +94,7 @@ const instructions = {
     "silent": "O C3 não tem saída de voz. A instalação USB ignora os dados de áudio neste modelo.",
     "write": "Selecione «Apagar toda a memória antes de instalar» apenas para uma instalação de raiz após uma cópia de segurança. Todos os dados serão perdidos, incluindo o histórico de oração, as definições e as intenções. Prima «Conectar e enviar», escolha a porta série e verifique o modelo e a opção de apagar antes de confirmar.",
     "finish": "Mantenha o cabo ligado até concluir. Reinicie se necessário, confirme o idioma e ligue a aplicação para acertar o relógio. Se não aparecer a porta, tente outro cabo ou porta USB.",
-    "update": "O Bluetooth permite atualizar um dispositivo já instalado. Selecione a atualização e o Smart Rosary correto e autorize o acesso no ecrã. Desde a versão v1.75, muda o pacote por Bluetooth no instalador web ou em Atualizações na aplicação. Autoriza o acesso e aguarda o reinício após a quinta imagem. O fundo PMK Düsseldorf está disponível separadamente. Atenção! A instalação por Bluetooth apaga os cinco fundos do pacote anterior e substitui-os pelos do pacote escolhido. As imagens pessoais são mantidas. Para adicionar imagens individuais, use o painel ou a aplicação Smart Rosary."
+    "update": "O Bluetooth permite atualizar um dispositivo já instalado. Selecione a atualização e o Smart Rosary correto e autorize o acesso no ecrã. Os pacotes completos instalam-se apenas por USB. Todos os fundos são substituídos, incluindo os pessoais. Transfira imagens individuais como PMK Düsseldorf por Bluetooth no painel ou na aplicação Smart Rosary."
   },
   "it": {
     "title": "Guida all’installazione",
@@ -110,7 +110,7 @@ const instructions = {
     "silent": "Il C3 non ha uscita vocale. L’installazione USB salta i dati audio su questo modello.",
     "write": "Seleziona «Cancella tutta la memoria prima di installare» solo per un’installazione pulita dopo il backup. Perderai tutti i dati, compresi la cronologia delle preghiere, le impostazioni e le intenzioni. Premi «Connetti e carica», scegli la porta seriale e verifica il modello e l’opzione di cancellazione prima di confermare.",
     "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l’app per regolare l’ora. Se la porta non appare, prova un altro cavo o un’altra porta USB.",
-    "update": "Bluetooth serve per aggiornare un dispositivo già configurato. Scegli l’aggiornamento e lo Smart Rosary corretto, poi autorizza l’accesso sullo schermo. Dalla versione v1.75 puoi cambiare pacchetto tramite Bluetooth nel programma di installazione web o in Aggiornamenti nell’app. Autorizza l’accesso e attendi il riavvio dopo la quinta immagine. PMK Düsseldorf è disponibile separatamente. Attenzione! L’installazione tramite Bluetooth elimina tutti e cinque gli sfondi del pacchetto precedente e li sostituisce con quelli selezionati. Le immagini personali vengono conservate. Puoi aggiungere singole immagini dalla dashboard o dall’app Smart Rosary."
+    "update": "Bluetooth serve per aggiornare un dispositivo già configurato. Scegli l’aggiornamento e lo Smart Rosary corretto, poi autorizza l’accesso sullo schermo. I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali. Invia singole immagini come PMK Düsseldorf tramite Bluetooth dalla dashboard o dall’app Smart Rosary."
   }
 } as const;
 

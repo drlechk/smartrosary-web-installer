@@ -539,14 +539,9 @@
         </div>
       </div>
 
-      <!-- Bluetooth wallpaper transfer -->
+      <!-- Bluetooth supports individual wallpapers in the dashboard and app. -->
       <div class="uploadBox" id="otaWallpaperBox">
-        <h2><label for="wallpaperBle" data-wp="wallpaperPackage">Wallpaper package</label></h2>
-        <select id="wallpaperBle" autocomplete="off">
-                <option value="painted" data-wp="paintedPackage">Painted (default)</option>
-                <option value="graphic" data-wp="graphicPackage">Graphic</option>
-              </select>
-              <div id="previewBle" class="wallpaper-strip" aria-live="polite"></div>
+        <h2 data-wp="wallpaperPackage">Wallpaper package</h2>
         <div class="wallpaper-notice">
           <strong id="wallpaperWarning" data-wp="wallpaperPackHint"></strong>
           <p><span data-wp="wallpaperIndividual"></span> ·
@@ -555,8 +550,7 @@
             <a href="https://drlechk.github.io/smartrosary/app.html" target="_blank" rel="noopener">Smart Rosary App</a>
           </p>
         </div>
-        <p class="hint"><span data-wp="wallpaperPackRequires"></span> <span data-wp="wallpaperPackRestart"></span></p>
-        <button id="uploadWallpaperBtn" aria-describedby="wallpaperWarning" type="button" class="uploadBtn" disabled>Connect &amp; Upload</button>
+        <a id="openUsbWallpapers" href="#usbBox">USB →</a>
       </div>
       <!-- USB -->
       <div class="uploadBox" id="usbBox">
@@ -1399,7 +1393,6 @@
     <script>
       // UUIDs — MUST match firmware (lowercase)
       const SERVICE_UUID       = '12345678-1234-5678-1234-56789abcdef0';
-      const WALL_SERVICE = '12345678-1234-5678-1234-56789abcf000';
       const FIRMWARE_CHAR_UUID = '12345678-1234-5678-1234-56789abcdef1';
       const INTENTS_CHAR_UUID  = '12345678-1234-5678-1234-56789abcde10';
       const LANG_CHAR_UUID     = '12345678-1234-5678-1234-56789abcde20';
@@ -1590,7 +1583,7 @@
         return profile;
       }
 
-      async function readFirmwareVersion(svc, requireKnownHardware = false) {
+      async function readFirmwareVersion(svc) {
         connectedHardwareId = '';
         let fwVersion = '';
         try {
@@ -1618,7 +1611,6 @@
         }
 
         if (!Object.hasOwn(FIRMWARE_TARGETS, connectedHardwareId)) {
-          if (requireKnownHardware) return "";
           console.warn(`[BLE OTA] Unknown hardware target; assuming ESP32-C3.`);
           connectedHardwareId = 'esp32-c3-01';
         }
@@ -1632,7 +1624,7 @@
       // More robust BLE discovery: prefer service filter, fallback to acceptAllDevices
       async function connectBLE(svcUuid, charUuid, options = {}){
         if (window.GlobalUI) GlobalUI.setStatus(t('statusConnecting'));
-        const optionalServices = [svcUuid, SERVICE_UUID, ...(options.wallpapers ? [WALL_SERVICE] : [])];
+        const optionalServices = [svcUuid, SERVICE_UUID];
         // 1) Pick device (prefer service filter; fallback acceptAllDevices)
         try {
           device = await navigator.bluetooth.requestDevice({
@@ -1670,12 +1662,7 @@
           throw new Error(t('errorConsent'));
         }
 
-        connectedFirmwareVersion = await readFirmwareVersion(svc, options.wallpapers);
-        if (options.wallpapers) {
-          if (!connectedFirmwareVersion || compareFirmwareVersions(connectedFirmwareVersion, '1.75') < 0)
-            throw new Error(t('wallpaperPackRequires'));
-          return gatt.getPrimaryService(WALL_SERVICE);
-        }
+        connectedFirmwareVersion = await readFirmwareVersion(svc);
         console.log(`[BLE OTA] Connected device version:`, connectedFirmwareVersion);
         updateBleAudioCardVisibility();
 

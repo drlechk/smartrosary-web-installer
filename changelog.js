@@ -6,7 +6,7 @@ window.SmartRosaryChangelog = [
   "changes": [
     {
       "hash": "78a04da",
-      "text": "Firmware v1.75 shows the Marian emblem on deep blue for two seconds at startup. USB installations include the new painted wallpapers with Fátima as the default. Firmware-only updates keep your existing wallpapers. With firmware v1.75 or later, switch packages under Bluetooth in the web installer or Updates in the app. Approve access and wait for the restart after the fifth image. PMK Düsseldorf is available separately."
+      "text": "Firmware v1.75 shows the Marian emblem on deep blue for two seconds at startup. USB installations include the new painted wallpapers with Fátima as the default. Firmware-only updates keep your existing wallpapers. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK Düsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
     }
   ]
 },

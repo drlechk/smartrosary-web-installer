@@ -23,13 +23,13 @@ USB installs five painted images by default or five graphic images on request.
 Both selections replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
 `graphic.bin`. The build extracts the exact five LVGL files from each image
-for previews and Bluetooth. Keep all eight filesystems in sync with firmware.
+for previews. Keep all eight filesystems in sync with firmware.
 
-Bluetooth package uploads require a recognized board and firmware v1.75 or
-later. After device consent, verify the preview and confirm replacement of
-all five package images. Personal files are kept. For individual images, use the [dashboard wallpaper panel](https://drlechk.github.io/smartrosary-dashboard/#wpTitle) or the [Smart Rosary app](https://drlechk.github.io/smartrosary/app.html). If space is insufficient, back up
-your files before freeing space. After interruption reconnect and resend all
-five images. PMK Düsseldorf is available separately in the preset catalog.
+Complete packages are installed over USB only. Back up personal images before
+flashing, even if a full device erase is disabled. To add an individual image
+over Bluetooth, use the [dashboard wallpaper panel](https://drlechk.github.io/smartrosary-dashboard/#wpTitle)
+or the [Smart Rosary app](https://drlechk.github.io/smartrosary/app.html).
+PMK Düsseldorf is available separately in the preset catalog.
 
 ## USB storage
 
