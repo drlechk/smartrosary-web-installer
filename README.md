@@ -20,7 +20,8 @@ The USB tab defaults to the Waveshare ESP32-S3 Touch AMOLED 1.8 V2 portrait buil
 ## Wallpaper packages
 
 USB installs five painted images by default or five graphic images on request.
-Both selections replace the entire wallpaper partition. Each hardware directory
+The gallery can also combine individual images from both styles. Choose up to five on C3 or ten on AMOLED, consistent with the management clients. Quick Start restores the five painted defaults. Applying the selection prepares a local LittleFS image. Only the USB install button writes to the device.
+All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
 `graphic.bin`. The build extracts the exact five LVGL files from each image
 for previews. Keep all eight filesystems in sync with firmware.
@@ -183,3 +184,9 @@ Credit **SmartRosary and its contributors**. Noncommercial forks and changes are
 ## Page header
 
 The Marian emblem stays the same for every device and connection state. The USB illustration and wallpaper previews remain in their installation panels.
+
+### Gallery assets
+
+Keep the PNGs and catalog in `wallpaper/gallery` in sync with the device sizes in smartrosary-wallpaper. Mystery IDs are joyful, luminous, sorrowful and glorious. Check that the generated USB manifest has exactly one wallpaper partition at the selected board offset. The custom package uses a local Blob URL.
+
+The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlefs/LICENSE.md). To rebuild the bundled WebAssembly module, install Emscripten and run `sh scripts/build-wallpaper-fs.sh /path/to/littlefs` from the installer root. Normal web builds use the checked-in module.

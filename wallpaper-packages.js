@@ -69,17 +69,97 @@
     return button;
   }
 
+  const launch=byId('wallGallery');
+  let active=null;
+  let previousIds=[];
+  function discardPackage(){
+    if(active)URL.revokeObjectURL(active.url);
+    active=null;
+    usb.querySelector('[value=custom]')?.remove();
+  }
+  window.usbWallpaperPackage=model=>active?.model===model ? active.url : null;
+  const catalogKey=([w,h])=>w===h?String(w):w+'x'+h;
+  async function get(url){
+    const res=await fetch(url,{cache:'no-cache'});
+    if(!res.ok)throw Error(t('wallpaperPackFailed'));
+    return res;
+  }
+  async function encode(item,width,height){
+    const image=new Image();
+    image.src=item.url;
+    await image.decode();
+    if(image.naturalWidth!==width||image.naturalHeight!==height)throw Error('Image size');
+    const canvas=document.createElement('canvas');
+    canvas.width=width;
+    canvas.height=height;
+    const ctx=canvas.getContext('2d',{willReadFrequently:true});
+    ctx.drawImage(image,0,0);
+    return wallpaperPixels(ctx.getImageData(0,0,width,height).data,width,height);
+  }
+  async function buildSelection(model,chosen){
+    const [width,height]=sizes[model];
+    const wasm=await (await get('vendor/littlefs/wallpaper.wasm')).arrayBuffer();
+    const entries=[];
+    for(const item of chosen){
+      const stem=item.id.replace(/-graphic$/,'-g');
+      const filename=String(entries.length+1).padStart(2,'0')+'_'+stem+'.bin';
+      entries.push({width,height,filename,bytes:await encode(item,width,height),
+        label:wallpaperGallery.describe(item).name});
+    }
+    const image=await packWallpapers(wasm,width,height,entries);
+    if(model!==hardware.value)throw Error('Hardware changed');
+    discardPackage();
+    const url=URL.createObjectURL(new Blob([image],{type:'application/octet-stream'}));
+    active={model,url,entries};
+    previousIds=chosen.map(item=>item.id);
+    usb.add(new Option(wallpaperGallery.labels()[17]+' · '+entries.length,'custom',false,true));
+    usb.dispatchEvent(new Event('change'));
+  }
+  launch.onclick=async()=>{
+    const model=hardware.value;
+    const [width,height]=sizes[model];
+    launch.disabled=true;
+    try{
+      const data=await (await get('wallpaper/gallery/catalog.json')).json();
+      if(model!==hardware.value)return;
+      const items=data[catalogKey(sizes[model])];
+      const initial=usb.value==='custom'||previousIds.length ? previousIds.filter(id=>items.some(item=>item.id===id))
+        : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''));
+      wallpaperGallery.show({items,round:width===height,initial,defaults:ids,
+        limit:width===240?5:10,apply:chosen=>buildSelection(model,chosen),error:t('wallpaperPackFailed')});
+    }catch{alert(t('wallpaperPackFailed'))}
+    finally{launch.disabled=false}
+  };
+  hardware.addEventListener('change',()=>{
+    if(active){
+      discardPackage();
+      usb.value='painted';
+      usb.dispatchEvent(new Event('change'));
+    }
+  });
+  usb.addEventListener('change',event=>{
+    if(usb.value!=='custom'){
+      if(active)discardPackage();
+      if(event.isTrusted)previousIds=[];
+    }
+  });
+
   async function preview() {
-    document.querySelector('.usb-case img').src =
-      usb.value === 'graphic' ? 'design/rosary-usb-graphic.webp' : 'design/rosary-usb.webp';
-    const job = load(hardware.value, usb.value);
+    const [w,h]=sizes[hardware.value];
+    const shape=w===h?'round':w>h?'landscape':'portrait';
+    document.querySelector('.usb-device').dataset.shape=shape;
+    const img=document.querySelector('.usb-case img');
+    const variant=usb.value==='graphic'?'-graphic':'';
+    img.src='design/rosary-usb'+(shape==='portrait'?'':'-'+shape)+variant+'.webp';
+    img.width=w;img.height=h;
+    const job=usb.value==='custom'?Promise.resolve(active?.entries):load(hardware.value, usb.value);
     strip.replaceChildren();
     strip.setAttribute('aria-busy','true');
     strip.job = job;
     try {
       const items = await job;
       if (strip.job !== job) return;
-      strip.replaceChildren(...items.map((item,i) => thumbnail(item,names()[i])));
+      strip.replaceChildren(...items.map((item,i) => thumbnail(item,item.label||names()[i])));
     } catch {
       if (strip.job !== job) return;
       const retry = document.createElement('button');
@@ -93,6 +173,8 @@
   }
 
   function refresh() {
+    launch.textContent=wallpaperGallery.labels()[0];
+    if(active)usb.selectedOptions[0].textContent=wallpaperGallery.labels()[17]+' · '+active.entries.length;
     document.querySelectorAll('[data-wp]').forEach(el => el.textContent=t(el.dataset.wp));
     preview();
   }

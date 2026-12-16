@@ -439,6 +439,7 @@
     <script src="audio-catalog.js"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js"></script>
     <link rel="stylesheet" href="design/base.css">
+  <link rel="stylesheet" href="design/gallery.css">
   <script defer src="design/site.js"></script>
 </head>
 	  <body>
@@ -615,6 +616,7 @@
                 <option value="painted" data-wp="paintedPackage">Painted (default)</option>
                 <option value="graphic" data-wp="graphicPackage">Graphic</option>
               </select>
+              <button type="button" id="wallGallery">Wallpaper gallery</button>
               <div id="previewUsb" class="wallpaper-strip" aria-live="polite"></div>
                 <p class="hint" data-wp="wallpaperUsbWarning"></p>
               </td>
@@ -1321,7 +1323,11 @@
             }
 
             const target = FIRMWARE_TARGETS[selHardware?.value] || FIRMWARE_TARGETS['esp32-c3-01'];
+            const custom = wallpaper?.value === 'custom';
+            const imageUrl = custom && window.usbWallpaperPackage?.(selHardware.value);
+            if (custom && !imageUrl) return;
             const rawParts = target.parts.map(part =>
+              imageUrl && part.path.endsWith('/littlefs.bin') ? { ...part, path: imageUrl } :
               wallpaper?.value === 'graphic' && part.path.endsWith('/littlefs.bin')
                 ? { ...part, path: part.path.replace(/littlefs\.bin$/, 'graphic.bin') }
                 : part);
@@ -1923,6 +1929,8 @@
         setProgress(1, 1);
       }
     </script>
+    <script src="design/gallery.js"></script>
+    <script src="wallpaper-fs.js"></script>
     <script src="wallpaper-packages.js"></script>
   </body>
 </html>

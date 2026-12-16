@@ -257,7 +257,7 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
 #usbBox .hint {text-align:left}
 #usbBox [data-audio-preview-link] {display:inline-block}
 #usbBox .intentions-disclosure summary {border-radius:8px; align-items:center}
-/* Static portrait view from the Quick Start charging lesson, without callouts. */
+/* Device preview from the Quick Start charging lesson, without callouts. */
 .usb-visual {
   --case-width:min(67.7%,221px);
   margin:0 -24px 0 0; color:var(--sr-muted); font:600 15px/1.5 Manrope,sans-serif;
@@ -365,3 +365,17 @@ html[data-site] .wallpaper-strip button.wallpaper-thumb {
 .wallpaper-zoom canvas {display:block; width:auto; height:auto; max-width:80vw; max-height:72vh; border-radius:12%; margin:auto}
 .wallpaper-zoom canvas.round {border-radius:50%}
 .wallpaper-zoom button {display:block; margin:12px auto 0}
+
+#usbBox #wallGallery {margin-top:8px;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:var(--sr-soft);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:11px;font-weight:700;cursor:pointer}
+#usbBox #wallGallery::before {content:"▦";font-size:21px}
+.usb-device[data-shape=round] .usb-case{aspect-ratio:1;border-radius:50%}
+.usb-device[data-shape=round] .usb-case::after{display:none}
+.usb-device[data-shape=round] .usb-case img{border-radius:50%;top:7%}
+.usb-device[data-shape=landscape]{padding-bottom:72px}
+.usb-device[data-shape=landscape] .usb-case{aspect-ratio:1.2;border-radius:14% / 17%}
+.usb-device[data-shape=landscape] .usb-case::before{inset:0 0 6% 0}
+.usb-device[data-shape=landscape] .usb-case::after{transform:rotate(90deg);height:94%;width:2%;right:49%;top:50%}
+.usb-device[data-shape=landscape] .usb-case img{top:3.4%;left:5.8%;width:88.4%;border-radius:12% / 15%}
+.usb-device[data-shape=landscape] .usb-cable{transform-origin:left center;transform:rotate(90deg);left:calc(var(--case-width)*.5);width:74px;top:auto;bottom:72px;height:9px}
+.usb-device[data-shape=landscape] .usb-cable::before{mask-image:linear-gradient(to right,#000 73%,transparent)}
+@media(max-width:940px){.usb-device[data-shape=landscape] .usb-cable{height:5px}}

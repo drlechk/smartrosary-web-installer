@@ -25,3 +25,28 @@ test('wallpaper preview is isolated from Bluetooth transfers',()=>{
   assert.doesNotMatch(js,/connectBLE|writeGatt|wallpaperBle|previewBle|0x23/);
   assert.match(js,/load\(hardware.value, usb.value\)/);
 });
+
+test('the offline USB gallery includes both styles for each mystery and enforces device limits',async()=>{
+  const {packWallpapers}=await import('../wallpaper-fs.js').then(m=>m.default);
+  const bytes=readFileSync(new URL('dist/vendor/littlefs/wallpaper.wasm',root));
+  const catalog=JSON.parse(readFileSync(new URL('dist/wallpaper/gallery/catalog.json',root)));
+  for(const [dir,w,h] of models){
+    const items=catalog[w===h?w:w+'x'+h];
+    for(const id of ['joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
+      for(const suffix of ['','-graphic']){
+        const item=items.find(a=>a.id===id+suffix);
+        const png=readFileSync(new URL('dist/'+item.url,root));
+        assert.equal(png.readUInt32BE(16),w);
+        assert.equal(png.readUInt32BE(20),h);
+      }
+    }
+    const data=[...images(dir,'painted'),...images(dir,'graphic')];
+    const files=data.slice(0,w===240?5:10).map((bytes,i)=>({filename:i+'_test.bin',bytes}));
+    const image=await packWallpapers(bytes,w,h,files);
+    assert.equal(image.length,w===240?0xdd000:0x500000);
+    assert.equal(Buffer.from(image).toString('ascii',8,16),'littlefs');
+    await assert.rejects(packWallpapers(bytes,w,h,[...files,files[0]]),/count/);
+    await assert.rejects(packWallpapers(bytes,w,h,[]),/count/);
+    await assert.rejects(packWallpapers(bytes,w,h,[files[0],files[0]]),/write/);
+  }
+});

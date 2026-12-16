@@ -1,0 +1,575 @@
+{
+  "240": [
+    {
+      "id": "fatima",
+      "label": "Matka Boska Fatimska",
+      "url": "wallpaper/gallery/240/fatima.png"
+    },
+    {
+      "id": "jezus",
+      "label": "Jezus Miłosierny",
+      "url": "wallpaper/gallery/240/jezus.png"
+    },
+    {
+      "id": "guadalupe",
+      "label": "Matka Boska z Guadalupe",
+      "url": "wallpaper/gallery/240/guadalupe.png"
+    },
+    {
+      "id": "czestochowa",
+      "label": "Matka Boska Częstochowska",
+      "url": "wallpaper/gallery/240/czestochowa.png"
+    },
+    {
+      "id": "medjugorje",
+      "label": "Matka Boska z Medjugorje",
+      "url": "wallpaper/gallery/240/medjugorje.png"
+    },
+    {
+      "id": "joyful",
+      "label": "Tajemnice radosne",
+      "url": "wallpaper/gallery/240/joyful.png"
+    },
+    {
+      "id": "luminous",
+      "label": "Tajemnice światła",
+      "url": "wallpaper/gallery/240/luminous.png"
+    },
+    {
+      "id": "sorrowful",
+      "label": "Tajemnice bolesne",
+      "url": "wallpaper/gallery/240/sorrowful.png"
+    },
+    {
+      "id": "glorious",
+      "label": "Tajemnice chwalebne",
+      "url": "wallpaper/gallery/240/glorious.png"
+    },
+    {
+      "id": "neviges",
+      "label": "Matka Boża z Neviges",
+      "url": "wallpaper/gallery/240/neviges.png"
+    },
+    {
+      "id": "gietrzwald",
+      "label": "Matka Boża Gietrzwałdzka",
+      "url": "wallpaper/gallery/240/gietrzwald.png"
+    },
+    {
+      "id": "lasalette",
+      "label": "Matka Boża z La Salette",
+      "url": "wallpaper/gallery/240/lasalette.png"
+    },
+    {
+      "id": "lourdes",
+      "label": "Matka Boża z Lourdes",
+      "url": "wallpaper/gallery/240/lourdes.png"
+    },
+    {
+      "id": "fatima-graphic",
+      "label": "Matka Boska Fatimska · grafika",
+      "url": "wallpaper/gallery/240/fatima-graphic.png"
+    },
+    {
+      "id": "jezus-graphic",
+      "label": "Jezus Miłosierny · grafika",
+      "url": "wallpaper/gallery/240/jezus-graphic.png"
+    },
+    {
+      "id": "guadalupe-graphic",
+      "label": "Matka Boska z Guadalupe · grafika",
+      "url": "wallpaper/gallery/240/guadalupe-graphic.png"
+    },
+    {
+      "id": "czestochowa-graphic",
+      "label": "Matka Boska Częstochowska · grafika",
+      "url": "wallpaper/gallery/240/czestochowa-graphic.png"
+    },
+    {
+      "id": "medjugorje-graphic",
+      "label": "Matka Boska z Medjugorje · grafika",
+      "url": "wallpaper/gallery/240/medjugorje-graphic.png"
+    },
+    {
+      "id": "joyful-graphic",
+      "label": "Tajemnice radosne · grafika",
+      "url": "wallpaper/gallery/240/joyful-graphic.png"
+    },
+    {
+      "id": "luminous-graphic",
+      "label": "Tajemnice światła · grafika",
+      "url": "wallpaper/gallery/240/luminous-graphic.png"
+    },
+    {
+      "id": "sorrowful-graphic",
+      "label": "Tajemnice bolesne · grafika",
+      "url": "wallpaper/gallery/240/sorrowful-graphic.png"
+    },
+    {
+      "id": "glorious-graphic",
+      "label": "Tajemnice chwalebne · grafika",
+      "url": "wallpaper/gallery/240/glorious-graphic.png"
+    },
+    {
+      "id": "neviges-graphic",
+      "label": "Matka Boża z Neviges · grafika",
+      "url": "wallpaper/gallery/240/neviges-graphic.png"
+    },
+    {
+      "id": "gietrzwald-graphic",
+      "label": "Matka Boża Gietrzwałdzka · grafika",
+      "url": "wallpaper/gallery/240/gietrzwald-graphic.png"
+    },
+    {
+      "id": "lasalette-graphic",
+      "label": "Matka Boża z La Salette · grafika",
+      "url": "wallpaper/gallery/240/lasalette-graphic.png"
+    },
+    {
+      "id": "lourdes-graphic",
+      "label": "Matka Boża z Lourdes · grafika",
+      "url": "wallpaper/gallery/240/lourdes-graphic.png"
+    },
+    {
+      "id": "pmkdus",
+      "label": "PMK Düsseldorf",
+      "url": "wallpaper/gallery/240/pmkdus.png"
+    },
+    {
+      "id": "zywyrozaniec",
+      "label": "Żywy Różaniec",
+      "url": "wallpaper/gallery/240/zywyrozaniec.png"
+    },
+    {
+      "id": "uczniowie-misjonarze",
+      "label": "Uczniowie Misjonarze",
+      "url": "wallpaper/gallery/240/uczniowie-misjonarze.png"
+    }
+  ],
+  "466": [
+    {
+      "id": "fatima",
+      "label": "Matka Boska Fatimska",
+      "url": "wallpaper/gallery/466/fatima.png"
+    },
+    {
+      "id": "jezus",
+      "label": "Jezus Miłosierny",
+      "url": "wallpaper/gallery/466/jezus.png"
+    },
+    {
+      "id": "guadalupe",
+      "label": "Matka Boska z Guadalupe",
+      "url": "wallpaper/gallery/466/guadalupe.png"
+    },
+    {
+      "id": "czestochowa",
+      "label": "Matka Boska Częstochowska",
+      "url": "wallpaper/gallery/466/czestochowa.png"
+    },
+    {
+      "id": "medjugorje",
+      "label": "Matka Boska z Medjugorje",
+      "url": "wallpaper/gallery/466/medjugorje.png"
+    },
+    {
+      "id": "joyful",
+      "label": "Tajemnice radosne",
+      "url": "wallpaper/gallery/466/joyful.png"
+    },
+    {
+      "id": "luminous",
+      "label": "Tajemnice światła",
+      "url": "wallpaper/gallery/466/luminous.png"
+    },
+    {
+      "id": "sorrowful",
+      "label": "Tajemnice bolesne",
+      "url": "wallpaper/gallery/466/sorrowful.png"
+    },
+    {
+      "id": "glorious",
+      "label": "Tajemnice chwalebne",
+      "url": "wallpaper/gallery/466/glorious.png"
+    },
+    {
+      "id": "neviges",
+      "label": "Matka Boża z Neviges",
+      "url": "wallpaper/gallery/466/neviges.png"
+    },
+    {
+      "id": "gietrzwald",
+      "label": "Matka Boża Gietrzwałdzka",
+      "url": "wallpaper/gallery/466/gietrzwald.png"
+    },
+    {
+      "id": "lasalette",
+      "label": "Matka Boża z La Salette",
+      "url": "wallpaper/gallery/466/lasalette.png"
+    },
+    {
+      "id": "lourdes",
+      "label": "Matka Boża z Lourdes",
+      "url": "wallpaper/gallery/466/lourdes.png"
+    },
+    {
+      "id": "fatima-graphic",
+      "label": "Matka Boska Fatimska · grafika",
+      "url": "wallpaper/gallery/466/fatima-graphic.png"
+    },
+    {
+      "id": "jezus-graphic",
+      "label": "Jezus Miłosierny · grafika",
+      "url": "wallpaper/gallery/466/jezus-graphic.png"
+    },
+    {
+      "id": "guadalupe-graphic",
+      "label": "Matka Boska z Guadalupe · grafika",
+      "url": "wallpaper/gallery/466/guadalupe-graphic.png"
+    },
+    {
+      "id": "czestochowa-graphic",
+      "label": "Matka Boska Częstochowska · grafika",
+      "url": "wallpaper/gallery/466/czestochowa-graphic.png"
+    },
+    {
+      "id": "medjugorje-graphic",
+      "label": "Matka Boska z Medjugorje · grafika",
+      "url": "wallpaper/gallery/466/medjugorje-graphic.png"
+    },
+    {
+      "id": "joyful-graphic",
+      "label": "Tajemnice radosne · grafika",
+      "url": "wallpaper/gallery/466/joyful-graphic.png"
+    },
+    {
+      "id": "luminous-graphic",
+      "label": "Tajemnice światła · grafika",
+      "url": "wallpaper/gallery/466/luminous-graphic.png"
+    },
+    {
+      "id": "sorrowful-graphic",
+      "label": "Tajemnice bolesne · grafika",
+      "url": "wallpaper/gallery/466/sorrowful-graphic.png"
+    },
+    {
+      "id": "glorious-graphic",
+      "label": "Tajemnice chwalebne · grafika",
+      "url": "wallpaper/gallery/466/glorious-graphic.png"
+    },
+    {
+      "id": "neviges-graphic",
+      "label": "Matka Boża z Neviges · grafika",
+      "url": "wallpaper/gallery/466/neviges-graphic.png"
+    },
+    {
+      "id": "gietrzwald-graphic",
+      "label": "Matka Boża Gietrzwałdzka · grafika",
+      "url": "wallpaper/gallery/466/gietrzwald-graphic.png"
+    },
+    {
+      "id": "lasalette-graphic",
+      "label": "Matka Boża z La Salette · grafika",
+      "url": "wallpaper/gallery/466/lasalette-graphic.png"
+    },
+    {
+      "id": "lourdes-graphic",
+      "label": "Matka Boża z Lourdes · grafika",
+      "url": "wallpaper/gallery/466/lourdes-graphic.png"
+    },
+    {
+      "id": "pmkdus",
+      "label": "PMK Düsseldorf",
+      "url": "wallpaper/gallery/466/pmkdus.png"
+    },
+    {
+      "id": "uczniowie-misjonarze",
+      "label": "Uczniowie Misjonarze",
+      "url": "wallpaper/gallery/466/uczniowie-misjonarze.png"
+    }
+  ],
+  "368x448": [
+    {
+      "id": "fatima",
+      "label": "Matka Boska Fatimska",
+      "url": "wallpaper/gallery/368x448/fatima.png"
+    },
+    {
+      "id": "jezus",
+      "label": "Jezus Miłosierny",
+      "url": "wallpaper/gallery/368x448/jezus.png"
+    },
+    {
+      "id": "guadalupe",
+      "label": "Matka Boska z Guadalupe",
+      "url": "wallpaper/gallery/368x448/guadalupe.png"
+    },
+    {
+      "id": "czestochowa",
+      "label": "Matka Boska Częstochowska",
+      "url": "wallpaper/gallery/368x448/czestochowa.png"
+    },
+    {
+      "id": "medjugorje",
+      "label": "Matka Boska z Medjugorje",
+      "url": "wallpaper/gallery/368x448/medjugorje.png"
+    },
+    {
+      "id": "joyful",
+      "label": "Tajemnice radosne",
+      "url": "wallpaper/gallery/368x448/joyful.png"
+    },
+    {
+      "id": "luminous",
+      "label": "Tajemnice światła",
+      "url": "wallpaper/gallery/368x448/luminous.png"
+    },
+    {
+      "id": "sorrowful",
+      "label": "Tajemnice bolesne",
+      "url": "wallpaper/gallery/368x448/sorrowful.png"
+    },
+    {
+      "id": "glorious",
+      "label": "Tajemnice chwalebne",
+      "url": "wallpaper/gallery/368x448/glorious.png"
+    },
+    {
+      "id": "neviges",
+      "label": "Matka Boża z Neviges",
+      "url": "wallpaper/gallery/368x448/neviges.png"
+    },
+    {
+      "id": "gietrzwald",
+      "label": "Matka Boża Gietrzwałdzka",
+      "url": "wallpaper/gallery/368x448/gietrzwald.png"
+    },
+    {
+      "id": "lasalette",
+      "label": "Matka Boża z La Salette",
+      "url": "wallpaper/gallery/368x448/lasalette.png"
+    },
+    {
+      "id": "lourdes",
+      "label": "Matka Boża z Lourdes",
+      "url": "wallpaper/gallery/368x448/lourdes.png"
+    },
+    {
+      "id": "fatima-graphic",
+      "label": "Matka Boska Fatimska · grafika",
+      "url": "wallpaper/gallery/368x448/fatima-graphic.png"
+    },
+    {
+      "id": "jezus-graphic",
+      "label": "Jezus Miłosierny · grafika",
+      "url": "wallpaper/gallery/368x448/jezus-graphic.png"
+    },
+    {
+      "id": "guadalupe-graphic",
+      "label": "Matka Boska z Guadalupe · grafika",
+      "url": "wallpaper/gallery/368x448/guadalupe-graphic.png"
+    },
+    {
+      "id": "czestochowa-graphic",
+      "label": "Matka Boska Częstochowska · grafika",
+      "url": "wallpaper/gallery/368x448/czestochowa-graphic.png"
+    },
+    {
+      "id": "medjugorje-graphic",
+      "label": "Matka Boska z Medjugorje · grafika",
+      "url": "wallpaper/gallery/368x448/medjugorje-graphic.png"
+    },
+    {
+      "id": "joyful-graphic",
+      "label": "Tajemnice radosne · grafika",
+      "url": "wallpaper/gallery/368x448/joyful-graphic.png"
+    },
+    {
+      "id": "luminous-graphic",
+      "label": "Tajemnice światła · grafika",
+      "url": "wallpaper/gallery/368x448/luminous-graphic.png"
+    },
+    {
+      "id": "sorrowful-graphic",
+      "label": "Tajemnice bolesne · grafika",
+      "url": "wallpaper/gallery/368x448/sorrowful-graphic.png"
+    },
+    {
+      "id": "glorious-graphic",
+      "label": "Tajemnice chwalebne · grafika",
+      "url": "wallpaper/gallery/368x448/glorious-graphic.png"
+    },
+    {
+      "id": "neviges-graphic",
+      "label": "Matka Boża z Neviges · grafika",
+      "url": "wallpaper/gallery/368x448/neviges-graphic.png"
+    },
+    {
+      "id": "gietrzwald-graphic",
+      "label": "Matka Boża Gietrzwałdzka · grafika",
+      "url": "wallpaper/gallery/368x448/gietrzwald-graphic.png"
+    },
+    {
+      "id": "lasalette-graphic",
+      "label": "Matka Boża z La Salette · grafika",
+      "url": "wallpaper/gallery/368x448/lasalette-graphic.png"
+    },
+    {
+      "id": "lourdes-graphic",
+      "label": "Matka Boża z Lourdes · grafika",
+      "url": "wallpaper/gallery/368x448/lourdes-graphic.png"
+    },
+    {
+      "id": "pmkdus",
+      "label": "PMK Düsseldorf",
+      "url": "wallpaper/gallery/368x448/pmkdus.png"
+    },
+    {
+      "id": "uczniowie-misjonarze",
+      "label": "Uczniowie Misjonarze",
+      "url": "wallpaper/gallery/368x448/uczniowie-misjonarze.png"
+    }
+  ],
+  "448x368": [
+    {
+      "id": "fatima",
+      "label": "Matka Boska Fatimska",
+      "url": "wallpaper/gallery/448x368/fatima.png"
+    },
+    {
+      "id": "jezus",
+      "label": "Jezus Miłosierny",
+      "url": "wallpaper/gallery/448x368/jezus.png"
+    },
+    {
+      "id": "guadalupe",
+      "label": "Matka Boska z Guadalupe",
+      "url": "wallpaper/gallery/448x368/guadalupe.png"
+    },
+    {
+      "id": "czestochowa",
+      "label": "Matka Boska Częstochowska",
+      "url": "wallpaper/gallery/448x368/czestochowa.png"
+    },
+    {
+      "id": "medjugorje",
+      "label": "Matka Boska z Medjugorje",
+      "url": "wallpaper/gallery/448x368/medjugorje.png"
+    },
+    {
+      "id": "joyful",
+      "label": "Tajemnice radosne",
+      "url": "wallpaper/gallery/448x368/joyful.png"
+    },
+    {
+      "id": "luminous",
+      "label": "Tajemnice światła",
+      "url": "wallpaper/gallery/448x368/luminous.png"
+    },
+    {
+      "id": "sorrowful",
+      "label": "Tajemnice bolesne",
+      "url": "wallpaper/gallery/448x368/sorrowful.png"
+    },
+    {
+      "id": "glorious",
+      "label": "Tajemnice chwalebne",
+      "url": "wallpaper/gallery/448x368/glorious.png"
+    },
+    {
+      "id": "neviges",
+      "label": "Matka Boża z Neviges",
+      "url": "wallpaper/gallery/448x368/neviges.png"
+    },
+    {
+      "id": "gietrzwald",
+      "label": "Matka Boża Gietrzwałdzka",
+      "url": "wallpaper/gallery/448x368/gietrzwald.png"
+    },
+    {
+      "id": "lasalette",
+      "label": "Matka Boża z La Salette",
+      "url": "wallpaper/gallery/448x368/lasalette.png"
+    },
+    {
+      "id": "lourdes",
+      "label": "Matka Boża z Lourdes",
+      "url": "wallpaper/gallery/448x368/lourdes.png"
+    },
+    {
+      "id": "fatima-graphic",
+      "label": "Matka Boska Fatimska · grafika",
+      "url": "wallpaper/gallery/448x368/fatima-graphic.png"
+    },
+    {
+      "id": "jezus-graphic",
+      "label": "Jezus Miłosierny · grafika",
+      "url": "wallpaper/gallery/448x368/jezus-graphic.png"
+    },
+    {
+      "id": "guadalupe-graphic",
+      "label": "Matka Boska z Guadalupe · grafika",
+      "url": "wallpaper/gallery/448x368/guadalupe-graphic.png"
+    },
+    {
+      "id": "czestochowa-graphic",
+      "label": "Matka Boska Częstochowska · grafika",
+      "url": "wallpaper/gallery/448x368/czestochowa-graphic.png"
+    },
+    {
+      "id": "medjugorje-graphic",
+      "label": "Matka Boska z Medjugorje · grafika",
+      "url": "wallpaper/gallery/448x368/medjugorje-graphic.png"
+    },
+    {
+      "id": "joyful-graphic",
+      "label": "Tajemnice radosne · grafika",
+      "url": "wallpaper/gallery/448x368/joyful-graphic.png"
+    },
+    {
+      "id": "luminous-graphic",
+      "label": "Tajemnice światła · grafika",
+      "url": "wallpaper/gallery/448x368/luminous-graphic.png"
+    },
+    {
+      "id": "sorrowful-graphic",
+      "label": "Tajemnice bolesne · grafika",
+      "url": "wallpaper/gallery/448x368/sorrowful-graphic.png"
+    },
+    {
+      "id": "glorious-graphic",
+      "label": "Tajemnice chwalebne · grafika",
+      "url": "wallpaper/gallery/448x368/glorious-graphic.png"
+    },
+    {
+      "id": "neviges-graphic",
+      "label": "Matka Boża z Neviges · grafika",
+      "url": "wallpaper/gallery/448x368/neviges-graphic.png"
+    },
+    {
+      "id": "gietrzwald-graphic",
+      "label": "Matka Boża Gietrzwałdzka · grafika",
+      "url": "wallpaper/gallery/448x368/gietrzwald-graphic.png"
+    },
+    {
+      "id": "lasalette-graphic",
+      "label": "Matka Boża z La Salette · grafika",
+      "url": "wallpaper/gallery/448x368/lasalette-graphic.png"
+    },
+    {
+      "id": "lourdes-graphic",
+      "label": "Matka Boża z Lourdes · grafika",
+      "url": "wallpaper/gallery/448x368/lourdes-graphic.png"
+    },
+    {
+      "id": "pmkdus",
+      "label": "PMK Düsseldorf",
+      "url": "wallpaper/gallery/448x368/pmkdus.png"
+    },
+    {
+      "id": "uczniowie-misjonarze",
+      "label": "Uczniowie Misjonarze",
+      "url": "wallpaper/gallery/448x368/uczniowie-misjonarze.png"
+    }
+  ]
+}
