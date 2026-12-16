@@ -1,6 +1,20 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.76",
+    "releaseCommit": "dbcbbc7",
+    "changes": [
+      {
+        "hash": "dbcbbc7",
+        "text": "Firmware v1.76 can switch wallpapers automatically with each prayer. Set your choices in the dashboard or Companion. Auto rotation remembers the last position after a restart. Prayer labels and charts now share the same colors, and the intention list shows the total. A firmware-only update keeps your pictures. Installing a wallpaper set by USB replaces all pictures, including personal ones."
+      },
+      {
+        "hash": "cf3c9b3",
+        "text": "New audio configurations start with speech off and signal volume at 25%. Saved preferences are preserved."
+      }
+    ]
+  },
+  {
   "version": "v1.75",
   "releaseCommit": "78a04da",
   "changes": [
