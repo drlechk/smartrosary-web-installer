@@ -32,6 +32,29 @@ function installationTabs() {
   });
   grid.before(nav);
   select(location.hash.startsWith('#ota') ? 'Bluetooth' : 'USB');
+  const start = document.querySelector<HTMLElement>('#deviceStart');
+  const scope = document.querySelector<HTMLSelectElement>('#usbMode');
+  const main = start?.closest('main');
+  if (main && scope) {
+    for (const option of main.querySelectorAll<HTMLButtonElement>('[data-install]')) {
+      option.addEventListener('click', () => {
+        if (!main.hasAttribute('data-choosing')) return;
+        const full = option.dataset.install === 'full';
+        scope.value = full ? 'full' : 'partial';
+        scope.dispatchEvent(new Event('change'));
+        const bluetooth = !full && location.hash.startsWith('#ota');
+        select(bluetooth ? 'Bluetooth' : 'USB');
+        main.removeAttribute('data-choosing');
+        if (full && location.hash.startsWith('#ota')) history.replaceState(null,'','#usbBox');
+        const anchor = document.getElementById(location.hash.slice(1));
+        if (anchor?.getClientRects().length) anchor.scrollIntoView({block:'start'});
+        const focus = location.hash === '#installation'
+          ? document.querySelector<HTMLElement>('#installation summary')
+          : bluetooth ? buttons.get('Bluetooth') : document.getElementById('firmwareHardware');
+        focus?.focus({preventScroll:true});
+      });
+    }
+  }
   // The fragment can already be set after switching back to the USB tab.
   document.getElementById('installation')?.addEventListener('click', event => {
     if(event.target instanceof HTMLAnchorElement && event.target.hash==='#otaAudioBox'){

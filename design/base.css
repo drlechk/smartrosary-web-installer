@@ -392,3 +392,26 @@ html[data-site] .wallpaper-strip button.wallpaper-thumb {
 #usbChoices .hint { margin:4px 0 0; flex-basis:100%; font-size:14px; line-height:1.45 }
 #usbChoices #usbProblem { font-weight:700; color:var(--sr-ink) }
 #otaFwBox #otaRetry { text-align:left; font-size:14px; line-height:1.5 }
+
+#deviceStart {max-width:790px;margin:clamp(20px,5vh,58px) auto;text-align:center}
+#deviceStart h2 {margin:0 0 26px;color:var(--sr-ink);font:500 clamp(28px,4vw,40px)/1.15 Georgia,serif;text-align:center;text-wrap:balance}
+.start-options {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+html[data-site] #deviceStart button {
+  display:flex;flex-direction:column;align-items:flex-start;gap:12px;width:100%;margin:0;
+  padding:26px;text-align:left;background:var(--sr-card);border:1px solid var(--sr-line);
+  border-radius:20px;box-shadow:var(--sr-shadow);color:var(--sr-ink);white-space:normal;
+  font:500 16px/1.5 Manrope,system-ui,sans-serif;cursor:pointer
+}
+html[data-site] #deviceStart button:is(:hover,:focus-visible) {border-color:var(--sr-blue);background:var(--sr-soft)}
+#deviceStart svg {width:32px;height:32px;fill:none;stroke:var(--sr-blue);stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+#deviceStart strong {font-size:20px;line-height:1.25}
+#deviceStart span,#deviceStart p {color:var(--sr-muted)}
+#deviceStart p {margin:22px auto 0;font:500 14px/1.5 Manrope,system-ui,sans-serif}
+#usbBox,[id^=ota][id$=Box] {scroll-margin-top:94px}
+@media(max-width:640px) {
+  .start-options {grid-template-columns:1fr;gap:12px}
+  html[data-site] #deviceStart button {display:grid;grid-template-columns:30px 1fr;padding:16px;gap:6px 12px;font-size:14px}
+  #deviceStart svg {width:26px;height:26px;grid-row:span 2}
+  #deviceStart strong {font-size:18px}
+  #deviceStart h2 {margin-bottom:16px}
+}

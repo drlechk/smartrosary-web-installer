@@ -149,3 +149,18 @@ test('Bluetooth links to single images and USB without offering a package upload
     for (const [,key] of panel.matchAll(/data-wp="([^"]+)"/g)) assert.ok(strings[key],lang+' '+key);
   }
 });
+
+test('both setup choices precede USB and Bluetooth in every installer language', () => {
+  const page=readFileSync('dist/index.html','utf8');
+  assert.match(page, /<main class="content" data-choosing>/);
+  const gate=page.match(/<section id="deviceStart"[\s\S]*?<\/section>/)[0];
+  assert.ok(page.indexOf(gate)<page.indexOf('<div class="action-grid"'));
+  for(const mode of ['partial','full']) assert.ok(gate.includes('data-install="'+mode+'"'));
+  for(const lang of ['de','en','fr','pl','es','it','pt']){
+    const window={};
+    new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
+    const strings=window.SmartRosaryLocales[lang]('1','1');
+    for(const [,key] of gate.matchAll(/id="(start\w+)"/g)) assert.ok(strings[key],lang+' '+key);
+    assert.notEqual(strings.startExisting,strings.startNew);
+  }
+});

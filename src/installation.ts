@@ -3,7 +3,7 @@ const instructions = {
   "en": {
     "battery": "Install the battery · Waveshare video",
     "title": "Installation guide",
-    "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
+    "prepare": "Choose “Existing device” for updates or “New device” for the first USB installation. Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
     "select": "Check the model printed on the board. Under Hardware select",
     "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Order the version with a case (1.8-EN) and a battery. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
     "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75″ AMOLED select ESP32-S3 Touch AMOLED 1.75.",
@@ -20,7 +20,7 @@ const instructions = {
   "de": {
     "battery": "Akku einbauen · Waveshare-Video",
     "title": "Installationsanleitung",
-    "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. Öffne den Installer am Computer in Chrome oder Edge. Wähle USB, verbinde das Gerät mit einem USB-Datenkabel und schließe andere Programme, die den Anschluss verwenden.",
+    "prepare": "Wähle zuerst „Vorhandenes Gerät“ für ein Update oder „Neues Gerät“ für die erste USB-Installation. Sichere vor einer Neuinstallation Verlauf und Einstellungen. Öffne den Installer am Computer in Chrome oder Edge. Wähle USB, verbinde das Gerät mit einem USB-Datenkabel und schließe andere Programme, die den Anschluss verwenden.",
     "select": "Prüfe die Modellbezeichnung auf der Platine. Wähle unter Hardware",
     "rect": "Prüfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Bestelle die Variante mit Gehäuse (1.8-EN) und Akku. Wähle „portrait“ für Hochformat oder „landscape“ für Querformat. Für einen Wechsel brauchst du die jeweils andere Firmware.",
     "round": "Wähle die C3-Option nur für den runden ESP32-C3. Für das runde 1,75-Zoll-Modell wähle ESP32-S3 Touch AMOLED 1.75.",
@@ -37,7 +37,7 @@ const instructions = {
   "pl": {
     "battery": "Montaż akumulatora · Film Waveshare",
     "title": "Instrukcja instalacji",
-    "prepare": "Przed ponowną instalacją zapisz kopię historii i ustawień. Na komputerze otwórz instalator w Chrome lub Edge. Wybierz USB, podłącz urządzenie kablem USB do transmisji danych i zamknij inne programy korzystające z portu.",
+    "prepare": "Na początku wybierz „Używane urządzenie” przy aktualizacji lub „Nowe urządzenie” przy pierwszej instalacji przez USB. Przed ponowną instalacją zapisz kopię historii i ustawień. Na komputerze otwórz instalator w Chrome lub Edge. Wybierz USB, podłącz urządzenie kablem USB do transmisji danych i zamknij inne programy korzystające z portu.",
     "select": "Sprawdź model na płytce. W polu sprzętu wybierz",
     "rect": "Na prostokątnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawdź oznaczenie V2. Zamów wersję z obudową (1.8-EN) i akumulatorem. Wybierz „portrait” dla układu pionowego lub „landscape” dla poziomego. Zmiana układu wymaga innej wersji oprogramowania.",
     "round": "Opcja C3 jest tylko dla okrągłego ESP32-C3. Dla okrągłego ekranu 1,75″ wybierz ESP32-S3 Touch AMOLED 1.75.",
@@ -54,7 +54,7 @@ const instructions = {
   "fr": {
     "battery": "Installer la batterie · Vidéo Waveshare",
     "title": "Guide d’installation",
-    "prepare": "Sauvegardez l’historique et les réglages avant toute réinstallation. Sur ordinateur, ouvrez l’installateur dans Chrome ou Edge, choisissez USB et branchez un câble USB de données. Fermez les logiciels qui utilisent ce port.",
+    "prepare": "Choisissez « Appareil existant » pour une mise à jour ou « Nouvel appareil » pour une première installation par USB. Sauvegardez l’historique et les réglages avant toute réinstallation. Sur ordinateur, ouvrez l’installateur dans Chrome ou Edge, choisissez USB et branchez un câble USB de données. Fermez les logiciels qui utilisent ce port.",
     "select": "Vérifiez la référence sur la carte. Dans la liste du matériel, choisissez",
     "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, vérifiez la mention V2. Commandez la version avec boîtier (1.8-EN) et batterie. Choisissez « portrait » à la verticale ou « landscape » à l’horizontale. Changer de format nécessite l’autre micrologiciel.",
     "round": "Réservez l’option C3 au modèle rond ESP32-C3. Pour l’écran rond de 1,75″, choisissez ESP32-S3 Touch AMOLED 1.75.",
@@ -71,7 +71,7 @@ const instructions = {
   "es": {
     "battery": "Instalar la batería · Vídeo de Waveshare",
     "title": "Guía de instalación",
-    "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
+    "prepare": "Elige «Dispositivo existente» para actualizar o «Dispositivo nuevo» para la primera instalación por USB. Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
     "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
     "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Pide la versión con carcasa (1.8-EN) y batería. Elige «portrait» en vertical o «landscape» en horizontal. Para cambiar de formato se necesita el otro firmware.",
     "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75″ elige ESP32-S3 Touch AMOLED 1.75.",
@@ -88,7 +88,7 @@ const instructions = {
   "pt": {
     "battery": "Instalar a bateria · Vídeo da Waveshare",
     "title": "Guia de instalação",
-    "prepare": "Guarde uma cópia do histórico e das definições antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
+    "prepare": "Escolha «Dispositivo existente» para atualizar ou «Novo dispositivo» para a primeira instalação por USB. Guarde uma cópia do histórico e das definições antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
     "select": "Confirme o modelo na placa. Na lista de hardware escolha",
     "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indicação V2. Encomende a versão com caixa (1.8-EN) e bateria. Escolha «portrait» na vertical ou «landscape» na horizontal. Para mudar de formato precisa do outro firmware.",
     "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75″ escolha ESP32-S3 Touch AMOLED 1.75.",
@@ -105,7 +105,7 @@ const instructions = {
   "it": {
     "battery": "Montaggio della batteria · Video Waveshare",
     "title": "Guida all’installazione",
-    "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
+    "prepare": "Scegli «Dispositivo esistente» per aggiornare o «Nuovo dispositivo» per la prima installazione via USB. Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
     "select": "Controlla il modello sulla scheda. Nell’elenco dell’hardware scegli",
     "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Ordina la versione con custodia (1.8-EN) e batteria. Scegli «portrait» in verticale o «landscape» in orizzontale. Per cambiare orientamento serve l’altro firmware.",
     "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75″ scegli ESP32-S3 Touch AMOLED 1.75.",
