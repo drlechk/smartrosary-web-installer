@@ -131,6 +131,96 @@
       "url": "wallpaper/gallery/240/lourdes-graphic.png"
     },
     {
+      "id": "acutis",
+      "label": "Carlo Acutis",
+      "url": "wallpaper/gallery/240/acutis.png"
+    },
+    {
+      "id": "jp2",
+      "label": "Jan Paweł II",
+      "url": "wallpaper/gallery/240/jp2.png"
+    },
+    {
+      "id": "faustina",
+      "label": "Faustyna Kowalska",
+      "url": "wallpaper/gallery/240/faustina.png"
+    },
+    {
+      "id": "bernadette",
+      "label": "Bernadetta Soubirous",
+      "url": "wallpaper/gallery/240/bernadette.png"
+    },
+    {
+      "id": "therese",
+      "label": "Teresa z Lisieux",
+      "url": "wallpaper/gallery/240/therese.png"
+    },
+    {
+      "id": "bosco",
+      "label": "Jan Bosko",
+      "url": "wallpaper/gallery/240/bosco.png"
+    },
+    {
+      "id": "pio",
+      "label": "Ojciec Pio",
+      "url": "wallpaper/gallery/240/pio.png"
+    },
+    {
+      "id": "teresa",
+      "label": "Matka Teresa z Kalkuty",
+      "url": "wallpaper/gallery/240/teresa.png"
+    },
+    {
+      "id": "kolbe",
+      "label": "Maksymilian Kolbe",
+      "url": "wallpaper/gallery/240/kolbe.png"
+    },
+    {
+      "id": "acutis-graphic",
+      "label": "Carlo Acutis · grafika",
+      "url": "wallpaper/gallery/240/acutis-graphic.png"
+    },
+    {
+      "id": "jp2-graphic",
+      "label": "Jan Paweł II · grafika",
+      "url": "wallpaper/gallery/240/jp2-graphic.png"
+    },
+    {
+      "id": "faustina-graphic",
+      "label": "Faustyna Kowalska · grafika",
+      "url": "wallpaper/gallery/240/faustina-graphic.png"
+    },
+    {
+      "id": "bernadette-graphic",
+      "label": "Bernadetta Soubirous · grafika",
+      "url": "wallpaper/gallery/240/bernadette-graphic.png"
+    },
+    {
+      "id": "therese-graphic",
+      "label": "Teresa z Lisieux · grafika",
+      "url": "wallpaper/gallery/240/therese-graphic.png"
+    },
+    {
+      "id": "bosco-graphic",
+      "label": "Jan Bosko · grafika",
+      "url": "wallpaper/gallery/240/bosco-graphic.png"
+    },
+    {
+      "id": "pio-graphic",
+      "label": "Ojciec Pio · grafika",
+      "url": "wallpaper/gallery/240/pio-graphic.png"
+    },
+    {
+      "id": "teresa-graphic",
+      "label": "Matka Teresa z Kalkuty · grafika",
+      "url": "wallpaper/gallery/240/teresa-graphic.png"
+    },
+    {
+      "id": "kolbe-graphic",
+      "label": "Maksymilian Kolbe · grafika",
+      "url": "wallpaper/gallery/240/kolbe-graphic.png"
+    },
+    {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
       "url": "wallpaper/gallery/240/pmkdus.png"
@@ -139,11 +229,6 @@
       "id": "zywyrozaniec",
       "label": "Żywy Różaniec",
       "url": "wallpaper/gallery/240/zywyrozaniec.png"
-    },
-    {
-      "id": "uczniowie-misjonarze",
-      "label": "Uczniowie Misjonarze",
-      "url": "wallpaper/gallery/240/uczniowie-misjonarze.png"
     }
   ],
   "466": [
@@ -278,14 +363,99 @@
       "url": "wallpaper/gallery/466/lourdes-graphic.png"
     },
     {
+      "id": "acutis",
+      "label": "Carlo Acutis",
+      "url": "wallpaper/gallery/466/acutis.png"
+    },
+    {
+      "id": "jp2",
+      "label": "Jan Paweł II",
+      "url": "wallpaper/gallery/466/jp2.png"
+    },
+    {
+      "id": "faustina",
+      "label": "Faustyna Kowalska",
+      "url": "wallpaper/gallery/466/faustina.png"
+    },
+    {
+      "id": "bernadette",
+      "label": "Bernadetta Soubirous",
+      "url": "wallpaper/gallery/466/bernadette.png"
+    },
+    {
+      "id": "therese",
+      "label": "Teresa z Lisieux",
+      "url": "wallpaper/gallery/466/therese.png"
+    },
+    {
+      "id": "bosco",
+      "label": "Jan Bosko",
+      "url": "wallpaper/gallery/466/bosco.png"
+    },
+    {
+      "id": "pio",
+      "label": "Ojciec Pio",
+      "url": "wallpaper/gallery/466/pio.png"
+    },
+    {
+      "id": "teresa",
+      "label": "Matka Teresa z Kalkuty",
+      "url": "wallpaper/gallery/466/teresa.png"
+    },
+    {
+      "id": "kolbe",
+      "label": "Maksymilian Kolbe",
+      "url": "wallpaper/gallery/466/kolbe.png"
+    },
+    {
+      "id": "acutis-graphic",
+      "label": "Carlo Acutis · grafika",
+      "url": "wallpaper/gallery/466/acutis-graphic.png"
+    },
+    {
+      "id": "jp2-graphic",
+      "label": "Jan Paweł II · grafika",
+      "url": "wallpaper/gallery/466/jp2-graphic.png"
+    },
+    {
+      "id": "faustina-graphic",
+      "label": "Faustyna Kowalska · grafika",
+      "url": "wallpaper/gallery/466/faustina-graphic.png"
+    },
+    {
+      "id": "bernadette-graphic",
+      "label": "Bernadetta Soubirous · grafika",
+      "url": "wallpaper/gallery/466/bernadette-graphic.png"
+    },
+    {
+      "id": "therese-graphic",
+      "label": "Teresa z Lisieux · grafika",
+      "url": "wallpaper/gallery/466/therese-graphic.png"
+    },
+    {
+      "id": "bosco-graphic",
+      "label": "Jan Bosko · grafika",
+      "url": "wallpaper/gallery/466/bosco-graphic.png"
+    },
+    {
+      "id": "pio-graphic",
+      "label": "Ojciec Pio · grafika",
+      "url": "wallpaper/gallery/466/pio-graphic.png"
+    },
+    {
+      "id": "teresa-graphic",
+      "label": "Matka Teresa z Kalkuty · grafika",
+      "url": "wallpaper/gallery/466/teresa-graphic.png"
+    },
+    {
+      "id": "kolbe-graphic",
+      "label": "Maksymilian Kolbe · grafika",
+      "url": "wallpaper/gallery/466/kolbe-graphic.png"
+    },
+    {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
       "url": "wallpaper/gallery/466/pmkdus.png"
-    },
-    {
-      "id": "uczniowie-misjonarze",
-      "label": "Uczniowie Misjonarze",
-      "url": "wallpaper/gallery/466/uczniowie-misjonarze.png"
     }
   ],
   "368x448": [
@@ -420,14 +590,99 @@
       "url": "wallpaper/gallery/368x448/lourdes-graphic.png"
     },
     {
+      "id": "acutis",
+      "label": "Carlo Acutis",
+      "url": "wallpaper/gallery/368x448/acutis.png"
+    },
+    {
+      "id": "jp2",
+      "label": "Jan Paweł II",
+      "url": "wallpaper/gallery/368x448/jp2.png"
+    },
+    {
+      "id": "faustina",
+      "label": "Faustyna Kowalska",
+      "url": "wallpaper/gallery/368x448/faustina.png"
+    },
+    {
+      "id": "bernadette",
+      "label": "Bernadetta Soubirous",
+      "url": "wallpaper/gallery/368x448/bernadette.png"
+    },
+    {
+      "id": "therese",
+      "label": "Teresa z Lisieux",
+      "url": "wallpaper/gallery/368x448/therese.png"
+    },
+    {
+      "id": "bosco",
+      "label": "Jan Bosko",
+      "url": "wallpaper/gallery/368x448/bosco.png"
+    },
+    {
+      "id": "pio",
+      "label": "Ojciec Pio",
+      "url": "wallpaper/gallery/368x448/pio.png"
+    },
+    {
+      "id": "teresa",
+      "label": "Matka Teresa z Kalkuty",
+      "url": "wallpaper/gallery/368x448/teresa.png"
+    },
+    {
+      "id": "kolbe",
+      "label": "Maksymilian Kolbe",
+      "url": "wallpaper/gallery/368x448/kolbe.png"
+    },
+    {
+      "id": "acutis-graphic",
+      "label": "Carlo Acutis · grafika",
+      "url": "wallpaper/gallery/368x448/acutis-graphic.png"
+    },
+    {
+      "id": "jp2-graphic",
+      "label": "Jan Paweł II · grafika",
+      "url": "wallpaper/gallery/368x448/jp2-graphic.png"
+    },
+    {
+      "id": "faustina-graphic",
+      "label": "Faustyna Kowalska · grafika",
+      "url": "wallpaper/gallery/368x448/faustina-graphic.png"
+    },
+    {
+      "id": "bernadette-graphic",
+      "label": "Bernadetta Soubirous · grafika",
+      "url": "wallpaper/gallery/368x448/bernadette-graphic.png"
+    },
+    {
+      "id": "therese-graphic",
+      "label": "Teresa z Lisieux · grafika",
+      "url": "wallpaper/gallery/368x448/therese-graphic.png"
+    },
+    {
+      "id": "bosco-graphic",
+      "label": "Jan Bosko · grafika",
+      "url": "wallpaper/gallery/368x448/bosco-graphic.png"
+    },
+    {
+      "id": "pio-graphic",
+      "label": "Ojciec Pio · grafika",
+      "url": "wallpaper/gallery/368x448/pio-graphic.png"
+    },
+    {
+      "id": "teresa-graphic",
+      "label": "Matka Teresa z Kalkuty · grafika",
+      "url": "wallpaper/gallery/368x448/teresa-graphic.png"
+    },
+    {
+      "id": "kolbe-graphic",
+      "label": "Maksymilian Kolbe · grafika",
+      "url": "wallpaper/gallery/368x448/kolbe-graphic.png"
+    },
+    {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
       "url": "wallpaper/gallery/368x448/pmkdus.png"
-    },
-    {
-      "id": "uczniowie-misjonarze",
-      "label": "Uczniowie Misjonarze",
-      "url": "wallpaper/gallery/368x448/uczniowie-misjonarze.png"
     }
   ],
   "448x368": [
@@ -562,14 +817,99 @@
       "url": "wallpaper/gallery/448x368/lourdes-graphic.png"
     },
     {
+      "id": "acutis",
+      "label": "Carlo Acutis",
+      "url": "wallpaper/gallery/448x368/acutis.png"
+    },
+    {
+      "id": "jp2",
+      "label": "Jan Paweł II",
+      "url": "wallpaper/gallery/448x368/jp2.png"
+    },
+    {
+      "id": "faustina",
+      "label": "Faustyna Kowalska",
+      "url": "wallpaper/gallery/448x368/faustina.png"
+    },
+    {
+      "id": "bernadette",
+      "label": "Bernadetta Soubirous",
+      "url": "wallpaper/gallery/448x368/bernadette.png"
+    },
+    {
+      "id": "therese",
+      "label": "Teresa z Lisieux",
+      "url": "wallpaper/gallery/448x368/therese.png"
+    },
+    {
+      "id": "bosco",
+      "label": "Jan Bosko",
+      "url": "wallpaper/gallery/448x368/bosco.png"
+    },
+    {
+      "id": "pio",
+      "label": "Ojciec Pio",
+      "url": "wallpaper/gallery/448x368/pio.png"
+    },
+    {
+      "id": "teresa",
+      "label": "Matka Teresa z Kalkuty",
+      "url": "wallpaper/gallery/448x368/teresa.png"
+    },
+    {
+      "id": "kolbe",
+      "label": "Maksymilian Kolbe",
+      "url": "wallpaper/gallery/448x368/kolbe.png"
+    },
+    {
+      "id": "acutis-graphic",
+      "label": "Carlo Acutis · grafika",
+      "url": "wallpaper/gallery/448x368/acutis-graphic.png"
+    },
+    {
+      "id": "jp2-graphic",
+      "label": "Jan Paweł II · grafika",
+      "url": "wallpaper/gallery/448x368/jp2-graphic.png"
+    },
+    {
+      "id": "faustina-graphic",
+      "label": "Faustyna Kowalska · grafika",
+      "url": "wallpaper/gallery/448x368/faustina-graphic.png"
+    },
+    {
+      "id": "bernadette-graphic",
+      "label": "Bernadetta Soubirous · grafika",
+      "url": "wallpaper/gallery/448x368/bernadette-graphic.png"
+    },
+    {
+      "id": "therese-graphic",
+      "label": "Teresa z Lisieux · grafika",
+      "url": "wallpaper/gallery/448x368/therese-graphic.png"
+    },
+    {
+      "id": "bosco-graphic",
+      "label": "Jan Bosko · grafika",
+      "url": "wallpaper/gallery/448x368/bosco-graphic.png"
+    },
+    {
+      "id": "pio-graphic",
+      "label": "Ojciec Pio · grafika",
+      "url": "wallpaper/gallery/448x368/pio-graphic.png"
+    },
+    {
+      "id": "teresa-graphic",
+      "label": "Matka Teresa z Kalkuty · grafika",
+      "url": "wallpaper/gallery/448x368/teresa-graphic.png"
+    },
+    {
+      "id": "kolbe-graphic",
+      "label": "Maksymilian Kolbe · grafika",
+      "url": "wallpaper/gallery/448x368/kolbe-graphic.png"
+    },
+    {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
       "url": "wallpaper/gallery/448x368/pmkdus.png"
-    },
-    {
-      "id": "uczniowie-misjonarze",
-      "label": "Uczniowie Misjonarze",
-      "url": "wallpaper/gallery/448x368/uczniowie-misjonarze.png"
     }
   ]
 }

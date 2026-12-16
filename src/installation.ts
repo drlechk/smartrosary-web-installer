@@ -1,6 +1,7 @@
 // Keep the installer steps and the illustrated manual aligned across independent releases.
 const instructions = {
   "en": {
+    "battery": "Install the battery · Waveshare video",
     "title": "Installation guide",
     "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
     "select": "Check the model printed on the board. Under Hardware select",
@@ -17,6 +18,7 @@ const instructions = {
     "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK Düsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
   },
   "de": {
+    "battery": "Akku einbauen · Waveshare-Video",
     "title": "Installationsanleitung",
     "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. Öffne den Installer am Computer in Chrome oder Edge. Wähle USB, verbinde das Gerät mit einem USB-Datenkabel und schließe andere Programme, die den Anschluss verwenden.",
     "select": "Prüfe die Modellbezeichnung auf der Platine. Wähle unter Hardware",
@@ -33,6 +35,7 @@ const instructions = {
     "update": "Bluetooth ist für bereits installierte Geräte gedacht. Wähle das gewünschte Update, dann den passenden Smart Rosary und bestätige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK Düsseldorf überträgst du per Bluetooth mit dem Dashboard oder der Smart Rosary App."
   },
   "pl": {
+    "battery": "Montaż akumulatora · Film Waveshare",
     "title": "Instrukcja instalacji",
     "prepare": "Przed ponowną instalacją zapisz kopię historii i ustawień. Na komputerze otwórz instalator w Chrome lub Edge. Wybierz USB, podłącz urządzenie kablem USB do transmisji danych i zamknij inne programy korzystające z portu.",
     "select": "Sprawdź model na płytce. W polu sprzętu wybierz",
@@ -49,6 +52,7 @@ const instructions = {
     "update": "Bluetooth służy do aktualizacji po instalacji. Wybierz aktualizację i właściwy Smart Rosary, a następnie zezwól na dostęp na ekranie urządzenia. Całe pakiety tapet instaluj tylko przez USB. Zastąpi to wszystkie tapety, również własne. Pojedyncze tapety, np. PMK Düsseldorf, prześlij przez Bluetooth w panelu lub aplikacji Smart Rosary."
   },
   "fr": {
+    "battery": "Installer la batterie · Vidéo Waveshare",
     "title": "Guide d’installation",
     "prepare": "Sauvegardez l’historique et les réglages avant toute réinstallation. Sur ordinateur, ouvrez l’installateur dans Chrome ou Edge, choisissez USB et branchez un câble USB de données. Fermez les logiciels qui utilisent ce port.",
     "select": "Vérifiez la référence sur la carte. Dans la liste du matériel, choisissez",
@@ -65,6 +69,7 @@ const instructions = {
     "update": "Bluetooth sert aux mises à jour après installation. Choisissez la mise à jour et le bon Smart Rosary, puis autorisez l’accès sur son écran. Les packs complets s’installent uniquement par USB. Toutes les images de fond sont remplacées, y compris les images personnelles. Pour une seule image comme PMK Düsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l’application Smart Rosary."
   },
   "es": {
+    "battery": "Instalar la batería · Vídeo de Waveshare",
     "title": "Guía de instalación",
     "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
     "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
@@ -81,6 +86,7 @@ const instructions = {
     "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualización y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, también los personales. Envía imágenes individuales como PMK Düsseldorf por Bluetooth desde el panel o la aplicación Smart Rosary."
   },
   "pt": {
+    "battery": "Instalar a bateria · Vídeo da Waveshare",
     "title": "Guia de instalação",
     "prepare": "Guarde uma cópia do histórico e das definições antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
     "select": "Confirme o modelo na placa. Na lista de hardware escolha",
@@ -97,6 +103,7 @@ const instructions = {
     "update": "O Bluetooth permite atualizar um dispositivo já instalado. Selecione a atualização e o Smart Rosary correto e autorize o acesso no ecrã. Os pacotes completos instalam-se apenas por USB. Todos os fundos são substituídos, incluindo os pessoais. Transfira imagens individuais como PMK Düsseldorf por Bluetooth no painel ou na aplicação Smart Rosary."
   },
   "it": {
+    "battery": "Montaggio della batteria · Video Waveshare",
     "title": "Guida all’installazione",
     "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
     "select": "Controlla il modello sulla scheda. Nell’elenco dell’hardware scegli",
@@ -120,6 +127,7 @@ export function installation(language:string, id:string, name:string) {
   const audio=id!=='esp32-c3-01';
   return {
     title:t.title,
+    battery:rectangular ? {label:t.battery, href:'https://www.youtube.com/watch?v=QyjqcGFo9sU'} : null,
     voice:audio ? {example:t.example, update:t.voiceUpdate, action:t.voiceAction} : null,
     steps:[
       t.prepare,

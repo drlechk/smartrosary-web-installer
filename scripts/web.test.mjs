@@ -110,6 +110,8 @@ test('first installation defaults to portrait, with audio instructions only on S
     for(const model of ['esp32-c3-01','esp32-s3-touch-amoled-1-75','esp32-s3-touch-amoled-1-8-portrait','esp32-s3-touch-amoled-1-8-landscape']){
       const guide=api.installation(lang,model,model);
       titles.add(guide.title);
+      assert.equal(!!guide.battery,model.includes('1-8-'));
+      if(guide.battery) assert.match(guide.battery.href,/QyjqcGFo9sU$/);
       assert.equal(guide.steps.length,6);
       assert.ok(guide.steps[1].includes(model));
       assert.equal(guide.steps[3].includes('OmniVoice'),model!=='esp32-c3-01');

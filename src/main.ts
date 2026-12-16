@@ -78,6 +78,16 @@ function setupGuide(){
       li.textContent=step;
       return li;
     }));
+    if (info.battery) {
+      const first=document.createElement('li');
+      const video=document.createElement('a');
+      video.href=info.battery.href;
+      video.textContent=info.battery.label+' ↗';
+      video.target='_blank';
+      video.rel='noopener noreferrer';
+      first.append(video);
+      guide.querySelector('ol')!.prepend(first);
+    }
     const update=guide.querySelector('p')!;
     update.textContent=info.update;
     if(info.voice){

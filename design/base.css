@@ -264,29 +264,14 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
 }
 .usb-visual figcaption {width:var(--case-width); text-align:center; text-wrap:balance}
 .usb-device {position:relative; margin-bottom:16px}
-.usb-case {
-  position:relative; width:var(--case-width); aspect-ratio:.836;
-  border-radius:17.2% / 14.4%;
-  background:linear-gradient(to right,transparent 93%,#10101366 94%,#fff1 97%,#08090c99),
-    linear-gradient(#17191e,#777d86 6%,#474c54 17%,#2f3238 48%,#43464b 80%,#17181d 96%,#090a0d);
-  box-shadow:inset 0 0 0 1px #12151a99,0 1px 3px #02061745,0 9px 16px #0f172a30;
-}
-.usb-case::before {
-  content:""; position:absolute; inset:0 6.2% 0 0; border-radius:inherit;
-  background:linear-gradient(145deg,#676b72,#292c31 14%,#101115 52%,#282a30 75%,#111316);
-  box-shadow:inset 0 1px 2px #ffffff61,inset 0 -2px 3px #050608ac,0 0 3px #000b;
-}
-.usb-case::after {
-  content:""; position:absolute; right:1.6%; top:20%; bottom:20%; width:3%;
-  background:linear-gradient(to right,#1a1b20,#53565d 38%,#36383e 87%,#15161b);
-  mask-image:linear-gradient(#000 16%, transparent 16% 84%,#000 84%);
-}
-.usb-case img {
-  position:absolute; left:3.8%; top:6.17%; width:86.2%; height:auto; border-radius:14.5% / 11.9%;
-  box-shadow:0 0 0 2px #060709,0 1px 1px 3px #ffffff32;
-}
+.usb-device.rosary-stage {display:block;justify-items:start;padding:0;--case-width:min(67.7cqw,221px)}
+.usb-device.rosary-stage[data-shape=portrait] {--d:calc(var(--case-width) / .836)}
+.usb-device.rosary-stage[data-shape=landscape] {--d:var(--case-width);padding-top:72px}
+.usb-device[data-shape=round] .usb-case {width:var(--case-width)}
+.usb-case img {display:block;width:100%;height:100%}
+.usb-device .usb-cable {z-index:2}
 .usb-cable {
-  position:absolute; left:calc(var(--case-width)*.957); right:0; top:47.8%; height:4.4%;
+  position:absolute; left:calc(var(--case-width)*.978); right:0; top:47.8%; height:4.4%;
 }
 .usb-cable::before {
   content:""; position:absolute; inset:0;
@@ -310,7 +295,7 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
 @media(max-width:940px) {
   #usbBox .controls-container {grid-template-columns:minmax(0,1fr); gap:16px}
   .usb-visual {margin:0; display:flex; align-items:center; justify-content:center; gap:16px}
-  .usb-device {width:min(38%,168px); margin:0}
+  .usb-device.rosary-stage {width:min(38%,168px); margin:0}
   .usb-cable::before {mask-image:linear-gradient(to right,#000 76%,transparent)}
   .usb-visual figcaption {width:auto; max-width:16ch; text-align:left}
 }
@@ -368,14 +353,9 @@ html[data-site] .wallpaper-strip button.wallpaper-thumb {
 
 #usbBox #wallGallery {margin-top:8px;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:var(--sr-soft);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:11px;font-weight:700;cursor:pointer}
 #usbBox #wallGallery::before {content:"▦";font-size:21px}
-.usb-device[data-shape=round] .usb-case{aspect-ratio:1;border-radius:50%}
-.usb-device[data-shape=round] .usb-case::after{display:none}
-.usb-device[data-shape=round] .usb-case img{border-radius:50%;top:7%}
-.usb-device[data-shape=landscape]{padding-bottom:72px}
-.usb-device[data-shape=landscape] .usb-case{aspect-ratio:1.2;border-radius:14% / 17%}
-.usb-device[data-shape=landscape] .usb-case::before{inset:0 0 6% 0}
-.usb-device[data-shape=landscape] .usb-case::after{transform:rotate(90deg);height:94%;width:2%;right:49%;top:50%}
-.usb-device[data-shape=landscape] .usb-case img{top:3.4%;left:5.8%;width:88.4%;border-radius:12% / 15%}
-.usb-device[data-shape=landscape] .usb-cable{transform-origin:left center;transform:rotate(90deg);left:calc(var(--case-width)*.5);width:74px;top:auto;bottom:72px;height:9px}
+.usb-device[data-shape=landscape] .usb-cable {
+  transform-origin:left center;transform:rotate(-90deg);
+  left:calc(var(--case-width)*.5);width:74px;top:72px;height:9px
+}
 .usb-device[data-shape=landscape] .usb-cable::before{mask-image:linear-gradient(to right,#000 73%,transparent)}
 @media(max-width:940px){.usb-device[data-shape=landscape] .usb-cable{height:5px}}

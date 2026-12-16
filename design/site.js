@@ -4,6 +4,7 @@
   // src/installation.ts
   var instructions = {
     "en": {
+      "battery": "Install the battery \xB7 Waveshare video",
       "title": "Installation guide",
       "prepare": "Back up your history and settings before reinstalling. On a computer open the installer in Chrome or Edge, select USB and connect the board with a USB data cable. Close other serial tools.",
       "select": "Check the model printed on the board. Under Hardware select",
@@ -20,6 +21,7 @@
       "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK D\xFCsseldorf, use Bluetooth in the dashboard or the Smart Rosary app."
     },
     "de": {
+      "battery": "Akku einbauen \xB7 Waveshare-Video",
       "title": "Installationsanleitung",
       "prepare": "Sichere vor einer Neuinstallation Verlauf und Einstellungen. \xD6ffne den Installer am Computer in Chrome oder Edge. W\xE4hle USB, verbinde das Ger\xE4t mit einem USB-Datenkabel und schlie\xDFe andere Programme, die den Anschluss verwenden.",
       "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
@@ -36,6 +38,7 @@
       "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK D\xFCsseldorf \xFCbertr\xE4gst du per Bluetooth mit dem Dashboard oder der Smart Rosary App."
     },
     "pl": {
+      "battery": "Monta\u017C akumulatora \xB7 Film Waveshare",
       "title": "Instrukcja instalacji",
       "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 historii i ustawie\u0144. Na komputerze otw\xF3rz instalator w Chrome lub Edge. Wybierz USB, pod\u0142\u0105cz urz\u0105dzenie kablem USB do transmisji danych i zamknij inne programy korzystaj\u0105ce z portu.",
       "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
@@ -52,6 +55,7 @@
       "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Ca\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne. Pojedyncze tapety, np. PMK D\xFCsseldorf, prze\u015Blij przez Bluetooth w panelu lub aplikacji Smart Rosary."
     },
     "fr": {
+      "battery": "Installer la batterie \xB7 Vid\xE9o Waveshare",
       "title": "Guide d\u2019installation",
       "prepare": "Sauvegardez l\u2019historique et les r\xE9glages avant toute r\xE9installation. Sur ordinateur, ouvrez l\u2019installateur dans Chrome ou Edge, choisissez USB et branchez un c\xE2ble USB de donn\xE9es. Fermez les logiciels qui utilisent ce port.",
       "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
@@ -68,6 +72,7 @@
       "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran. Les packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles. Pour une seule image comme PMK D\xFCsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l\u2019application Smart Rosary."
     },
     "es": {
+      "battery": "Instalar la bater\xEDa \xB7 V\xEDdeo de Waveshare",
       "title": "Gu\xEDa de instalaci\xF3n",
       "prepare": "Guarda una copia del historial y los ajustes antes de reinstalar. Abre el instalador en Chrome o Edge en el ordenador, elige USB y conecta un cable USB de datos. Cierra otros programas que usen el puerto.",
       "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
@@ -84,6 +89,7 @@
       "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales. Env\xEDa im\xE1genes individuales como PMK D\xFCsseldorf por Bluetooth desde el panel o la aplicaci\xF3n Smart Rosary."
     },
     "pt": {
+      "battery": "Instalar a bateria \xB7 V\xEDdeo da Waveshare",
       "title": "Guia de instala\xE7\xE3o",
       "prepare": "Guarde uma c\xF3pia do hist\xF3rico e das defini\xE7\xF5es antes de reinstalar. No computador abra o instalador no Chrome ou Edge, escolha USB e ligue um cabo USB de dados. Feche os programas que utilizam a porta.",
       "select": "Confirme o modelo na placa. Na lista de hardware escolha",
@@ -100,6 +106,7 @@
       "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3. Os pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais. Transfira imagens individuais como PMK D\xFCsseldorf por Bluetooth no painel ou na aplica\xE7\xE3o Smart Rosary."
     },
     "it": {
+      "battery": "Montaggio della batteria \xB7 Video Waveshare",
       "title": "Guida all\u2019installazione",
       "prepare": "Prima di reinstallare salva cronologia e impostazioni. Sul computer apri il programma in Chrome o Edge, scegli USB e collega un cavo USB dati. Chiudi gli altri programmi che usano la porta.",
       "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
@@ -122,6 +129,7 @@
     const audio = id !== "esp32-c3-01";
     return {
       title: t.title,
+      battery: rectangular ? { label: t.battery, href: "https://www.youtube.com/watch?v=QyjqcGFo9sU" } : null,
       voice: audio ? { example: t.example, update: t.voiceUpdate, action: t.voiceAction } : null,
       steps: [
         t.prepare,
@@ -329,6 +337,16 @@
         li.textContent = step;
         return li;
       }));
+      if (info.battery) {
+        const first = document.createElement("li");
+        const video = document.createElement("a");
+        video.href = info.battery.href;
+        video.textContent = info.battery.label + " \u2197";
+        video.target = "_blank";
+        video.rel = "noopener noreferrer";
+        first.append(video);
+        guide.querySelector("ol").prepend(first);
+      }
       const update = guide.querySelector("p");
       update.textContent = info.update;
       if (info.voice) {
