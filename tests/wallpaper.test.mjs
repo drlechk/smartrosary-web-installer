@@ -44,6 +44,17 @@ test('the offline USB gallery includes both styles for each mystery and enforces
         assert.equal(png.readUInt32BE(20),h);
       }
     }
+    const sites=items.filter(item=>item.category==='mary');
+    for(const id of ['aparecida', 'lujan', 'elcobre', 'velankanni', 'lavang', 'manaoag', 'kibeho', 'algiers', 'harissa', 'knock', 'montserrat', 'lichen', 'walsingham', 'sydney', 'zaragoza']){
+      const painted=sites.find(item=>item.id===id);
+      assert.ok(painted?.name);
+      assert.equal(sites.find(item=>item.id===id+'-graphic')?.name,painted.name);
+      for(const item of sites.filter(entry=>entry.id===id||entry.id===id+'-graphic')){
+        const png=readFileSync(new URL('dist/'+item.url,root));
+        assert.equal(png.readUInt32BE(16),w);
+        assert.equal(png.readUInt32BE(20),h);
+      }
+    }
     const data=[...images(dir,'painted'),...images(dir,'graphic')];
     const files=data.slice(0,w===240?5:10).map((bytes,i)=>({filename:i+'_test.bin',bytes}));
     const image=await packWallpapers(bytes,w,h,files);

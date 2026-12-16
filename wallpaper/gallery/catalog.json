@@ -66,6 +66,111 @@
       "url": "wallpaper/gallery/240/lourdes.png"
     },
     {
+      "id": "aparecida",
+      "label": "Matka Boża z Aparecidy",
+      "url": "wallpaper/gallery/240/aparecida.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan",
+      "label": "Matka Boża z Luján",
+      "url": "wallpaper/gallery/240/lujan.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre",
+      "label": "Matka Boża Miłosierdzia z El Cobre",
+      "url": "wallpaper/gallery/240/elcobre.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni",
+      "url": "wallpaper/gallery/240/velankanni.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang",
+      "label": "Matka Boża z La Vang",
+      "url": "wallpaper/gallery/240/lavang.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag",
+      "label": "Matka Boża z Manaoag",
+      "url": "wallpaper/gallery/240/manaoag.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho",
+      "label": "Matka Boża z Kibeho",
+      "url": "wallpaper/gallery/240/kibeho.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers",
+      "label": "Matka Boża Afrykańska z Algieru",
+      "url": "wallpaper/gallery/240/algiers.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa",
+      "label": "Matka Boża Libańska z Harissy",
+      "url": "wallpaper/gallery/240/harissa.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock",
+      "label": "Matka Boża z Knock",
+      "url": "wallpaper/gallery/240/knock.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat",
+      "label": "Matka Boża z Montserrat",
+      "url": "wallpaper/gallery/240/montserrat.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen",
+      "label": "Matka Boża Licheńska",
+      "url": "wallpaper/gallery/240/lichen.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham",
+      "label": "Matka Boża z Walsingham",
+      "url": "wallpaper/gallery/240/walsingham.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney",
+      "url": "wallpaper/gallery/240/sydney.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza",
+      "label": "Matka Boża z Pilar w Saragossie",
+      "url": "wallpaper/gallery/240/zaragoza.png",
+      "category": "mary",
+      "name": "Zaragoza"
+    },
+    {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
       "url": "wallpaper/gallery/240/fatima-graphic.png"
@@ -129,6 +234,111 @@
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
       "url": "wallpaper/gallery/240/lourdes-graphic.png"
+    },
+    {
+      "id": "aparecida-graphic",
+      "label": "Matka Boża z Aparecidy · grafika",
+      "url": "wallpaper/gallery/240/aparecida-graphic.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan-graphic",
+      "label": "Matka Boża z Luján · grafika",
+      "url": "wallpaper/gallery/240/lujan-graphic.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre-graphic",
+      "label": "Matka Boża Miłosierdzia z El Cobre · grafika",
+      "url": "wallpaper/gallery/240/elcobre-graphic.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni-graphic",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni · grafika",
+      "url": "wallpaper/gallery/240/velankanni-graphic.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang-graphic",
+      "label": "Matka Boża z La Vang · grafika",
+      "url": "wallpaper/gallery/240/lavang-graphic.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag-graphic",
+      "label": "Matka Boża z Manaoag · grafika",
+      "url": "wallpaper/gallery/240/manaoag-graphic.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho-graphic",
+      "label": "Matka Boża z Kibeho · grafika",
+      "url": "wallpaper/gallery/240/kibeho-graphic.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers-graphic",
+      "label": "Matka Boża Afrykańska z Algieru · grafika",
+      "url": "wallpaper/gallery/240/algiers-graphic.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa-graphic",
+      "label": "Matka Boża Libańska z Harissy · grafika",
+      "url": "wallpaper/gallery/240/harissa-graphic.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock-graphic",
+      "label": "Matka Boża z Knock · grafika",
+      "url": "wallpaper/gallery/240/knock-graphic.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat-graphic",
+      "label": "Matka Boża z Montserrat · grafika",
+      "url": "wallpaper/gallery/240/montserrat-graphic.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen-graphic",
+      "label": "Matka Boża Licheńska · grafika",
+      "url": "wallpaper/gallery/240/lichen-graphic.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham-graphic",
+      "label": "Matka Boża z Walsingham · grafika",
+      "url": "wallpaper/gallery/240/walsingham-graphic.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney-graphic",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney · grafika",
+      "url": "wallpaper/gallery/240/sydney-graphic.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza-graphic",
+      "label": "Matka Boża z Pilar w Saragossie · grafika",
+      "url": "wallpaper/gallery/240/zaragoza-graphic.png",
+      "category": "mary",
+      "name": "Zaragoza"
     },
     {
       "id": "acutis",
@@ -458,6 +668,111 @@
       "url": "wallpaper/gallery/466/lourdes.png"
     },
     {
+      "id": "aparecida",
+      "label": "Matka Boża z Aparecidy",
+      "url": "wallpaper/gallery/466/aparecida.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan",
+      "label": "Matka Boża z Luján",
+      "url": "wallpaper/gallery/466/lujan.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre",
+      "label": "Matka Boża Miłosierdzia z El Cobre",
+      "url": "wallpaper/gallery/466/elcobre.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni",
+      "url": "wallpaper/gallery/466/velankanni.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang",
+      "label": "Matka Boża z La Vang",
+      "url": "wallpaper/gallery/466/lavang.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag",
+      "label": "Matka Boża z Manaoag",
+      "url": "wallpaper/gallery/466/manaoag.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho",
+      "label": "Matka Boża z Kibeho",
+      "url": "wallpaper/gallery/466/kibeho.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers",
+      "label": "Matka Boża Afrykańska z Algieru",
+      "url": "wallpaper/gallery/466/algiers.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa",
+      "label": "Matka Boża Libańska z Harissy",
+      "url": "wallpaper/gallery/466/harissa.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock",
+      "label": "Matka Boża z Knock",
+      "url": "wallpaper/gallery/466/knock.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat",
+      "label": "Matka Boża z Montserrat",
+      "url": "wallpaper/gallery/466/montserrat.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen",
+      "label": "Matka Boża Licheńska",
+      "url": "wallpaper/gallery/466/lichen.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham",
+      "label": "Matka Boża z Walsingham",
+      "url": "wallpaper/gallery/466/walsingham.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney",
+      "url": "wallpaper/gallery/466/sydney.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza",
+      "label": "Matka Boża z Pilar w Saragossie",
+      "url": "wallpaper/gallery/466/zaragoza.png",
+      "category": "mary",
+      "name": "Zaragoza"
+    },
+    {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
       "url": "wallpaper/gallery/466/fatima-graphic.png"
@@ -521,6 +836,111 @@
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
       "url": "wallpaper/gallery/466/lourdes-graphic.png"
+    },
+    {
+      "id": "aparecida-graphic",
+      "label": "Matka Boża z Aparecidy · grafika",
+      "url": "wallpaper/gallery/466/aparecida-graphic.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan-graphic",
+      "label": "Matka Boża z Luján · grafika",
+      "url": "wallpaper/gallery/466/lujan-graphic.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre-graphic",
+      "label": "Matka Boża Miłosierdzia z El Cobre · grafika",
+      "url": "wallpaper/gallery/466/elcobre-graphic.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni-graphic",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni · grafika",
+      "url": "wallpaper/gallery/466/velankanni-graphic.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang-graphic",
+      "label": "Matka Boża z La Vang · grafika",
+      "url": "wallpaper/gallery/466/lavang-graphic.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag-graphic",
+      "label": "Matka Boża z Manaoag · grafika",
+      "url": "wallpaper/gallery/466/manaoag-graphic.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho-graphic",
+      "label": "Matka Boża z Kibeho · grafika",
+      "url": "wallpaper/gallery/466/kibeho-graphic.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers-graphic",
+      "label": "Matka Boża Afrykańska z Algieru · grafika",
+      "url": "wallpaper/gallery/466/algiers-graphic.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa-graphic",
+      "label": "Matka Boża Libańska z Harissy · grafika",
+      "url": "wallpaper/gallery/466/harissa-graphic.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock-graphic",
+      "label": "Matka Boża z Knock · grafika",
+      "url": "wallpaper/gallery/466/knock-graphic.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat-graphic",
+      "label": "Matka Boża z Montserrat · grafika",
+      "url": "wallpaper/gallery/466/montserrat-graphic.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen-graphic",
+      "label": "Matka Boża Licheńska · grafika",
+      "url": "wallpaper/gallery/466/lichen-graphic.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham-graphic",
+      "label": "Matka Boża z Walsingham · grafika",
+      "url": "wallpaper/gallery/466/walsingham-graphic.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney-graphic",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney · grafika",
+      "url": "wallpaper/gallery/466/sydney-graphic.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza-graphic",
+      "label": "Matka Boża z Pilar w Saragossie · grafika",
+      "url": "wallpaper/gallery/466/zaragoza-graphic.png",
+      "category": "mary",
+      "name": "Zaragoza"
     },
     {
       "id": "acutis",
@@ -845,6 +1265,111 @@
       "url": "wallpaper/gallery/368x448/lourdes.png"
     },
     {
+      "id": "aparecida",
+      "label": "Matka Boża z Aparecidy",
+      "url": "wallpaper/gallery/368x448/aparecida.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan",
+      "label": "Matka Boża z Luján",
+      "url": "wallpaper/gallery/368x448/lujan.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre",
+      "label": "Matka Boża Miłosierdzia z El Cobre",
+      "url": "wallpaper/gallery/368x448/elcobre.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni",
+      "url": "wallpaper/gallery/368x448/velankanni.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang",
+      "label": "Matka Boża z La Vang",
+      "url": "wallpaper/gallery/368x448/lavang.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag",
+      "label": "Matka Boża z Manaoag",
+      "url": "wallpaper/gallery/368x448/manaoag.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho",
+      "label": "Matka Boża z Kibeho",
+      "url": "wallpaper/gallery/368x448/kibeho.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers",
+      "label": "Matka Boża Afrykańska z Algieru",
+      "url": "wallpaper/gallery/368x448/algiers.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa",
+      "label": "Matka Boża Libańska z Harissy",
+      "url": "wallpaper/gallery/368x448/harissa.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock",
+      "label": "Matka Boża z Knock",
+      "url": "wallpaper/gallery/368x448/knock.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat",
+      "label": "Matka Boża z Montserrat",
+      "url": "wallpaper/gallery/368x448/montserrat.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen",
+      "label": "Matka Boża Licheńska",
+      "url": "wallpaper/gallery/368x448/lichen.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham",
+      "label": "Matka Boża z Walsingham",
+      "url": "wallpaper/gallery/368x448/walsingham.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney",
+      "url": "wallpaper/gallery/368x448/sydney.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza",
+      "label": "Matka Boża z Pilar w Saragossie",
+      "url": "wallpaper/gallery/368x448/zaragoza.png",
+      "category": "mary",
+      "name": "Zaragoza"
+    },
+    {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
       "url": "wallpaper/gallery/368x448/fatima-graphic.png"
@@ -908,6 +1433,111 @@
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
       "url": "wallpaper/gallery/368x448/lourdes-graphic.png"
+    },
+    {
+      "id": "aparecida-graphic",
+      "label": "Matka Boża z Aparecidy · grafika",
+      "url": "wallpaper/gallery/368x448/aparecida-graphic.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan-graphic",
+      "label": "Matka Boża z Luján · grafika",
+      "url": "wallpaper/gallery/368x448/lujan-graphic.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre-graphic",
+      "label": "Matka Boża Miłosierdzia z El Cobre · grafika",
+      "url": "wallpaper/gallery/368x448/elcobre-graphic.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni-graphic",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni · grafika",
+      "url": "wallpaper/gallery/368x448/velankanni-graphic.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang-graphic",
+      "label": "Matka Boża z La Vang · grafika",
+      "url": "wallpaper/gallery/368x448/lavang-graphic.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag-graphic",
+      "label": "Matka Boża z Manaoag · grafika",
+      "url": "wallpaper/gallery/368x448/manaoag-graphic.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho-graphic",
+      "label": "Matka Boża z Kibeho · grafika",
+      "url": "wallpaper/gallery/368x448/kibeho-graphic.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers-graphic",
+      "label": "Matka Boża Afrykańska z Algieru · grafika",
+      "url": "wallpaper/gallery/368x448/algiers-graphic.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa-graphic",
+      "label": "Matka Boża Libańska z Harissy · grafika",
+      "url": "wallpaper/gallery/368x448/harissa-graphic.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock-graphic",
+      "label": "Matka Boża z Knock · grafika",
+      "url": "wallpaper/gallery/368x448/knock-graphic.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat-graphic",
+      "label": "Matka Boża z Montserrat · grafika",
+      "url": "wallpaper/gallery/368x448/montserrat-graphic.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen-graphic",
+      "label": "Matka Boża Licheńska · grafika",
+      "url": "wallpaper/gallery/368x448/lichen-graphic.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham-graphic",
+      "label": "Matka Boża z Walsingham · grafika",
+      "url": "wallpaper/gallery/368x448/walsingham-graphic.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney-graphic",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney · grafika",
+      "url": "wallpaper/gallery/368x448/sydney-graphic.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza-graphic",
+      "label": "Matka Boża z Pilar w Saragossie · grafika",
+      "url": "wallpaper/gallery/368x448/zaragoza-graphic.png",
+      "category": "mary",
+      "name": "Zaragoza"
     },
     {
       "id": "acutis",
@@ -1232,6 +1862,111 @@
       "url": "wallpaper/gallery/448x368/lourdes.png"
     },
     {
+      "id": "aparecida",
+      "label": "Matka Boża z Aparecidy",
+      "url": "wallpaper/gallery/448x368/aparecida.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan",
+      "label": "Matka Boża z Luján",
+      "url": "wallpaper/gallery/448x368/lujan.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre",
+      "label": "Matka Boża Miłosierdzia z El Cobre",
+      "url": "wallpaper/gallery/448x368/elcobre.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni",
+      "url": "wallpaper/gallery/448x368/velankanni.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang",
+      "label": "Matka Boża z La Vang",
+      "url": "wallpaper/gallery/448x368/lavang.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag",
+      "label": "Matka Boża z Manaoag",
+      "url": "wallpaper/gallery/448x368/manaoag.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho",
+      "label": "Matka Boża z Kibeho",
+      "url": "wallpaper/gallery/448x368/kibeho.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers",
+      "label": "Matka Boża Afrykańska z Algieru",
+      "url": "wallpaper/gallery/448x368/algiers.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa",
+      "label": "Matka Boża Libańska z Harissy",
+      "url": "wallpaper/gallery/448x368/harissa.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock",
+      "label": "Matka Boża z Knock",
+      "url": "wallpaper/gallery/448x368/knock.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat",
+      "label": "Matka Boża z Montserrat",
+      "url": "wallpaper/gallery/448x368/montserrat.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen",
+      "label": "Matka Boża Licheńska",
+      "url": "wallpaper/gallery/448x368/lichen.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham",
+      "label": "Matka Boża z Walsingham",
+      "url": "wallpaper/gallery/448x368/walsingham.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney",
+      "url": "wallpaper/gallery/448x368/sydney.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza",
+      "label": "Matka Boża z Pilar w Saragossie",
+      "url": "wallpaper/gallery/448x368/zaragoza.png",
+      "category": "mary",
+      "name": "Zaragoza"
+    },
+    {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
       "url": "wallpaper/gallery/448x368/fatima-graphic.png"
@@ -1295,6 +2030,111 @@
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
       "url": "wallpaper/gallery/448x368/lourdes-graphic.png"
+    },
+    {
+      "id": "aparecida-graphic",
+      "label": "Matka Boża z Aparecidy · grafika",
+      "url": "wallpaper/gallery/448x368/aparecida-graphic.png",
+      "category": "mary",
+      "name": "Aparecida"
+    },
+    {
+      "id": "lujan-graphic",
+      "label": "Matka Boża z Luján · grafika",
+      "url": "wallpaper/gallery/448x368/lujan-graphic.png",
+      "category": "mary",
+      "name": "Luján"
+    },
+    {
+      "id": "elcobre-graphic",
+      "label": "Matka Boża Miłosierdzia z El Cobre · grafika",
+      "url": "wallpaper/gallery/448x368/elcobre-graphic.png",
+      "category": "mary",
+      "name": "El Cobre"
+    },
+    {
+      "id": "velankanni-graphic",
+      "label": "Matka Boża Dobrego Zdrowia z Velankanni · grafika",
+      "url": "wallpaper/gallery/448x368/velankanni-graphic.png",
+      "category": "mary",
+      "name": "Velankanni"
+    },
+    {
+      "id": "lavang-graphic",
+      "label": "Matka Boża z La Vang · grafika",
+      "url": "wallpaper/gallery/448x368/lavang-graphic.png",
+      "category": "mary",
+      "name": "La Vang"
+    },
+    {
+      "id": "manaoag-graphic",
+      "label": "Matka Boża z Manaoag · grafika",
+      "url": "wallpaper/gallery/448x368/manaoag-graphic.png",
+      "category": "mary",
+      "name": "Manaoag"
+    },
+    {
+      "id": "kibeho-graphic",
+      "label": "Matka Boża z Kibeho · grafika",
+      "url": "wallpaper/gallery/448x368/kibeho-graphic.png",
+      "category": "mary",
+      "name": "Kibeho"
+    },
+    {
+      "id": "algiers-graphic",
+      "label": "Matka Boża Afrykańska z Algieru · grafika",
+      "url": "wallpaper/gallery/448x368/algiers-graphic.png",
+      "category": "mary",
+      "name": "Notre-Dame d’Afrique"
+    },
+    {
+      "id": "harissa-graphic",
+      "label": "Matka Boża Libańska z Harissy · grafika",
+      "url": "wallpaper/gallery/448x368/harissa-graphic.png",
+      "category": "mary",
+      "name": "Harissa"
+    },
+    {
+      "id": "knock-graphic",
+      "label": "Matka Boża z Knock · grafika",
+      "url": "wallpaper/gallery/448x368/knock-graphic.png",
+      "category": "mary",
+      "name": "Knock"
+    },
+    {
+      "id": "montserrat-graphic",
+      "label": "Matka Boża z Montserrat · grafika",
+      "url": "wallpaper/gallery/448x368/montserrat-graphic.png",
+      "category": "mary",
+      "name": "Montserrat"
+    },
+    {
+      "id": "lichen-graphic",
+      "label": "Matka Boża Licheńska · grafika",
+      "url": "wallpaper/gallery/448x368/lichen-graphic.png",
+      "category": "mary",
+      "name": "Licheń"
+    },
+    {
+      "id": "walsingham-graphic",
+      "label": "Matka Boża z Walsingham · grafika",
+      "url": "wallpaper/gallery/448x368/walsingham-graphic.png",
+      "category": "mary",
+      "name": "Walsingham"
+    },
+    {
+      "id": "sydney-graphic",
+      "label": "Maryja Wspomożycielka Wiernych z Sydney · grafika",
+      "url": "wallpaper/gallery/448x368/sydney-graphic.png",
+      "category": "mary",
+      "name": "Sydney"
+    },
+    {
+      "id": "zaragoza-graphic",
+      "label": "Matka Boża z Pilar w Saragossie · grafika",
+      "url": "wallpaper/gallery/448x368/zaragoza-graphic.png",
+      "category": "mary",
+      "name": "Zaragoza"
     },
     {
       "id": "acutis",
