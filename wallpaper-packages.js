@@ -1,4 +1,4 @@
-// The USB previews use the exact LVGL files extracted from each filesystem.
+// Show the gallery PNGs in full color. RGB565 is only needed for the device.
 (() => {
   const base = ['fatima','jezus','guadalupe','czestochowa','medjugorje'];
   const sizes = {
@@ -14,44 +14,36 @@
   const usb = byId('wallpaperUsb');
   const strip = byId('previewUsb');
 
-  async function load(model, style) {
-    const [width,height] = sizes[model];
-    const part = FIRMWARE_TARGETS[model].parts.find(p => p.path.endsWith('/littlefs.bin'));
-    const dir = part.path.slice(0, -'littlefs.bin'.length) + style + '/';
-    return Promise.all(defaultsFor(width).map(async (id,i) => {
-      const response = await fetch(dir+'0'+(i+1)+'_'+id+'.bin', {cache:'no-cache'});
-      if (!response.ok) throw Error(t('wallpaperPackFailed'));
-      const bytes = new Uint8Array(await response.arrayBuffer());
-      if (bytes.length !== width*height*2+4 ||
-          new DataView(bytes.buffer).getUint32(0,true) !== ((height<<21)|(width<<10)|4))
-        throw Error(t('wallpaperPackFailed'));
-      return {width,height,bytes,label:wallpaperGallery.describe({id}).name};
-    }));
+  const catalogKey = ([w,h]) => w === h ? String(w) : w+'x'+h;
+
+  function load(model, style) {
+    const [width] = sizes[model];
+    const dir = 'wallpaper/gallery/'+catalogKey(sizes[model])+'/';
+    return defaultsFor(width).map(name => {
+      const id = name + (style === 'graphic' ? '-graphic' : '');
+      return {id, url:dir+id+'.png'};
+    });
   }
 
-  function thumbnail({width,height,bytes}, label) {
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-label', label);
-    canvas.title = label;
-    if (width === height) canvas.className = 'round';
-    const ctx = canvas.getContext('2d');
-    const rgba = ctx.createImageData(width,height);
-    for (let i=4,j=0; i<bytes.length; i+=2) {
-      const color = bytes[i]<<8 | bytes[i+1];
-      rgba.data[j++] = (color>>11)*255/31;
-      rgba.data[j++] = ((color>>5)&63)*255/63;
-      rgba.data[j++] = (color&31)*255/31;
-      rgba.data[j++] = 255;
-    }
-    ctx.putImageData(rgba,0,0);
+  async function decodeImage(item, width, height) {
+    const image = new Image(width,height);
+    image.src = item.url;
+    await image.decode();
+    if (image.naturalWidth !== width || image.naturalHeight !== height)
+      throw Error(t('wallpaperPackFailed'));
+    return image;
+  }
+
+  async function thumbnail(item, width, height) {
+    const image = await decodeImage(item,width,height);
+    const label = wallpaperGallery.describe(item).name;
+    image.alt = image.title = label;
+    if (width === height) image.className = 'round';
     const button = document.createElement('button');
     button.type = 'button';
     button.setAttribute('aria-label',label);
     button.className = 'wallpaper-thumb';
-    button.append(canvas);
+    button.append(image);
     button.addEventListener('click', () => {
       const dialog = document.createElement('dialog');
       dialog.className = 'wallpaper-zoom';
@@ -59,9 +51,7 @@
       const close = document.createElement('button');
       close.type = 'button';
       close.textContent = label + '  ×';
-      const copy = canvas.cloneNode();
-      copy.getContext('2d').drawImage(canvas,0,0);
-      dialog.append(copy,close);
+      dialog.append(image.cloneNode(),close);
       dialog.onclick = () => dialog.close();
       dialog.onclose = () => dialog.remove();
       document.body.append(dialog);
@@ -79,17 +69,13 @@
     usb.querySelector('[value=custom]')?.remove();
   }
   window.usbWallpaperPackage=model=>active?.model===model ? active.url : null;
-  const catalogKey=([w,h])=>w===h?String(w):w+'x'+h;
   async function get(url){
     const res=await fetch(url,{cache:'no-cache'});
     if(!res.ok)throw Error(t('wallpaperPackFailed'));
     return res;
   }
   async function encode(item,width,height){
-    const image=new Image();
-    image.src=item.url;
-    await image.decode();
-    if(image.naturalWidth!==width||image.naturalHeight!==height)throw Error('Image size');
+    const image = await decodeImage(item,width,height);
     const canvas=document.createElement('canvas');
     canvas.width=width;
     canvas.height=height;
@@ -104,14 +90,13 @@
     for(const item of chosen){
       const stem=item.id.replace(/-graphic$/,'-g');
       const filename=String(entries.length+1).padStart(2,'0')+'_'+stem+'.bin';
-      entries.push({width,height,filename,bytes:await encode(item,width,height),
-        label:wallpaperGallery.describe(item).name});
+      entries.push({width,height,filename,bytes:await encode(item,width,height)});
     }
     const image=await packWallpapers(wasm,width,height,entries);
     if(model!==hardware.value)throw Error('Hardware changed');
     discardPackage();
     const url=URL.createObjectURL(new Blob([image],{type:'application/octet-stream'}));
-    active={model,url,entries};
+    active={model,url,items:chosen};
     previousIds=chosen.map(item=>item.id);
     usb.add(new Option(wallpaperGallery.labels()[17]+' · '+entries.length,'custom',false,true));
     usb.dispatchEvent(new Event('change'));
@@ -158,14 +143,15 @@
     const variant=usb.value==='graphic'?'-graphic':'';
     img.src='design/rosary-usb'+(shape==='portrait'?'':'-'+shape)+variant+'.webp';
     img.width=w;img.height=h;
-    const job=usb.value==='custom'?Promise.resolve(active?.entries):load(hardware.value, usb.value);
+    const items = usb.value === 'custom' ? active.items : load(hardware.value, usb.value);
+    const job = Promise.all(items.map(item => thumbnail(item,w,h)));
     strip.replaceChildren();
     strip.setAttribute('aria-busy','true');
     strip.job = job;
     try {
-      const items = await job;
+      const buttons = await job;
       if (strip.job !== job) return;
-      strip.replaceChildren(...items.map(item => thumbnail(item,item.label)));
+      strip.replaceChildren(...buttons);
     } catch {
       if (strip.job !== job) return;
       const retry = document.createElement('button');
@@ -180,7 +166,7 @@
 
   function refresh() {
     launch.textContent=wallpaperGallery.labels()[0];
-    if(active)usb.selectedOptions[0].textContent=wallpaperGallery.labels()[17]+' · '+active.entries.length;
+    if(active)usb.selectedOptions[0].textContent=wallpaperGallery.labels()[17]+' · '+active.items.length;
     document.querySelectorAll('[data-wp]').forEach(el => el.textContent=t(el.dataset.wp));
     preview();
   }

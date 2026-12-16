@@ -1,4 +1,4 @@
-"""Extract and validate the native USB previews for each model."""
+"""Extract and validate the native USB wallpapers for each model."""
 from pathlib import Path
 import sys
 import hashlib

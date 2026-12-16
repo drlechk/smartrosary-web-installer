@@ -342,8 +342,8 @@ html[data-sr-theme="dark"] #usbEraseWarning {
   display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); align-items:center;
   gap:clamp(4px,.75vw,10px); margin:10px auto 6px; max-width:510px;
 }
-.wallpaper-strip canvas {width:100%; height:auto; border-radius:15%; display:block}
-.wallpaper-strip canvas.round {border-radius:50%}
+.wallpaper-strip img {width:100%; height:auto; border-radius:15%; display:block}
+.wallpaper-strip img.round {border-radius:50%}
 .wallpaper-strip button:not(.wallpaper-thumb) {grid-column:1/-1; white-space:normal}
 #usbBox .wallpaper-strip {margin-inline:0; max-width:none}
 #usbBox #wallpaperUsb {width:100%; min-width:0; max-width:none}
@@ -354,8 +354,8 @@ html[data-site] .wallpaper-strip button.wallpaper-thumb {
 .wallpaper-thumb:focus-visible {outline:2px solid var(--sr-blue); outline-offset:3px}
 .wallpaper-zoom {padding:16px; border:none; border-radius:20px; background:var(--sr-card); color:var(--sr-ink)}
 .wallpaper-zoom::backdrop {background:#041124b8}
-.wallpaper-zoom canvas {display:block; width:auto; height:auto; max-width:80vw; max-height:72vh; border-radius:12%; margin:auto}
-.wallpaper-zoom canvas.round {border-radius:50%}
+.wallpaper-zoom img {display:block; width:auto; height:auto; max-width:80vw; max-height:72vh; border-radius:12%; margin:auto}
+.wallpaper-zoom img.round {border-radius:50%}
 .wallpaper-zoom button {display:block; margin:12px auto 0}
 
 #usbBox #wallGallery {margin-top:8px;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:var(--sr-soft);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:11px;font-weight:700;cursor:pointer}

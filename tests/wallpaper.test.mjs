@@ -24,6 +24,27 @@ test('each hardware target exposes two distinct sets of five or nine native imag
   }
 });
 
+test('the preview strip and zoom use matching full-color gallery images for every preset',()=>{
+  const catalog=JSON.parse(readFileSync(new URL('dist/wallpaper/gallery/catalog.json',root)));
+  for (const [dir,w,h] of models) {
+    const key=w===h ? String(w) : w+'x'+h;
+    for (const style of ['painted','graphic']) {
+      const ids=['fatima','jezus','guadalupe','czestochowa','medjugorje'];
+      if (dir) ids.push('joyful','luminous','sorrowful','glorious');
+      for (const name of ids) {
+        const id=name+(style==='graphic'?'-graphic':'');
+        const item=catalog[key].find(entry=>entry.id===id);
+        assert.equal(item.url,'wallpaper/gallery/'+key+'/'+id+'.png');
+        const png=readFileSync(new URL('dist/'+item.url,root));
+        assert.equal(png.readUInt32BE(16),w);
+        assert.equal(png.readUInt32BE(20),h);
+      }
+    }
+  }
+  assert.match(js,/dialog.append\(image.cloneNode\(\),close\)/);
+  assert.doesNotMatch(js,/putImageData|createImageData/);
+});
+
 test('wallpaper preview is isolated from Bluetooth transfers',()=>{
   assert.doesNotMatch(js,/connectBLE|writeGatt|wallpaperBle|previewBle|0x23/);
   assert.match(js,/load\(hardware.value, usb.value\)/);

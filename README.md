@@ -23,8 +23,11 @@ A full USB installation includes five images on C3 and nine on AMOLED in either 
 The Painted and Graphic checkboxes filter the gallery. Leave both checked to see both styles. Filtering preserves your package selection. Under Mary, choose from 55 pilgrimage sites including Aparecida, Kibeho, La Vang, Licheń and Sydney. Under Saints, look for St. Thomas Aquinas, St. Edith Stein or St. Pier Giorgio Frassati. The catalog supplies translated names and categories. The Saints category includes both portraits of St. Maximilian Kolbe and separate images of St. Jacinta Marto, St. Francisco Marto and Bl. Chiara Luce Badano. Choose up to five on C3 or ten on AMOLED, consistent with the management clients. Quick Start restores the painted defaults for the selected model. Applying the selection prepares a local LittleFS image. Only the USB install button writes to the device.
 All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
-`graphic.bin`. The build extracts the exact LVGL files from each image
-for previews. Keep all eight filesystems in sync with firmware.
+`graphic.bin`. The preview strip and zoom dialog use the original full-color
+PNGs from the offline gallery for both presets and custom selections.
+Only the device uses RGB565. The build extracts the native LVGL files
+for validation. Keep all eight filesystems in sync with firmware and the
+gallery PNGs.
 
 Complete packages are installed over USB only. Back up personal images before
 flashing, even if a full device erase is disabled. To add an individual image
