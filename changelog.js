@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.79",
+    "releaseCommit": "fa4ea04",
+    "changes": [
+      {
+        "hash": "fa4ea04",
+        "text": "On Waveshare AMOLED 1.8 V2 and 1.75, press BOOT once while running to mute or restore speech and signals. A red speaker with a cross indicates mute. The choice survives a restart. All models now report the active wallpaper and brightness to compatible live views. To keep your content when updating via USB, select only Firmware and answer No to the new device question."
+      }
+    ]
+  },
+  {
     "version": "v1.78",
     "releaseCommit": "41a0f50",
     "changes": [
