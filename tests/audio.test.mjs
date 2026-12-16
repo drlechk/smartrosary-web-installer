@@ -206,3 +206,49 @@ test('partial USB writes only selected addresses for every supported combination
     }
   }
 });
+
+test('detected first installation replaces the partial manifest only after fresh consent', async () => {
+  const {scope,elements,readManifest} = await page();
+  const dispatch = () => {
+    const detail = {device:elements.firmwareHardware.value, detected:true};
+    scope.document.dispatchEvent(Object.assign(new Event('usb-first-install'),{detail}));
+    return detail.choice;
+  };
+  elements.usbEraseWarning.textContent = 'All data will be lost';
+  scope.confirm = message => { assert.match(message,/All data will be lost/); return false; };
+  assert.equal(await dispatch(), undefined);
+  assert.equal((await readManifest()).smartrosary_partial,true);
+  assert.equal(elements.usbErase.checked,false);
+  scope.confirm = () => true;
+  const full = await dispatch();
+  assert.equal(full.smartrosary_partial,false);
+  assert.equal(full.smartrosary_erase,true);
+  assert.ok(full.builds[0].parts.some(p => p.offset===0x8000));
+  assert.equal(elements.usbMode.value,'full');
+  scope.document.dispatchEvent(new Event('usb-locale'));
+  assert.equal(elements.usbErase.checked,false);
+});
+
+test('manual first-use question supports keeping exclusions, cancelling or explicit full erase',async()=>{
+  const {scope,elements,checks,readManifest}=await page();
+  const question=elements.usbQuestion=new Element();
+  checks[0].checked=false;
+  elements.usbChoices.dispatchEvent(new Event('change'));
+  elements.usbEraseWarning.textContent='Erase all user data';
+  const ask=answer=>{
+    question.showModal=()=>{question.returnValue=answer;question.dispatchEvent(new Event('close'));};
+    const detail={device:elements.firmwareHardware.value,detected:false};
+    scope.document.dispatchEvent(Object.assign(new Event('usb-first-install'),{detail}));
+    return detail.choice;
+  };
+  assert.equal(await ask('keep'),'keep');
+  assert.equal(await ask('cancel'),undefined);
+  scope.confirm=()=>false;
+  assert.equal(await ask('new'),undefined);
+  assert.equal((await readManifest()).smartrosary_partial,true);
+  assert.equal(checks[0].checked,false);
+  scope.confirm=()=>true;
+  const full=await ask('new');
+  assert.equal(full.smartrosary_erase,true);
+  assert.ok(full.builds[0].parts.some(p=>p.offset===0x10000));
+});

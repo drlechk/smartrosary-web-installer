@@ -121,13 +121,16 @@
     const [width,height]=sizes[model];
     launch.disabled=true;
     try{
-      const data=await (await get('wallpaper/gallery/catalog.json')).json();
+      const [data,categories]=await Promise.all([
+        get('wallpaper/gallery/catalog.json').then(response=>response.json()),
+        wallpaperGallery.loadCategories()
+      ]);
       if(model!==hardware.value)return;
       const items=data[catalogKey(sizes[model])];
       const ids=defaultsFor(width);
       const initial=usb.value==='custom' ? previousIds.filter(id=>items.some(item=>item.id===id))
         : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''));
-      wallpaperGallery.show({items,round:width===height,initial,defaults:ids,
+      wallpaperGallery.show({items,categories,round:width===height,initial,defaults:ids,
         limit:width===240?5:10,apply:chosen=>buildSelection(model,chosen),error:t('wallpaperPackFailed')});
     }catch{alert(t('wallpaperPackFailed'))}
     finally{launch.disabled=false}

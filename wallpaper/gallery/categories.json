@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "mary",
+      "names": {
+        "en": "Mary",
+        "de": "Maria",
+        "pl": "Maryja",
+        "fr": "Marie",
+        "es": "María",
+        "pt": "Maria",
+        "it": "Maria"
+      }
+    },
+    {
+      "id": "jesus",
+      "names": {
+        "en": "Jesus",
+        "de": "Jesus",
+        "pl": "Jezus",
+        "fr": "Jésus",
+        "es": "Jesús",
+        "pt": "Jesus",
+        "it": "Gesù"
+      }
+    },
+    {
+      "id": "mysteries",
+      "names": {
+        "en": "Mysteries",
+        "de": "Geheimnisse",
+        "pl": "Tajemnice",
+        "fr": "Mystères",
+        "es": "Misterios",
+        "pt": "Mistérios",
+        "it": "Misteri"
+      }
+    },
+    {
+      "id": "saints",
+      "names": {
+        "en": "Saints",
+        "de": "Heilige",
+        "pl": "Święci",
+        "fr": "Saints",
+        "es": "Santos",
+        "pt": "Santos",
+        "it": "Santi"
+      }
+    },
+    {
+      "id": "apostles",
+      "names": {
+        "en": "Apostles",
+        "de": "Apostel",
+        "pl": "Apostołowie",
+        "fr": "Apôtres",
+        "es": "Apóstoles",
+        "pt": "Apóstolos",
+        "it": "Apostoli"
+      },
+      "include": [
+        "peter",
+        "andrew",
+        "james",
+        "john",
+        "philip",
+        "barthol",
+        "thomas",
+        "matthew",
+        "jamesless",
+        "jude",
+        "simon",
+        "matthias",
+        "paul",
+        "barnabas"
+      ]
+    },
+    {
+      "id": "community",
+      "names": {
+        "en": "Parish",
+        "de": "Pfarrei",
+        "pl": "Parafia",
+        "fr": "Paroisse",
+        "es": "Parroquia",
+        "pt": "Paróquia",
+        "it": "Parrocchia"
+      }
+    }
+  ]
+}

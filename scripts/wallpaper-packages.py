@@ -22,12 +22,13 @@ for folder, w, h in [('', 240, 240), ('s3', 466, 466),
         fs.context.buffer[:] = raw
         fs.mount()
         files = [f'{i:02d}_{name}.bin' for i, name in enumerate(names, 1)]
-        if sorted(fs.listdir('/')) != files:
+        device_files = [f.replace(".bin", "-g.bin") for f in files] if package == "graphic" else files
+        if sorted(fs.listdir('/')) != device_files:
             raise ValueError(f'Unexpected wallpapers in {folder / filename}')
         out = folder / package
         out.mkdir(exist_ok=True)
-        for file in files:
-            with fs.open('/' + file, 'rb') as image:
+        for file, device_file in zip(files, device_files):
+            with fs.open('/' + device_file, 'rb') as image:
                 data = image.read()
             digest = hashlib.sha256(data).digest()
             if (len(data) != 4 + w*h*2 or digest in hashes or

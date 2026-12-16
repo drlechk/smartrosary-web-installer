@@ -196,3 +196,9 @@ The Marian emblem stays the same for every device and connection state. The USB 
 Keep the PNGs and catalog in `wallpaper/gallery` in sync with the device sizes in smartrosary-wallpaper. Mystery IDs are joyful, luminous, sorrowful and glorious. Check that the generated USB manifest has exactly one wallpaper partition at the selected board offset. The custom package uses a local Blob URL.
 
 The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlefs/LICENSE.md). To rebuild the bundled WebAssembly module, install Emscripten and run `sh scripts/build-wallpaper-fs.sh /path/to/littlefs` from the installer root. Normal web builds use the checked-in module.
+
+### First use over USB
+
+After connecting to the ESP bootloader and before downloading the selected parts, the installer checks for erased flash or a known Waveshare 1.8 V2 demo. It checks the partition table, bootloader and all eight MiB of the factory app against the [manufacturer images](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/firmware). A demo identifies software, not ownership or previous usage. A blank device must read as erased throughout the model's expected flash range. A matching device switches to full installation with erase, subject to a separate confirmation that all data will be lost. Cancelling stops the operation without writing. Unknown layouts never trigger automatic erase. For other factory versions choose a full installation manually.
+
+For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.

@@ -70,3 +70,32 @@ export async function prepareUsbUpdate(loader, files, erase) {
   const app = files.find(file => file.address === 0x10000);
   if (app && await selectedSlot(loader) === 1) app.address = layout.app1;
 }
+
+// Fixed ranges only. The ESP stub computes these digests on the device.
+// Waveshare ESP32-S3-Touch-AMOLED-1.8 @ 01fd3200370a4417b257e8a4c185a04ef931342a
+// firmware/*V2-FactoryOnly-260915.bin and *_FactoryOnly_20261118.bin.
+// A different table alone is never evidence of a new device.
+const emptyMiB = '2fdd6851b32ae931637d4845c037b550';
+const factoryApp = [
+  'a4293739996d7ea6aa53dbf2efed63b2', '9914d5dddedc260cdcc4a5e37a44e1b8',
+  'aa733c2ada4c029323d29d9f14b6c470', '67f2460fd63c09b138fc16fd09b22749',
+  '5ee836dd9ade7a59b54f5a5593323665', '19d8ea6f11c07854e004fdc0471aa0e4',
+  emptyMiB, emptyMiB,
+];
+
+export async function firstInstallation(loader, model) {
+  const chip = loader.chip.CHIP_NAME;
+  if (!loader.IS_STUB || !layouts[chip]) return false;
+  const table = await loader.flashMd5sum(0x8000, 0xc00);
+  const blank = table === '988a096f6bee866b744ec2be0247ba9e';
+  if (!blank) {
+    if (chip !== 'ESP32-S3' || !/^esp32-s3-touch-amoled-1-8-(portrait|landscape)$/.test(model)
+        || table !== '92845cfd0b334dcdcc86b57a455b03d0') return false;
+    if (await loader.flashMd5sum(0, 0x8000) !== '3bd5c6b473e6abca8977ab22cb30d75c') return false;
+  }
+  const chunks = blank ? Array(chip === 'ESP32-C3' ? 4 : 16).fill(emptyMiB) : factoryApp;
+  for (const [i, expected] of chunks.entries()) {
+    if (await loader.flashMd5sum((i + (blank ? 0 : 2)) * 0x100000, 0x100000) !== expected) return false;
+  }
+  return true;
+}

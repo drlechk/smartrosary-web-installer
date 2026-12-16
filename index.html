@@ -176,6 +176,21 @@
         box-shadow: 0 2px 8px #0000000a;
         min-width: 0;
       }
+      #usbQuestion {
+        width: min(440px, 85vw); box-sizing: border-box; padding: 24px;
+        background: var(--sr-card); color: var(--sr-ink); line-height: 1.5;
+        border: 1px solid var(--sr-line); border-radius: 20px;
+      }
+      #usbQuestion::backdrop { background: #04152dbf; }
+      #usbQuestion h2 { margin: 0; font-size: 1.4rem; }
+      #usbQuestion form { display: grid; gap: 10px; }
+      #usbQuestion button {
+        min-height: 46px; padding: 10px; border-radius: 12px; font: inherit; cursor: pointer;
+        border: 1px solid var(--sr-line); background: var(--sr-soft); color: var(--sr-ink);
+      }
+      #usbQuestion #usbKeep { background: var(--sr-blue); color: var(--sr-on); font-weight: bold; }
+      #usbQuestion #usbCancel { background: transparent; border-color: transparent; }
+
       #usbBox,
       #changelogBox {
         grid-column: 1 / -1;
@@ -675,6 +690,16 @@
         <div class="footer">USB Installer powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</div>
       </div>
 
+      <dialog id="usbQuestion" aria-labelledby="usbNew" aria-describedby="usbNewHint">
+        <h2 id="usbNew"></h2>
+        <p id="usbNewHint"></p>
+        <form method="dialog">
+          <button type="submit" value="keep" id="usbKeep" autofocus></button>
+          <button type="submit" value="new" id="usbFresh"></button>
+          <button type="submit" value="cancel" id="usbCancel"></button>
+        </form>
+      </dialog>
+
       <!-- Changelog -->
       <div class="uploadBox" id="changelogBox">
         <h2 id="changelogTitle">Firmware changelog</h2>
@@ -979,7 +1004,8 @@
         if (usbTitle) usbTitle.textContent = dict.usbTitle;
         for (const key of ['usbMemory','usbEraseLabel','usbEraseHint','usbEraseWarning','otaRetry',
                            'usbModeLabel','usbFull','usbPartial','usbFirmware','usbLanguage',
-                           'usbIntentions','usbAudio','usbPictures','usbScope']) {
+                           'usbIntentions','usbAudio','usbPictures','usbScope',
+                           'usbNew','usbNewHint','usbKeep','usbFresh','usbCancel']) {
           if (t(key)) document.getElementById(key).textContent = t(key);
         }
         const usbCaption = document.getElementById("usbCaption");
@@ -1438,7 +1464,9 @@
               .map(option => option.nextElementSibling.textContent).join(' · ');
             const manifest = {
               smartrosary_partial: partial,
-              smartrosary_invalid: partial ? t('usbUnsafe') : undefined,
+              smartrosary_invalid: t('usbUnsafe'),
+              smartrosary_device: selHardware.value,
+              smartrosary_cancelled: t('usbCancelled'),
               name: partial ? `${target.label} (${summary})` : `SmartRosary ${target.label} (${lang.name}${intent ? " / " + (intent.label || intent.id) : ""}${audio && target.audioOffset !== null ? " / " + audio.label + " audio" : ""})`,
               version: include('firmware') ? FW_VERSION : '',
               funding_url: "",
@@ -1458,8 +1486,35 @@
             btn._blobUrl = blobUrl;
             btn.manifest = blobUrl;
             if (activateBtn) activateBtn.disabled = false;
-            console.log("Using manifest blob URL:", blobUrl);
+            return manifest;
           }
+
+          // Keep the user's choice scoped to this port and this installation.
+          async function chooseInstallation({device, detected}) {
+            if (device !== selHardware.value) return;
+            if (!detected) {
+              const question = document.getElementById('usbQuestion');
+              question.returnValue = 'cancel';
+              const result = await new Promise(resolve => {
+                question.addEventListener('close', () => resolve(question.returnValue), { once: true });
+                question.showModal();
+              });
+              if (device !== selHardware.value) return;
+              if (result === 'keep') return 'keep';
+              if (result !== 'new') return;
+            }
+            const previous = mode.value;
+            mode.value = 'full';
+            erase.checked = true;
+            const full = buildManifest();
+            const prompt = [t(detected ? 'usbFirst' : 'usbFull'), full?.name, warning.textContent, t('usbEraseAction') + '?'];
+            if (full && warning.textContent && window.confirm(prompt.join('\n\n'))) return full;
+            mode.value = previous;
+            resetErase();
+          }
+          document.addEventListener('usb-first-install', event => {
+            event.detail.choice = chooseInstallation(event.detail);
+          });
 
           function resetErase() {
             erase.checked = false;
