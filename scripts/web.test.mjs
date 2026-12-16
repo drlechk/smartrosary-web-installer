@@ -109,6 +109,12 @@ test('first installation defaults to portrait, with audio instructions only on S
   for(const lang of ['en','pl','de','es','fr','pt','it']){
     for(const model of ['esp32-c3-01','esp32-s3-touch-amoled-1-75','esp32-s3-touch-amoled-1-8-portrait','esp32-s3-touch-amoled-1-8-landscape']){
       const guide=api.installation(lang,model,model);
+      const fresh=api.installation(lang,model,model,true);
+      assert.equal(fresh.voice,null);
+      assert.equal(fresh.update,'');
+      assert.doesNotMatch(fresh.steps.join(' '),/Bluetooth/i);
+      assert.match(fresh.steps[0],/USB/);
+      assert.equal(fresh.steps[4],guide.steps[4]);
       titles.add(guide.title);
       assert.equal(!!guide.battery,model.includes('1-8-'));
       if(guide.battery) assert.match(guide.battery.href,/QyjqcGFo9sU$/);

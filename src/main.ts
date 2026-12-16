@@ -11,7 +11,9 @@ function installationTabs() {
   const nav = document.createElement('div');
   nav.className = 'sr-tabs';
   const buttons = new Map<Transport, HTMLButtonElement>();
+  let usbOnly = false;
   function select(mode: Transport) {
+    if (usbOnly && mode === 'Bluetooth') return;
     buttons.forEach((button,id) => button.setAttribute('aria-pressed',String(mode === id)));
     // Leave the hardware capability checks and transfer state to the installer.
     grid?.setAttribute('data-transport', mode);
@@ -40,6 +42,9 @@ function installationTabs() {
       option.addEventListener('click', () => {
         if (!main.hasAttribute('data-choosing')) return;
         const full = option.dataset.install === 'full';
+        usbOnly = full;
+        main.toggleAttribute('data-new-device',full);
+        if (full) buttons.get('Bluetooth')?.remove();
         scope.value = full ? 'full' : 'partial';
         scope.dispatchEvent(new Event('change'));
         const bluetooth = !full && location.hash.startsWith('#ota');
@@ -64,7 +69,7 @@ function installationTabs() {
   addEventListener('hashchange', () => {
     if (['#usbBox','#installation'].includes(location.hash)) select('USB');
     else if (location.hash.startsWith('#ota')) select('Bluetooth');
-    if(location.hash==='#otaAudioBox') document.getElementById('otaAudioBox')?.scrollIntoView();
+    if(!usbOnly && location.hash==='#otaAudioBox') document.getElementById('otaAudioBox')?.scrollIntoView();
   });
 }
 addEventListener('DOMContentLoaded', () => { enableTheme(); installationTabs(); setupGuide(); });
@@ -95,7 +100,7 @@ function setupGuide(){
     const lang=document.documentElement.lang;
     const id=hardware.value;
     const name=hardware.selectedOptions[0]!.text;
-    const info=installation(lang,id,name);
+    const info=installation(lang,id,name,!!guide.closest('[data-new-device]'));
     guide.querySelector('summary span')!.textContent=info.title;
     guide.querySelector('small')!.textContent=name.replace('Waveshare 1.8','Waveshare ESP32-S3 Touch AMOLED 1.8');
     guide.querySelector('ol')!.replaceChildren(...info.steps.map(step=>{
@@ -114,6 +119,7 @@ function setupGuide(){
       guide.querySelector('ol')!.prepend(first);
     }
     const update=guide.querySelector('p')!;
+    update.hidden=!info.update;
     update.textContent=info.update;
     if(info.voice){
       const audio=document.createElement('a');
@@ -129,6 +135,7 @@ function setupGuide(){
     link.href=target.href;
 
   }
+  document.querySelector('#usbMode')?.addEventListener('change',render);
   hardware.addEventListener('change',render);
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   addEventListener('hashchange',showGuide);
