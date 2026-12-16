@@ -3,67 +3,440 @@
     {
       "id": "fatima",
       "label": "Matka Boska Fatimska",
-      "url": "wallpaper/gallery/240/fatima.png"
+      "url": "wallpaper/gallery/240/fatima.png",
+      "category": "mary"
     },
     {
       "id": "jezus",
       "label": "Jezus Miłosierny",
-      "url": "wallpaper/gallery/240/jezus.png"
+      "url": "wallpaper/gallery/240/jezus.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred",
+      "label": "Najświętsze Serce Jezusa",
+      "url": "wallpaper/gallery/240/sacred.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood",
+      "label": "Najdroższa Krew Jezusa",
+      "url": "wallpaper/gallery/240/blood.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname",
+      "label": "Najświętsze Imię Jezus",
+      "url": "wallpaper/gallery/240/holyname.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king",
+      "label": "Chrystus Król",
+      "url": "wallpaper/gallery/240/king.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace",
+      "label": "Książę Pokoju",
+      "url": "wallpaper/gallery/240/peace.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd",
+      "label": "Dobry Pasterz",
+      "url": "wallpaper/gallery/240/shepherd.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane",
+      "label": "Jezus w Ogrójcu",
+      "url": "wallpaper/gallery/240/gethsemane.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo",
+      "label": "Ecce Homo",
+      "url": "wallpaper/gallery/240/eccehomo.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross",
+      "label": "Jezus niesie krzyż",
+      "url": "wallpaper/gallery/240/cross.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen",
+      "label": "Zmartwychwstały",
+      "url": "wallpaper/gallery/240/risen.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension",
+      "label": "Wniebowstąpienie Pańskie",
+      "url": "wallpaper/gallery/240/ascension.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread",
+      "label": "Chleb życia",
+      "url": "wallpaper/gallery/240/bread.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Światłość świata",
+      "url": "wallpaper/gallery/240/light.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher",
+      "label": "Jezus Nauczyciel",
+      "url": "wallpaper/gallery/240/teacher.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer",
+      "label": "Jezus Uzdrowiciel",
+      "url": "wallpaper/gallery/240/healer.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity",
+      "label": "Narodzenie Jezusa",
+      "url": "wallpaper/gallery/240/nativity.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter",
+      "label": "Jezus w Nazarecie",
+      "url": "wallpaper/gallery/240/carpenter.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism",
+      "label": "Chrzest Jezusa",
+      "url": "wallpaper/gallery/240/baptism.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest",
+      "label": "Chrystus, Wieczny Kapłan",
+      "url": "wallpaper/gallery/240/priest.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist",
+      "label": "Jezus w Eucharystii",
+      "url": "wallpaper/gallery/240/eucharist.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine",
+      "label": "Prawdziwy krzew winny",
+      "url": "wallpaper/gallery/240/vine.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort",
+      "label": "Pociecha strapionych",
+      "url": "wallpaper/gallery/240/comfort.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well",
+      "label": "Źródło życia",
+      "url": "wallpaper/gallery/240/well.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat",
+      "label": "Chrystus Pantokrator",
+      "url": "wallpaper/gallery/240/pantocrat.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe",
       "label": "Matka Boska z Guadalupe",
-      "url": "wallpaper/gallery/240/guadalupe.png"
+      "url": "wallpaper/gallery/240/guadalupe.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa",
       "label": "Matka Boska Częstochowska",
-      "url": "wallpaper/gallery/240/czestochowa.png"
+      "url": "wallpaper/gallery/240/czestochowa.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje",
       "label": "Matka Boska z Medjugorje",
-      "url": "wallpaper/gallery/240/medjugorje.png"
+      "url": "wallpaper/gallery/240/medjugorje.png",
+      "category": "mary"
     },
     {
       "id": "joyful",
       "label": "Tajemnice radosne",
-      "url": "wallpaper/gallery/240/joyful.png"
+      "url": "wallpaper/gallery/240/joyful.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous",
       "label": "Tajemnice światła",
-      "url": "wallpaper/gallery/240/luminous.png"
+      "url": "wallpaper/gallery/240/luminous.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful",
       "label": "Tajemnice bolesne",
-      "url": "wallpaper/gallery/240/sorrowful.png"
+      "url": "wallpaper/gallery/240/sorrowful.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious",
       "label": "Tajemnice chwalebne",
-      "url": "wallpaper/gallery/240/glorious.png"
+      "url": "wallpaper/gallery/240/glorious.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges",
       "label": "Matka Boża z Neviges",
-      "url": "wallpaper/gallery/240/neviges.png"
+      "url": "wallpaper/gallery/240/neviges.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald",
       "label": "Matka Boża Gietrzwałdzka",
-      "url": "wallpaper/gallery/240/gietrzwald.png"
+      "url": "wallpaper/gallery/240/gietrzwald.png",
+      "category": "mary"
     },
     {
       "id": "lasalette",
       "label": "Matka Boża z La Salette",
-      "url": "wallpaper/gallery/240/lasalette.png"
+      "url": "wallpaper/gallery/240/lasalette.png",
+      "category": "mary"
     },
     {
       "id": "lourdes",
       "label": "Matka Boża z Lourdes",
-      "url": "wallpaper/gallery/240/lourdes.png"
+      "url": "wallpaper/gallery/240/lourdes.png",
+      "category": "mary"
     },
     {
       "id": "aparecida",
@@ -397,67 +770,440 @@
     {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
-      "url": "wallpaper/gallery/240/fatima-graphic.png"
+      "url": "wallpaper/gallery/240/fatima-graphic.png",
+      "category": "mary"
     },
     {
       "id": "jezus-graphic",
       "label": "Jezus Miłosierny · grafika",
-      "url": "wallpaper/gallery/240/jezus-graphic.png"
+      "url": "wallpaper/gallery/240/jezus-graphic.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred-graphic",
+      "label": "Najświętsze Serce Jezusa · grafika",
+      "url": "wallpaper/gallery/240/sacred-graphic.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood-graphic",
+      "label": "Najdroższa Krew Jezusa · grafika",
+      "url": "wallpaper/gallery/240/blood-graphic.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname-graphic",
+      "label": "Najświętsze Imię Jezus · grafika",
+      "url": "wallpaper/gallery/240/holyname-graphic.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king-graphic",
+      "label": "Chrystus Król · grafika",
+      "url": "wallpaper/gallery/240/king-graphic.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace-graphic",
+      "label": "Książę Pokoju · grafika",
+      "url": "wallpaper/gallery/240/peace-graphic.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd-graphic",
+      "label": "Dobry Pasterz · grafika",
+      "url": "wallpaper/gallery/240/shepherd-graphic.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane-graphic",
+      "label": "Jezus w Ogrójcu · grafika",
+      "url": "wallpaper/gallery/240/gethsemane-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo-graphic",
+      "label": "Ecce Homo · grafika",
+      "url": "wallpaper/gallery/240/eccehomo-graphic.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross-graphic",
+      "label": "Jezus niesie krzyż · grafika",
+      "url": "wallpaper/gallery/240/cross-graphic.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen-graphic",
+      "label": "Zmartwychwstały · grafika",
+      "url": "wallpaper/gallery/240/risen-graphic.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension-graphic",
+      "label": "Wniebowstąpienie Pańskie · grafika",
+      "url": "wallpaper/gallery/240/ascension-graphic.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread-graphic",
+      "label": "Chleb życia · grafika",
+      "url": "wallpaper/gallery/240/bread-graphic.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light-graphic",
+      "label": "Światłość świata · grafika",
+      "url": "wallpaper/gallery/240/light-graphic.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher-graphic",
+      "label": "Jezus Nauczyciel · grafika",
+      "url": "wallpaper/gallery/240/teacher-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer-graphic",
+      "label": "Jezus Uzdrowiciel · grafika",
+      "url": "wallpaper/gallery/240/healer-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity-graphic",
+      "label": "Narodzenie Jezusa · grafika",
+      "url": "wallpaper/gallery/240/nativity-graphic.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter-graphic",
+      "label": "Jezus w Nazarecie · grafika",
+      "url": "wallpaper/gallery/240/carpenter-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism-graphic",
+      "label": "Chrzest Jezusa · grafika",
+      "url": "wallpaper/gallery/240/baptism-graphic.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest-graphic",
+      "label": "Chrystus, Wieczny Kapłan · grafika",
+      "url": "wallpaper/gallery/240/priest-graphic.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist-graphic",
+      "label": "Jezus w Eucharystii · grafika",
+      "url": "wallpaper/gallery/240/eucharist-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine-graphic",
+      "label": "Prawdziwy krzew winny · grafika",
+      "url": "wallpaper/gallery/240/vine-graphic.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort-graphic",
+      "label": "Pociecha strapionych · grafika",
+      "url": "wallpaper/gallery/240/comfort-graphic.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well-graphic",
+      "label": "Źródło życia · grafika",
+      "url": "wallpaper/gallery/240/well-graphic.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat-graphic",
+      "label": "Chrystus Pantokrator · grafika",
+      "url": "wallpaper/gallery/240/pantocrat-graphic.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe-graphic",
       "label": "Matka Boska z Guadalupe · grafika",
-      "url": "wallpaper/gallery/240/guadalupe-graphic.png"
+      "url": "wallpaper/gallery/240/guadalupe-graphic.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa-graphic",
       "label": "Matka Boska Częstochowska · grafika",
-      "url": "wallpaper/gallery/240/czestochowa-graphic.png"
+      "url": "wallpaper/gallery/240/czestochowa-graphic.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje-graphic",
       "label": "Matka Boska z Medjugorje · grafika",
-      "url": "wallpaper/gallery/240/medjugorje-graphic.png"
+      "url": "wallpaper/gallery/240/medjugorje-graphic.png",
+      "category": "mary"
     },
     {
       "id": "joyful-graphic",
       "label": "Tajemnice radosne · grafika",
-      "url": "wallpaper/gallery/240/joyful-graphic.png"
+      "url": "wallpaper/gallery/240/joyful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous-graphic",
       "label": "Tajemnice światła · grafika",
-      "url": "wallpaper/gallery/240/luminous-graphic.png"
+      "url": "wallpaper/gallery/240/luminous-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful-graphic",
       "label": "Tajemnice bolesne · grafika",
-      "url": "wallpaper/gallery/240/sorrowful-graphic.png"
+      "url": "wallpaper/gallery/240/sorrowful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious-graphic",
       "label": "Tajemnice chwalebne · grafika",
-      "url": "wallpaper/gallery/240/glorious-graphic.png"
+      "url": "wallpaper/gallery/240/glorious-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges-graphic",
       "label": "Matka Boża z Neviges · grafika",
-      "url": "wallpaper/gallery/240/neviges-graphic.png"
+      "url": "wallpaper/gallery/240/neviges-graphic.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald-graphic",
       "label": "Matka Boża Gietrzwałdzka · grafika",
-      "url": "wallpaper/gallery/240/gietrzwald-graphic.png"
+      "url": "wallpaper/gallery/240/gietrzwald-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lasalette-graphic",
       "label": "Matka Boża z La Salette · grafika",
-      "url": "wallpaper/gallery/240/lasalette-graphic.png"
+      "url": "wallpaper/gallery/240/lasalette-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
-      "url": "wallpaper/gallery/240/lourdes-graphic.png"
+      "url": "wallpaper/gallery/240/lourdes-graphic.png",
+      "category": "mary"
     },
     {
       "id": "aparecida-graphic",
@@ -2471,74 +3217,448 @@
     {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
-      "url": "wallpaper/gallery/240/pmkdus.png"
+      "url": "wallpaper/gallery/240/pmkdus.png",
+      "category": "community"
     }
   ],
   "466": [
     {
       "id": "fatima",
       "label": "Matka Boska Fatimska",
-      "url": "wallpaper/gallery/466/fatima.png"
+      "url": "wallpaper/gallery/466/fatima.png",
+      "category": "mary"
     },
     {
       "id": "jezus",
       "label": "Jezus Miłosierny",
-      "url": "wallpaper/gallery/466/jezus.png"
+      "url": "wallpaper/gallery/466/jezus.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred",
+      "label": "Najświętsze Serce Jezusa",
+      "url": "wallpaper/gallery/466/sacred.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood",
+      "label": "Najdroższa Krew Jezusa",
+      "url": "wallpaper/gallery/466/blood.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname",
+      "label": "Najświętsze Imię Jezus",
+      "url": "wallpaper/gallery/466/holyname.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king",
+      "label": "Chrystus Król",
+      "url": "wallpaper/gallery/466/king.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace",
+      "label": "Książę Pokoju",
+      "url": "wallpaper/gallery/466/peace.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd",
+      "label": "Dobry Pasterz",
+      "url": "wallpaper/gallery/466/shepherd.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane",
+      "label": "Jezus w Ogrójcu",
+      "url": "wallpaper/gallery/466/gethsemane.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo",
+      "label": "Ecce Homo",
+      "url": "wallpaper/gallery/466/eccehomo.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross",
+      "label": "Jezus niesie krzyż",
+      "url": "wallpaper/gallery/466/cross.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen",
+      "label": "Zmartwychwstały",
+      "url": "wallpaper/gallery/466/risen.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension",
+      "label": "Wniebowstąpienie Pańskie",
+      "url": "wallpaper/gallery/466/ascension.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread",
+      "label": "Chleb życia",
+      "url": "wallpaper/gallery/466/bread.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Światłość świata",
+      "url": "wallpaper/gallery/466/light.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher",
+      "label": "Jezus Nauczyciel",
+      "url": "wallpaper/gallery/466/teacher.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer",
+      "label": "Jezus Uzdrowiciel",
+      "url": "wallpaper/gallery/466/healer.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity",
+      "label": "Narodzenie Jezusa",
+      "url": "wallpaper/gallery/466/nativity.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter",
+      "label": "Jezus w Nazarecie",
+      "url": "wallpaper/gallery/466/carpenter.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism",
+      "label": "Chrzest Jezusa",
+      "url": "wallpaper/gallery/466/baptism.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest",
+      "label": "Chrystus, Wieczny Kapłan",
+      "url": "wallpaper/gallery/466/priest.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist",
+      "label": "Jezus w Eucharystii",
+      "url": "wallpaper/gallery/466/eucharist.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine",
+      "label": "Prawdziwy krzew winny",
+      "url": "wallpaper/gallery/466/vine.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort",
+      "label": "Pociecha strapionych",
+      "url": "wallpaper/gallery/466/comfort.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well",
+      "label": "Źródło życia",
+      "url": "wallpaper/gallery/466/well.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat",
+      "label": "Chrystus Pantokrator",
+      "url": "wallpaper/gallery/466/pantocrat.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe",
       "label": "Matka Boska z Guadalupe",
-      "url": "wallpaper/gallery/466/guadalupe.png"
+      "url": "wallpaper/gallery/466/guadalupe.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa",
       "label": "Matka Boska Częstochowska",
-      "url": "wallpaper/gallery/466/czestochowa.png"
+      "url": "wallpaper/gallery/466/czestochowa.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje",
       "label": "Matka Boska z Medjugorje",
-      "url": "wallpaper/gallery/466/medjugorje.png"
+      "url": "wallpaper/gallery/466/medjugorje.png",
+      "category": "mary"
     },
     {
       "id": "joyful",
       "label": "Tajemnice radosne",
-      "url": "wallpaper/gallery/466/joyful.png"
+      "url": "wallpaper/gallery/466/joyful.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous",
       "label": "Tajemnice światła",
-      "url": "wallpaper/gallery/466/luminous.png"
+      "url": "wallpaper/gallery/466/luminous.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful",
       "label": "Tajemnice bolesne",
-      "url": "wallpaper/gallery/466/sorrowful.png"
+      "url": "wallpaper/gallery/466/sorrowful.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious",
       "label": "Tajemnice chwalebne",
-      "url": "wallpaper/gallery/466/glorious.png"
+      "url": "wallpaper/gallery/466/glorious.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges",
       "label": "Matka Boża z Neviges",
-      "url": "wallpaper/gallery/466/neviges.png"
+      "url": "wallpaper/gallery/466/neviges.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald",
       "label": "Matka Boża Gietrzwałdzka",
-      "url": "wallpaper/gallery/466/gietrzwald.png"
+      "url": "wallpaper/gallery/466/gietrzwald.png",
+      "category": "mary"
     },
     {
       "id": "lasalette",
       "label": "Matka Boża z La Salette",
-      "url": "wallpaper/gallery/466/lasalette.png"
+      "url": "wallpaper/gallery/466/lasalette.png",
+      "category": "mary"
     },
     {
       "id": "lourdes",
       "label": "Matka Boża z Lourdes",
-      "url": "wallpaper/gallery/466/lourdes.png"
+      "url": "wallpaper/gallery/466/lourdes.png",
+      "category": "mary"
     },
     {
       "id": "aparecida",
@@ -2872,67 +3992,440 @@
     {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
-      "url": "wallpaper/gallery/466/fatima-graphic.png"
+      "url": "wallpaper/gallery/466/fatima-graphic.png",
+      "category": "mary"
     },
     {
       "id": "jezus-graphic",
       "label": "Jezus Miłosierny · grafika",
-      "url": "wallpaper/gallery/466/jezus-graphic.png"
+      "url": "wallpaper/gallery/466/jezus-graphic.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred-graphic",
+      "label": "Najświętsze Serce Jezusa · grafika",
+      "url": "wallpaper/gallery/466/sacred-graphic.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood-graphic",
+      "label": "Najdroższa Krew Jezusa · grafika",
+      "url": "wallpaper/gallery/466/blood-graphic.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname-graphic",
+      "label": "Najświętsze Imię Jezus · grafika",
+      "url": "wallpaper/gallery/466/holyname-graphic.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king-graphic",
+      "label": "Chrystus Król · grafika",
+      "url": "wallpaper/gallery/466/king-graphic.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace-graphic",
+      "label": "Książę Pokoju · grafika",
+      "url": "wallpaper/gallery/466/peace-graphic.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd-graphic",
+      "label": "Dobry Pasterz · grafika",
+      "url": "wallpaper/gallery/466/shepherd-graphic.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane-graphic",
+      "label": "Jezus w Ogrójcu · grafika",
+      "url": "wallpaper/gallery/466/gethsemane-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo-graphic",
+      "label": "Ecce Homo · grafika",
+      "url": "wallpaper/gallery/466/eccehomo-graphic.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross-graphic",
+      "label": "Jezus niesie krzyż · grafika",
+      "url": "wallpaper/gallery/466/cross-graphic.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen-graphic",
+      "label": "Zmartwychwstały · grafika",
+      "url": "wallpaper/gallery/466/risen-graphic.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension-graphic",
+      "label": "Wniebowstąpienie Pańskie · grafika",
+      "url": "wallpaper/gallery/466/ascension-graphic.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread-graphic",
+      "label": "Chleb życia · grafika",
+      "url": "wallpaper/gallery/466/bread-graphic.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light-graphic",
+      "label": "Światłość świata · grafika",
+      "url": "wallpaper/gallery/466/light-graphic.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher-graphic",
+      "label": "Jezus Nauczyciel · grafika",
+      "url": "wallpaper/gallery/466/teacher-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer-graphic",
+      "label": "Jezus Uzdrowiciel · grafika",
+      "url": "wallpaper/gallery/466/healer-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity-graphic",
+      "label": "Narodzenie Jezusa · grafika",
+      "url": "wallpaper/gallery/466/nativity-graphic.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter-graphic",
+      "label": "Jezus w Nazarecie · grafika",
+      "url": "wallpaper/gallery/466/carpenter-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism-graphic",
+      "label": "Chrzest Jezusa · grafika",
+      "url": "wallpaper/gallery/466/baptism-graphic.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest-graphic",
+      "label": "Chrystus, Wieczny Kapłan · grafika",
+      "url": "wallpaper/gallery/466/priest-graphic.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist-graphic",
+      "label": "Jezus w Eucharystii · grafika",
+      "url": "wallpaper/gallery/466/eucharist-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine-graphic",
+      "label": "Prawdziwy krzew winny · grafika",
+      "url": "wallpaper/gallery/466/vine-graphic.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort-graphic",
+      "label": "Pociecha strapionych · grafika",
+      "url": "wallpaper/gallery/466/comfort-graphic.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well-graphic",
+      "label": "Źródło życia · grafika",
+      "url": "wallpaper/gallery/466/well-graphic.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat-graphic",
+      "label": "Chrystus Pantokrator · grafika",
+      "url": "wallpaper/gallery/466/pantocrat-graphic.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe-graphic",
       "label": "Matka Boska z Guadalupe · grafika",
-      "url": "wallpaper/gallery/466/guadalupe-graphic.png"
+      "url": "wallpaper/gallery/466/guadalupe-graphic.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa-graphic",
       "label": "Matka Boska Częstochowska · grafika",
-      "url": "wallpaper/gallery/466/czestochowa-graphic.png"
+      "url": "wallpaper/gallery/466/czestochowa-graphic.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje-graphic",
       "label": "Matka Boska z Medjugorje · grafika",
-      "url": "wallpaper/gallery/466/medjugorje-graphic.png"
+      "url": "wallpaper/gallery/466/medjugorje-graphic.png",
+      "category": "mary"
     },
     {
       "id": "joyful-graphic",
       "label": "Tajemnice radosne · grafika",
-      "url": "wallpaper/gallery/466/joyful-graphic.png"
+      "url": "wallpaper/gallery/466/joyful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous-graphic",
       "label": "Tajemnice światła · grafika",
-      "url": "wallpaper/gallery/466/luminous-graphic.png"
+      "url": "wallpaper/gallery/466/luminous-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful-graphic",
       "label": "Tajemnice bolesne · grafika",
-      "url": "wallpaper/gallery/466/sorrowful-graphic.png"
+      "url": "wallpaper/gallery/466/sorrowful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious-graphic",
       "label": "Tajemnice chwalebne · grafika",
-      "url": "wallpaper/gallery/466/glorious-graphic.png"
+      "url": "wallpaper/gallery/466/glorious-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges-graphic",
       "label": "Matka Boża z Neviges · grafika",
-      "url": "wallpaper/gallery/466/neviges-graphic.png"
+      "url": "wallpaper/gallery/466/neviges-graphic.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald-graphic",
       "label": "Matka Boża Gietrzwałdzka · grafika",
-      "url": "wallpaper/gallery/466/gietrzwald-graphic.png"
+      "url": "wallpaper/gallery/466/gietrzwald-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lasalette-graphic",
       "label": "Matka Boża z La Salette · grafika",
-      "url": "wallpaper/gallery/466/lasalette-graphic.png"
+      "url": "wallpaper/gallery/466/lasalette-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
-      "url": "wallpaper/gallery/466/lourdes-graphic.png"
+      "url": "wallpaper/gallery/466/lourdes-graphic.png",
+      "category": "mary"
     },
     {
       "id": "aparecida-graphic",
@@ -4946,74 +6439,448 @@
     {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
-      "url": "wallpaper/gallery/466/pmkdus.png"
+      "url": "wallpaper/gallery/466/pmkdus.png",
+      "category": "community"
     }
   ],
   "368x448": [
     {
       "id": "fatima",
       "label": "Matka Boska Fatimska",
-      "url": "wallpaper/gallery/368x448/fatima.png"
+      "url": "wallpaper/gallery/368x448/fatima.png",
+      "category": "mary"
     },
     {
       "id": "jezus",
       "label": "Jezus Miłosierny",
-      "url": "wallpaper/gallery/368x448/jezus.png"
+      "url": "wallpaper/gallery/368x448/jezus.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred",
+      "label": "Najświętsze Serce Jezusa",
+      "url": "wallpaper/gallery/368x448/sacred.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood",
+      "label": "Najdroższa Krew Jezusa",
+      "url": "wallpaper/gallery/368x448/blood.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname",
+      "label": "Najświętsze Imię Jezus",
+      "url": "wallpaper/gallery/368x448/holyname.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king",
+      "label": "Chrystus Król",
+      "url": "wallpaper/gallery/368x448/king.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace",
+      "label": "Książę Pokoju",
+      "url": "wallpaper/gallery/368x448/peace.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd",
+      "label": "Dobry Pasterz",
+      "url": "wallpaper/gallery/368x448/shepherd.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane",
+      "label": "Jezus w Ogrójcu",
+      "url": "wallpaper/gallery/368x448/gethsemane.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo",
+      "label": "Ecce Homo",
+      "url": "wallpaper/gallery/368x448/eccehomo.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross",
+      "label": "Jezus niesie krzyż",
+      "url": "wallpaper/gallery/368x448/cross.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen",
+      "label": "Zmartwychwstały",
+      "url": "wallpaper/gallery/368x448/risen.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension",
+      "label": "Wniebowstąpienie Pańskie",
+      "url": "wallpaper/gallery/368x448/ascension.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread",
+      "label": "Chleb życia",
+      "url": "wallpaper/gallery/368x448/bread.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Światłość świata",
+      "url": "wallpaper/gallery/368x448/light.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher",
+      "label": "Jezus Nauczyciel",
+      "url": "wallpaper/gallery/368x448/teacher.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer",
+      "label": "Jezus Uzdrowiciel",
+      "url": "wallpaper/gallery/368x448/healer.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity",
+      "label": "Narodzenie Jezusa",
+      "url": "wallpaper/gallery/368x448/nativity.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter",
+      "label": "Jezus w Nazarecie",
+      "url": "wallpaper/gallery/368x448/carpenter.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism",
+      "label": "Chrzest Jezusa",
+      "url": "wallpaper/gallery/368x448/baptism.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest",
+      "label": "Chrystus, Wieczny Kapłan",
+      "url": "wallpaper/gallery/368x448/priest.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist",
+      "label": "Jezus w Eucharystii",
+      "url": "wallpaper/gallery/368x448/eucharist.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine",
+      "label": "Prawdziwy krzew winny",
+      "url": "wallpaper/gallery/368x448/vine.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort",
+      "label": "Pociecha strapionych",
+      "url": "wallpaper/gallery/368x448/comfort.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well",
+      "label": "Źródło życia",
+      "url": "wallpaper/gallery/368x448/well.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat",
+      "label": "Chrystus Pantokrator",
+      "url": "wallpaper/gallery/368x448/pantocrat.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe",
       "label": "Matka Boska z Guadalupe",
-      "url": "wallpaper/gallery/368x448/guadalupe.png"
+      "url": "wallpaper/gallery/368x448/guadalupe.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa",
       "label": "Matka Boska Częstochowska",
-      "url": "wallpaper/gallery/368x448/czestochowa.png"
+      "url": "wallpaper/gallery/368x448/czestochowa.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje",
       "label": "Matka Boska z Medjugorje",
-      "url": "wallpaper/gallery/368x448/medjugorje.png"
+      "url": "wallpaper/gallery/368x448/medjugorje.png",
+      "category": "mary"
     },
     {
       "id": "joyful",
       "label": "Tajemnice radosne",
-      "url": "wallpaper/gallery/368x448/joyful.png"
+      "url": "wallpaper/gallery/368x448/joyful.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous",
       "label": "Tajemnice światła",
-      "url": "wallpaper/gallery/368x448/luminous.png"
+      "url": "wallpaper/gallery/368x448/luminous.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful",
       "label": "Tajemnice bolesne",
-      "url": "wallpaper/gallery/368x448/sorrowful.png"
+      "url": "wallpaper/gallery/368x448/sorrowful.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious",
       "label": "Tajemnice chwalebne",
-      "url": "wallpaper/gallery/368x448/glorious.png"
+      "url": "wallpaper/gallery/368x448/glorious.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges",
       "label": "Matka Boża z Neviges",
-      "url": "wallpaper/gallery/368x448/neviges.png"
+      "url": "wallpaper/gallery/368x448/neviges.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald",
       "label": "Matka Boża Gietrzwałdzka",
-      "url": "wallpaper/gallery/368x448/gietrzwald.png"
+      "url": "wallpaper/gallery/368x448/gietrzwald.png",
+      "category": "mary"
     },
     {
       "id": "lasalette",
       "label": "Matka Boża z La Salette",
-      "url": "wallpaper/gallery/368x448/lasalette.png"
+      "url": "wallpaper/gallery/368x448/lasalette.png",
+      "category": "mary"
     },
     {
       "id": "lourdes",
       "label": "Matka Boża z Lourdes",
-      "url": "wallpaper/gallery/368x448/lourdes.png"
+      "url": "wallpaper/gallery/368x448/lourdes.png",
+      "category": "mary"
     },
     {
       "id": "aparecida",
@@ -5347,67 +7214,440 @@
     {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
-      "url": "wallpaper/gallery/368x448/fatima-graphic.png"
+      "url": "wallpaper/gallery/368x448/fatima-graphic.png",
+      "category": "mary"
     },
     {
       "id": "jezus-graphic",
       "label": "Jezus Miłosierny · grafika",
-      "url": "wallpaper/gallery/368x448/jezus-graphic.png"
+      "url": "wallpaper/gallery/368x448/jezus-graphic.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred-graphic",
+      "label": "Najświętsze Serce Jezusa · grafika",
+      "url": "wallpaper/gallery/368x448/sacred-graphic.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood-graphic",
+      "label": "Najdroższa Krew Jezusa · grafika",
+      "url": "wallpaper/gallery/368x448/blood-graphic.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname-graphic",
+      "label": "Najświętsze Imię Jezus · grafika",
+      "url": "wallpaper/gallery/368x448/holyname-graphic.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king-graphic",
+      "label": "Chrystus Król · grafika",
+      "url": "wallpaper/gallery/368x448/king-graphic.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace-graphic",
+      "label": "Książę Pokoju · grafika",
+      "url": "wallpaper/gallery/368x448/peace-graphic.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd-graphic",
+      "label": "Dobry Pasterz · grafika",
+      "url": "wallpaper/gallery/368x448/shepherd-graphic.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane-graphic",
+      "label": "Jezus w Ogrójcu · grafika",
+      "url": "wallpaper/gallery/368x448/gethsemane-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo-graphic",
+      "label": "Ecce Homo · grafika",
+      "url": "wallpaper/gallery/368x448/eccehomo-graphic.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross-graphic",
+      "label": "Jezus niesie krzyż · grafika",
+      "url": "wallpaper/gallery/368x448/cross-graphic.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen-graphic",
+      "label": "Zmartwychwstały · grafika",
+      "url": "wallpaper/gallery/368x448/risen-graphic.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension-graphic",
+      "label": "Wniebowstąpienie Pańskie · grafika",
+      "url": "wallpaper/gallery/368x448/ascension-graphic.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread-graphic",
+      "label": "Chleb życia · grafika",
+      "url": "wallpaper/gallery/368x448/bread-graphic.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light-graphic",
+      "label": "Światłość świata · grafika",
+      "url": "wallpaper/gallery/368x448/light-graphic.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher-graphic",
+      "label": "Jezus Nauczyciel · grafika",
+      "url": "wallpaper/gallery/368x448/teacher-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer-graphic",
+      "label": "Jezus Uzdrowiciel · grafika",
+      "url": "wallpaper/gallery/368x448/healer-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity-graphic",
+      "label": "Narodzenie Jezusa · grafika",
+      "url": "wallpaper/gallery/368x448/nativity-graphic.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter-graphic",
+      "label": "Jezus w Nazarecie · grafika",
+      "url": "wallpaper/gallery/368x448/carpenter-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism-graphic",
+      "label": "Chrzest Jezusa · grafika",
+      "url": "wallpaper/gallery/368x448/baptism-graphic.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest-graphic",
+      "label": "Chrystus, Wieczny Kapłan · grafika",
+      "url": "wallpaper/gallery/368x448/priest-graphic.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist-graphic",
+      "label": "Jezus w Eucharystii · grafika",
+      "url": "wallpaper/gallery/368x448/eucharist-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine-graphic",
+      "label": "Prawdziwy krzew winny · grafika",
+      "url": "wallpaper/gallery/368x448/vine-graphic.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort-graphic",
+      "label": "Pociecha strapionych · grafika",
+      "url": "wallpaper/gallery/368x448/comfort-graphic.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well-graphic",
+      "label": "Źródło życia · grafika",
+      "url": "wallpaper/gallery/368x448/well-graphic.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat-graphic",
+      "label": "Chrystus Pantokrator · grafika",
+      "url": "wallpaper/gallery/368x448/pantocrat-graphic.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe-graphic",
       "label": "Matka Boska z Guadalupe · grafika",
-      "url": "wallpaper/gallery/368x448/guadalupe-graphic.png"
+      "url": "wallpaper/gallery/368x448/guadalupe-graphic.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa-graphic",
       "label": "Matka Boska Częstochowska · grafika",
-      "url": "wallpaper/gallery/368x448/czestochowa-graphic.png"
+      "url": "wallpaper/gallery/368x448/czestochowa-graphic.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje-graphic",
       "label": "Matka Boska z Medjugorje · grafika",
-      "url": "wallpaper/gallery/368x448/medjugorje-graphic.png"
+      "url": "wallpaper/gallery/368x448/medjugorje-graphic.png",
+      "category": "mary"
     },
     {
       "id": "joyful-graphic",
       "label": "Tajemnice radosne · grafika",
-      "url": "wallpaper/gallery/368x448/joyful-graphic.png"
+      "url": "wallpaper/gallery/368x448/joyful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous-graphic",
       "label": "Tajemnice światła · grafika",
-      "url": "wallpaper/gallery/368x448/luminous-graphic.png"
+      "url": "wallpaper/gallery/368x448/luminous-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful-graphic",
       "label": "Tajemnice bolesne · grafika",
-      "url": "wallpaper/gallery/368x448/sorrowful-graphic.png"
+      "url": "wallpaper/gallery/368x448/sorrowful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious-graphic",
       "label": "Tajemnice chwalebne · grafika",
-      "url": "wallpaper/gallery/368x448/glorious-graphic.png"
+      "url": "wallpaper/gallery/368x448/glorious-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges-graphic",
       "label": "Matka Boża z Neviges · grafika",
-      "url": "wallpaper/gallery/368x448/neviges-graphic.png"
+      "url": "wallpaper/gallery/368x448/neviges-graphic.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald-graphic",
       "label": "Matka Boża Gietrzwałdzka · grafika",
-      "url": "wallpaper/gallery/368x448/gietrzwald-graphic.png"
+      "url": "wallpaper/gallery/368x448/gietrzwald-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lasalette-graphic",
       "label": "Matka Boża z La Salette · grafika",
-      "url": "wallpaper/gallery/368x448/lasalette-graphic.png"
+      "url": "wallpaper/gallery/368x448/lasalette-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
-      "url": "wallpaper/gallery/368x448/lourdes-graphic.png"
+      "url": "wallpaper/gallery/368x448/lourdes-graphic.png",
+      "category": "mary"
     },
     {
       "id": "aparecida-graphic",
@@ -7421,74 +9661,448 @@
     {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
-      "url": "wallpaper/gallery/368x448/pmkdus.png"
+      "url": "wallpaper/gallery/368x448/pmkdus.png",
+      "category": "community"
     }
   ],
   "448x368": [
     {
       "id": "fatima",
       "label": "Matka Boska Fatimska",
-      "url": "wallpaper/gallery/448x368/fatima.png"
+      "url": "wallpaper/gallery/448x368/fatima.png",
+      "category": "mary"
     },
     {
       "id": "jezus",
       "label": "Jezus Miłosierny",
-      "url": "wallpaper/gallery/448x368/jezus.png"
+      "url": "wallpaper/gallery/448x368/jezus.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred",
+      "label": "Najświętsze Serce Jezusa",
+      "url": "wallpaper/gallery/448x368/sacred.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood",
+      "label": "Najdroższa Krew Jezusa",
+      "url": "wallpaper/gallery/448x368/blood.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname",
+      "label": "Najświętsze Imię Jezus",
+      "url": "wallpaper/gallery/448x368/holyname.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king",
+      "label": "Chrystus Król",
+      "url": "wallpaper/gallery/448x368/king.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace",
+      "label": "Książę Pokoju",
+      "url": "wallpaper/gallery/448x368/peace.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd",
+      "label": "Dobry Pasterz",
+      "url": "wallpaper/gallery/448x368/shepherd.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane",
+      "label": "Jezus w Ogrójcu",
+      "url": "wallpaper/gallery/448x368/gethsemane.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo",
+      "label": "Ecce Homo",
+      "url": "wallpaper/gallery/448x368/eccehomo.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross",
+      "label": "Jezus niesie krzyż",
+      "url": "wallpaper/gallery/448x368/cross.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen",
+      "label": "Zmartwychwstały",
+      "url": "wallpaper/gallery/448x368/risen.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension",
+      "label": "Wniebowstąpienie Pańskie",
+      "url": "wallpaper/gallery/448x368/ascension.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread",
+      "label": "Chleb życia",
+      "url": "wallpaper/gallery/448x368/bread.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light",
+      "label": "Światłość świata",
+      "url": "wallpaper/gallery/448x368/light.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher",
+      "label": "Jezus Nauczyciel",
+      "url": "wallpaper/gallery/448x368/teacher.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer",
+      "label": "Jezus Uzdrowiciel",
+      "url": "wallpaper/gallery/448x368/healer.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity",
+      "label": "Narodzenie Jezusa",
+      "url": "wallpaper/gallery/448x368/nativity.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter",
+      "label": "Jezus w Nazarecie",
+      "url": "wallpaper/gallery/448x368/carpenter.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism",
+      "label": "Chrzest Jezusa",
+      "url": "wallpaper/gallery/448x368/baptism.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest",
+      "label": "Chrystus, Wieczny Kapłan",
+      "url": "wallpaper/gallery/448x368/priest.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist",
+      "label": "Jezus w Eucharystii",
+      "url": "wallpaper/gallery/448x368/eucharist.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine",
+      "label": "Prawdziwy krzew winny",
+      "url": "wallpaper/gallery/448x368/vine.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort",
+      "label": "Pociecha strapionych",
+      "url": "wallpaper/gallery/448x368/comfort.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well",
+      "label": "Źródło życia",
+      "url": "wallpaper/gallery/448x368/well.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat",
+      "label": "Chrystus Pantokrator",
+      "url": "wallpaper/gallery/448x368/pantocrat.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe",
       "label": "Matka Boska z Guadalupe",
-      "url": "wallpaper/gallery/448x368/guadalupe.png"
+      "url": "wallpaper/gallery/448x368/guadalupe.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa",
       "label": "Matka Boska Częstochowska",
-      "url": "wallpaper/gallery/448x368/czestochowa.png"
+      "url": "wallpaper/gallery/448x368/czestochowa.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje",
       "label": "Matka Boska z Medjugorje",
-      "url": "wallpaper/gallery/448x368/medjugorje.png"
+      "url": "wallpaper/gallery/448x368/medjugorje.png",
+      "category": "mary"
     },
     {
       "id": "joyful",
       "label": "Tajemnice radosne",
-      "url": "wallpaper/gallery/448x368/joyful.png"
+      "url": "wallpaper/gallery/448x368/joyful.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous",
       "label": "Tajemnice światła",
-      "url": "wallpaper/gallery/448x368/luminous.png"
+      "url": "wallpaper/gallery/448x368/luminous.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful",
       "label": "Tajemnice bolesne",
-      "url": "wallpaper/gallery/448x368/sorrowful.png"
+      "url": "wallpaper/gallery/448x368/sorrowful.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious",
       "label": "Tajemnice chwalebne",
-      "url": "wallpaper/gallery/448x368/glorious.png"
+      "url": "wallpaper/gallery/448x368/glorious.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges",
       "label": "Matka Boża z Neviges",
-      "url": "wallpaper/gallery/448x368/neviges.png"
+      "url": "wallpaper/gallery/448x368/neviges.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald",
       "label": "Matka Boża Gietrzwałdzka",
-      "url": "wallpaper/gallery/448x368/gietrzwald.png"
+      "url": "wallpaper/gallery/448x368/gietrzwald.png",
+      "category": "mary"
     },
     {
       "id": "lasalette",
       "label": "Matka Boża z La Salette",
-      "url": "wallpaper/gallery/448x368/lasalette.png"
+      "url": "wallpaper/gallery/448x368/lasalette.png",
+      "category": "mary"
     },
     {
       "id": "lourdes",
       "label": "Matka Boża z Lourdes",
-      "url": "wallpaper/gallery/448x368/lourdes.png"
+      "url": "wallpaper/gallery/448x368/lourdes.png",
+      "category": "mary"
     },
     {
       "id": "aparecida",
@@ -7822,67 +10436,440 @@
     {
       "id": "fatima-graphic",
       "label": "Matka Boska Fatimska · grafika",
-      "url": "wallpaper/gallery/448x368/fatima-graphic.png"
+      "url": "wallpaper/gallery/448x368/fatima-graphic.png",
+      "category": "mary"
     },
     {
       "id": "jezus-graphic",
       "label": "Jezus Miłosierny · grafika",
-      "url": "wallpaper/gallery/448x368/jezus-graphic.png"
+      "url": "wallpaper/gallery/448x368/jezus-graphic.png",
+      "category": "jesus"
+    },
+    {
+      "id": "sacred-graphic",
+      "label": "Najświętsze Serce Jezusa · grafika",
+      "url": "wallpaper/gallery/448x368/sacred-graphic.png",
+      "category": "jesus",
+      "name": "Sacred Heart of Jesus",
+      "names": {
+        "de": "Heiligstes Herz Jesu",
+        "pl": "Najświętsze Serce Jezusa",
+        "fr": "Sacré-Cœur de Jésus",
+        "es": "Sagrado Corazón de Jesús",
+        "pt": "Sagrado Coração de Jesus",
+        "it": "Sacro Cuore di Gesù"
+      }
+    },
+    {
+      "id": "blood-graphic",
+      "label": "Najdroższa Krew Jezusa · grafika",
+      "url": "wallpaper/gallery/448x368/blood-graphic.png",
+      "category": "jesus",
+      "name": "Precious Blood of Jesus",
+      "names": {
+        "de": "Kostbares Blut Jesu",
+        "pl": "Najdroższa Krew Jezusa",
+        "fr": "Précieux Sang de Jésus",
+        "es": "Preciosísima Sangre de Jesús",
+        "pt": "Preciosíssimo Sangue de Jesus",
+        "it": "Preziosissimo Sangue di Gesù"
+      }
+    },
+    {
+      "id": "holyname-graphic",
+      "label": "Najświętsze Imię Jezus · grafika",
+      "url": "wallpaper/gallery/448x368/holyname-graphic.png",
+      "category": "jesus",
+      "name": "Holy Name of Jesus",
+      "names": {
+        "de": "Heiligster Name Jesu",
+        "pl": "Najświętsze Imię Jezus",
+        "fr": "Saint Nom de Jésus",
+        "es": "Santísimo Nombre de Jesús",
+        "pt": "Santíssimo Nome de Jesus",
+        "it": "Santissimo Nome di Gesù"
+      }
+    },
+    {
+      "id": "king-graphic",
+      "label": "Chrystus Król · grafika",
+      "url": "wallpaper/gallery/448x368/king-graphic.png",
+      "category": "jesus",
+      "name": "Christ the King",
+      "names": {
+        "de": "Christus König",
+        "pl": "Chrystus Król",
+        "fr": "Christ Roi",
+        "es": "Cristo Rey",
+        "pt": "Cristo Rei",
+        "it": "Cristo Re"
+      }
+    },
+    {
+      "id": "peace-graphic",
+      "label": "Książę Pokoju · grafika",
+      "url": "wallpaper/gallery/448x368/peace-graphic.png",
+      "category": "jesus",
+      "name": "Prince of Peace",
+      "names": {
+        "de": "Fürst des Friedens",
+        "pl": "Książę Pokoju",
+        "fr": "Prince de la paix",
+        "es": "Príncipe de la Paz",
+        "pt": "Príncipe da Paz",
+        "it": "Principe della pace"
+      }
+    },
+    {
+      "id": "shepherd-graphic",
+      "label": "Dobry Pasterz · grafika",
+      "url": "wallpaper/gallery/448x368/shepherd-graphic.png",
+      "category": "jesus",
+      "name": "Good Shepherd",
+      "names": {
+        "de": "Der gute Hirte",
+        "pl": "Dobry Pasterz",
+        "fr": "Bon Pasteur",
+        "es": "Buen Pastor",
+        "pt": "Bom Pastor",
+        "it": "Buon Pastore"
+      }
+    },
+    {
+      "id": "gethsemane-graphic",
+      "label": "Jezus w Ogrójcu · grafika",
+      "url": "wallpaper/gallery/448x368/gethsemane-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Gethsemane",
+      "names": {
+        "de": "Jesus in Getsemani",
+        "pl": "Jezus w Ogrójcu",
+        "fr": "Jésus à Gethsémani",
+        "es": "Jesús en Getsemaní",
+        "pt": "Jesus no Getsémani",
+        "it": "Gesù nel Getsemani"
+      }
+    },
+    {
+      "id": "eccehomo-graphic",
+      "label": "Ecce Homo · grafika",
+      "url": "wallpaper/gallery/448x368/eccehomo-graphic.png",
+      "category": "jesus",
+      "name": "Ecce Homo",
+      "names": {
+        "de": "Ecce Homo",
+        "pl": "Ecce Homo",
+        "fr": "Ecce Homo",
+        "es": "Ecce Homo",
+        "pt": "Ecce Homo",
+        "it": "Ecce Homo"
+      }
+    },
+    {
+      "id": "cross-graphic",
+      "label": "Jezus niesie krzyż · grafika",
+      "url": "wallpaper/gallery/448x368/cross-graphic.png",
+      "category": "jesus",
+      "name": "Jesus carries the cross",
+      "names": {
+        "de": "Jesus trägt das Kreuz",
+        "pl": "Jezus niesie krzyż",
+        "fr": "Jésus porte la croix",
+        "es": "Jesús lleva la cruz",
+        "pt": "Jesus carrega a cruz",
+        "it": "Gesù porta la croce"
+      }
+    },
+    {
+      "id": "risen-graphic",
+      "label": "Zmartwychwstały · grafika",
+      "url": "wallpaper/gallery/448x368/risen-graphic.png",
+      "category": "jesus",
+      "name": "The risen Christ",
+      "names": {
+        "de": "Der Auferstandene",
+        "pl": "Zmartwychwstały",
+        "fr": "Le Christ ressuscité",
+        "es": "Cristo resucitado",
+        "pt": "Cristo ressuscitado",
+        "it": "Cristo risorto"
+      }
+    },
+    {
+      "id": "ascension-graphic",
+      "label": "Wniebowstąpienie Pańskie · grafika",
+      "url": "wallpaper/gallery/448x368/ascension-graphic.png",
+      "category": "jesus",
+      "name": "Ascension",
+      "names": {
+        "de": "Christi Himmelfahrt",
+        "pl": "Wniebowstąpienie Pańskie",
+        "fr": "Ascension",
+        "es": "Ascensión",
+        "pt": "Ascensão",
+        "it": "Ascensione"
+      }
+    },
+    {
+      "id": "bread-graphic",
+      "label": "Chleb życia · grafika",
+      "url": "wallpaper/gallery/448x368/bread-graphic.png",
+      "category": "jesus",
+      "name": "Bread of Life",
+      "names": {
+        "de": "Brot des Lebens",
+        "pl": "Chleb życia",
+        "fr": "Pain de vie",
+        "es": "Pan de vida",
+        "pt": "Pão da vida",
+        "it": "Pane della vita"
+      }
+    },
+    {
+      "id": "light-graphic",
+      "label": "Światłość świata · grafika",
+      "url": "wallpaper/gallery/448x368/light-graphic.png",
+      "category": "jesus",
+      "name": "Light of the World",
+      "names": {
+        "de": "Licht der Welt",
+        "pl": "Światłość świata",
+        "fr": "Lumière du monde",
+        "es": "Luz del mundo",
+        "pt": "Luz do mundo",
+        "it": "Luce del mondo"
+      }
+    },
+    {
+      "id": "teacher-graphic",
+      "label": "Jezus Nauczyciel · grafika",
+      "url": "wallpaper/gallery/448x368/teacher-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Teacher",
+      "names": {
+        "de": "Jesus, der Lehrer",
+        "pl": "Jezus Nauczyciel",
+        "fr": "Jésus enseignant",
+        "es": "Jesús Maestro",
+        "pt": "Jesus Mestre",
+        "it": "Gesù Maestro"
+      }
+    },
+    {
+      "id": "healer-graphic",
+      "label": "Jezus Uzdrowiciel · grafika",
+      "url": "wallpaper/gallery/448x368/healer-graphic.png",
+      "category": "jesus",
+      "name": "Jesus the Healer",
+      "names": {
+        "de": "Jesus, der Heiland",
+        "pl": "Jezus Uzdrowiciel",
+        "fr": "Jésus guérisseur",
+        "es": "Jesús sanador",
+        "pt": "Jesus que cura",
+        "it": "Gesù guaritore"
+      }
+    },
+    {
+      "id": "nativity-graphic",
+      "label": "Narodzenie Jezusa · grafika",
+      "url": "wallpaper/gallery/448x368/nativity-graphic.png",
+      "category": "jesus",
+      "name": "Nativity",
+      "names": {
+        "de": "Geburt Jesu",
+        "pl": "Narodzenie Jezusa",
+        "fr": "Nativité",
+        "es": "Nacimiento de Jesús",
+        "pt": "Nascimento de Jesus",
+        "it": "Natività"
+      }
+    },
+    {
+      "id": "carpenter-graphic",
+      "label": "Jezus w Nazarecie · grafika",
+      "url": "wallpaper/gallery/448x368/carpenter-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in Nazareth",
+      "names": {
+        "de": "Jesus in Nazaret",
+        "pl": "Jezus w Nazarecie",
+        "fr": "Jésus à Nazareth",
+        "es": "Jesús en Nazaret",
+        "pt": "Jesus em Nazaré",
+        "it": "Gesù a Nazaret"
+      }
+    },
+    {
+      "id": "baptism-graphic",
+      "label": "Chrzest Jezusa · grafika",
+      "url": "wallpaper/gallery/448x368/baptism-graphic.png",
+      "category": "jesus",
+      "name": "Baptism of Jesus",
+      "names": {
+        "de": "Taufe Jesu",
+        "pl": "Chrzest Jezusa",
+        "fr": "Baptême de Jésus",
+        "es": "Bautismo de Jesús",
+        "pt": "Batismo de Jesus",
+        "it": "Battesimo di Gesù"
+      }
+    },
+    {
+      "id": "priest-graphic",
+      "label": "Chrystus, Wieczny Kapłan · grafika",
+      "url": "wallpaper/gallery/448x368/priest-graphic.png",
+      "category": "jesus",
+      "name": "Christ the eternal High Priest",
+      "names": {
+        "de": "Christus, ewiger Hohepriester",
+        "pl": "Chrystus, Wieczny Kapłan",
+        "fr": "Christ, grand prêtre éternel",
+        "es": "Cristo, sumo y eterno sacerdote",
+        "pt": "Cristo, sumo e eterno sacerdote",
+        "it": "Cristo, sommo ed eterno sacerdote"
+      }
+    },
+    {
+      "id": "eucharist-graphic",
+      "label": "Jezus w Eucharystii · grafika",
+      "url": "wallpaper/gallery/448x368/eucharist-graphic.png",
+      "category": "jesus",
+      "name": "Jesus in the Eucharist",
+      "names": {
+        "de": "Jesus in der Eucharistie",
+        "pl": "Jezus w Eucharystii",
+        "fr": "Jésus dans l’Eucharistie",
+        "es": "Jesús en la Eucaristía",
+        "pt": "Jesus na Eucaristia",
+        "it": "Gesù nell’Eucaristia"
+      }
+    },
+    {
+      "id": "vine-graphic",
+      "label": "Prawdziwy krzew winny · grafika",
+      "url": "wallpaper/gallery/448x368/vine-graphic.png",
+      "category": "jesus",
+      "name": "The true vine",
+      "names": {
+        "de": "Der wahre Weinstock",
+        "pl": "Prawdziwy krzew winny",
+        "fr": "La vraie vigne",
+        "es": "La vid verdadera",
+        "pt": "A verdadeira videira",
+        "it": "La vera vite"
+      }
+    },
+    {
+      "id": "comfort-graphic",
+      "label": "Pociecha strapionych · grafika",
+      "url": "wallpaper/gallery/448x368/comfort-graphic.png",
+      "category": "jesus",
+      "name": "Comfort of the afflicted",
+      "names": {
+        "de": "Trost der Betrübten",
+        "pl": "Pociecha strapionych",
+        "fr": "Consolation des affligés",
+        "es": "Consuelo de los afligidos",
+        "pt": "Consolo dos aflitos",
+        "it": "Consolazione degli afflitti"
+      }
+    },
+    {
+      "id": "well-graphic",
+      "label": "Źródło życia · grafika",
+      "url": "wallpaper/gallery/448x368/well-graphic.png",
+      "category": "jesus",
+      "name": "Fountain of Life",
+      "names": {
+        "de": "Quell des Lebens",
+        "pl": "Źródło życia",
+        "fr": "Source de vie",
+        "es": "Fuente de vida",
+        "pt": "Fonte de vida",
+        "it": "Fonte di vita"
+      }
+    },
+    {
+      "id": "pantocrat-graphic",
+      "label": "Chrystus Pantokrator · grafika",
+      "url": "wallpaper/gallery/448x368/pantocrat-graphic.png",
+      "category": "jesus",
+      "name": "Christ Pantocrator",
+      "names": {
+        "de": "Christus Pantokrator",
+        "pl": "Chrystus Pantokrator",
+        "fr": "Christ Pantocrator",
+        "es": "Cristo Pantocrátor",
+        "pt": "Cristo Pantocrator",
+        "it": "Cristo Pantocratore"
+      }
     },
     {
       "id": "guadalupe-graphic",
       "label": "Matka Boska z Guadalupe · grafika",
-      "url": "wallpaper/gallery/448x368/guadalupe-graphic.png"
+      "url": "wallpaper/gallery/448x368/guadalupe-graphic.png",
+      "category": "mary"
     },
     {
       "id": "czestochowa-graphic",
       "label": "Matka Boska Częstochowska · grafika",
-      "url": "wallpaper/gallery/448x368/czestochowa-graphic.png"
+      "url": "wallpaper/gallery/448x368/czestochowa-graphic.png",
+      "category": "mary"
     },
     {
       "id": "medjugorje-graphic",
       "label": "Matka Boska z Medjugorje · grafika",
-      "url": "wallpaper/gallery/448x368/medjugorje-graphic.png"
+      "url": "wallpaper/gallery/448x368/medjugorje-graphic.png",
+      "category": "mary"
     },
     {
       "id": "joyful-graphic",
       "label": "Tajemnice radosne · grafika",
-      "url": "wallpaper/gallery/448x368/joyful-graphic.png"
+      "url": "wallpaper/gallery/448x368/joyful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "luminous-graphic",
       "label": "Tajemnice światła · grafika",
-      "url": "wallpaper/gallery/448x368/luminous-graphic.png"
+      "url": "wallpaper/gallery/448x368/luminous-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "sorrowful-graphic",
       "label": "Tajemnice bolesne · grafika",
-      "url": "wallpaper/gallery/448x368/sorrowful-graphic.png"
+      "url": "wallpaper/gallery/448x368/sorrowful-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "glorious-graphic",
       "label": "Tajemnice chwalebne · grafika",
-      "url": "wallpaper/gallery/448x368/glorious-graphic.png"
+      "url": "wallpaper/gallery/448x368/glorious-graphic.png",
+      "category": "mysteries"
     },
     {
       "id": "neviges-graphic",
       "label": "Matka Boża z Neviges · grafika",
-      "url": "wallpaper/gallery/448x368/neviges-graphic.png"
+      "url": "wallpaper/gallery/448x368/neviges-graphic.png",
+      "category": "mary"
     },
     {
       "id": "gietrzwald-graphic",
       "label": "Matka Boża Gietrzwałdzka · grafika",
-      "url": "wallpaper/gallery/448x368/gietrzwald-graphic.png"
+      "url": "wallpaper/gallery/448x368/gietrzwald-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lasalette-graphic",
       "label": "Matka Boża z La Salette · grafika",
-      "url": "wallpaper/gallery/448x368/lasalette-graphic.png"
+      "url": "wallpaper/gallery/448x368/lasalette-graphic.png",
+      "category": "mary"
     },
     {
       "id": "lourdes-graphic",
       "label": "Matka Boża z Lourdes · grafika",
-      "url": "wallpaper/gallery/448x368/lourdes-graphic.png"
+      "url": "wallpaper/gallery/448x368/lourdes-graphic.png",
+      "category": "mary"
     },
     {
       "id": "aparecida-graphic",
@@ -9896,7 +12883,8 @@
     {
       "id": "pmkdus",
       "label": "PMK Düsseldorf",
-      "url": "wallpaper/gallery/448x368/pmkdus.png"
+      "url": "wallpaper/gallery/448x368/pmkdus.png",
+      "category": "community"
     }
   ]
 }

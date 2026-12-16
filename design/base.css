@@ -278,7 +278,7 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
   background:linear-gradient(#525861,#b8bcc1 35%,#555a61 78%,#24272d);
 }
 .usb-cable {
-  position:absolute; left:calc(var(--case-width)*.978); right:0; top:47.8%; height:4.4%;
+  position:absolute; left:var(--case-width); right:0; top:47.8%; height:4.4%;
 }
 .usb-cable::before {
   content:""; position:absolute; inset:0;
@@ -360,12 +360,23 @@ html[data-site] .wallpaper-strip button.wallpaper-thumb {
 
 #usbBox #wallGallery {margin-top:8px;display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:8px 14px;background:var(--sr-soft);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:11px;font-weight:700;cursor:pointer}
 #usbBox #wallGallery::before {content:"▦";font-size:21px}
+/* Both 1.8 cases share the socket's 5.2% side wall and 14.6% opening.
+   Align the collar with its inner lip and keep the housing clear of the glass. */
+.usb-device:is([data-shape=portrait],[data-shape=landscape]) .usb-cable {
+  --socket-lip:calc(var(--d)*.038);
+  --wire:calc(var(--d)*.043);
+  height:var(--wire);
+}
+.usb-device[data-shape=portrait] .usb-cable {
+  left:calc(var(--case-width) - var(--socket-lip));
+  top:calc(50% - var(--wire)*.5);
+}
 .usb-device[data-shape=landscape] .usb-cable {
   transform-origin:left center;transform:rotate(-90deg);
-  left:calc(var(--case-width)*.5);width:74px;top:72px;height:9px
+  left:calc(var(--case-width)*.5);width:74px;
+  top:calc(72px + var(--socket-lip) - var(--wire)*.5);
 }
 .usb-device[data-shape=landscape] .usb-cable::before{mask-image:linear-gradient(to right,#000 73%,transparent)}
-@media(max-width:940px){.usb-device[data-shape=landscape] .usb-cable{height:5px}}
 
 /* Keep the component list usable in both table and stacked phone layouts. */
 #usbBox tr[hidden], #usbChoices[hidden], #usbChoices label[hidden], #usbProblem:empty { display:none !important }
