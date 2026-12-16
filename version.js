@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.77";
+window.SMARTROSARY_VERSION = "v1.78";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Firmware v1.77 uses a matching wallpaper for each mystery group on AMOLED. The new USB sets include nine images. C3 keeps five. Updating firmware alone keeps your pictures and choices. Installing wallpapers by USB replaces all pictures. Back up personal images first.",
-  "de": "Firmware v1.77 zeigt auf AMOLED für jede Geheimnisgruppe das passende Bild. Die neuen USB-Pakete enthalten neun Bilder, beim C3 bleiben es fünf. Ein reines Firmware-Update behält Bilder und Zuordnungen. Die Installation der Hintergründe per USB ersetzt alle Bilder. Sichere vorher deine eigenen.",
-  "pl": "Wersja v1.77 na urządzeniach AMOLED dobiera obraz do każdej części różańca. Pakiet USB zawiera dziewięć obrazów, a na C3 nadal pięć. Sama aktualizacja oprogramowania zachowuje obrazy i ustawienia. Instalacja tapet przez USB zastępuje wszystkie obrazy. Najpierw wykonaj kopię własnych zdjęć.",
-  "fr": "Le firmware v1.77 associe une image à chaque groupe de mystères sur AMOLED. Les packs USB comprennent neuf images, contre cinq sur C3. La mise à jour du firmware seul conserve les images et les choix. L’installation des fonds par USB remplace toutes les images. Sauvegardez vos images personnelles.",
-  "es": "El firmware v1.77 muestra un fondo para cada grupo de misterios en AMOLED. Los paquetes USB incluyen nueve imágenes y el C3 conserva cinco. Actualizar solo el firmware mantiene las imágenes y los ajustes. Instalar fondos por USB sustituye todas las imágenes. Guarda una copia de las tuyas.",
-  "it": "Il firmware v1.77 abbina uno sfondo a ogni gruppo di misteri su AMOLED. I pacchetti USB includono nove immagini, cinque sul C3. Aggiornare solo il firmware conserva immagini e scelte. Installare gli sfondi via USB sostituisce tutte le immagini. Salva prima quelle personali.",
-  "pt": "O firmware v1.77 associa uma imagem a cada grupo de mistérios nos modelos AMOLED. Os pacotes USB incluem nove imagens e o C3 mantém cinco. Atualizar apenas o firmware preserva imagens e escolhas. Instalar fundos por USB substitui todas as imagens. Guarde primeiro uma cópia das suas."
+  "en": "Firmware v1.78 recognizes the installed Međugorje wallpaper for the Rosary of Peace even after individual uploads or changes to the USB package order. Personal choices are preserved. For a firmware-only USB update, select only Firmware.",
+  "de": "Firmware v1.78 erkennt das installierte Međugorje-Bild für die Friedenskrone auch nach einem Einzelupload oder bei geänderter Reihenfolge im USB-Paket. Eigene Zuordnungen bleiben erhalten. Für ein reines Firmware-Update per USB lass nur „Firmware“ angehakt.",
+  "pl": "Wersja v1.78 rozpoznaje zainstalowaną tapetę z Medziugorja dla Różańca Pokoju również po przesłaniu pojedynczego obrazu lub zmianie kolejności w pakiecie USB. Własne przypisania pozostają zachowane. Aby zaktualizować tylko oprogramowanie przez USB, zaznacz wyłącznie firmware.",
+  "fr": "Le firmware v1.78 reconnaît le fond de Međugorje installé pour le chapelet de la paix, même après un envoi individuel ou un changement d’ordre dans le pack USB. Vos choix restent enregistrés. Pour mettre à jour le firmware seul par USB, cochez uniquement le firmware.",
+  "es": "El firmware v1.78 reconoce el fondo de Međugorje instalado para el Rosario de la Paz incluso si se sube por separado o cambia de posición en el paquete USB. Se conservan tus preferencias. Para actualizar solo el firmware por USB, marca únicamente el firmware.",
+  "it": "Il firmware v1.78 riconosce lo sfondo di Međugorje installato per il Rosario della Pace anche dopo un caricamento singolo o una modifica dell’ordine nel pacchetto USB. Le tue scelte vengono mantenute. Per aggiornare solo il firmware tramite USB, seleziona unicamente il firmware.",
+  "pt": "O firmware v1.78 reconhece o fundo de Međugorje instalado para o Rosário da Paz mesmo após um envio individual ou uma alteração da ordem no pacote USB. As suas escolhas são mantidas. Para atualizar apenas o firmware por USB, selecione só o firmware."
 };

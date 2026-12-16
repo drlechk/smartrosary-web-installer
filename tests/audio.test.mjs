@@ -58,8 +58,8 @@ async function page() {
   elements.language.value = 'pl';
   elements.firmwareHardware.value = 'esp32-s3-touch-amoled-1-75';
   const checks = ['firmware','language','intentions','audio','wallpaper'].map(value =>
-    Object.assign(new Element(value), { parentElement:{}, nextElementSibling:{textContent:value} }));
-  Object.assign(elements, { usbMode:new Element('full'), usbChoices:new Element(), usbProblem:new Element(), usbTitle:new Element(), wallpaperUsb:new Element('painted') });
+    Object.assign(new Element(value), { checked: true, parentElement:{}, nextElementSibling:{textContent:value} }));
+  Object.assign(elements, { usbMode:new Element('partial'), usbChoices:new Element(), usbProblem:new Element(), usbTitle:new Element(), wallpaperUsb:new Element('painted') });
   elements.usbChoices.querySelectorAll = () => checks;
   for (const element of Object.values(elements)) element.closest = () => ({});
   const button = {}, blobs = new Map(); let serial = 0;
@@ -159,14 +159,29 @@ test('BLE uploads the selected backend image and retains recognized-S3 checks', 
 test('partial USB writes only selected addresses for every supported combination', async () => {
   const {scope,elements,button,checks,readManifest} = await page();
   const change = el => el.dispatchEvent(new Event('change'));
+  assert.match(html, /<option value="partial" id="usbPartial" selected>/);
+  assert.equal(html.split('<fieldset id="usbChoices"')[1].split('</fieldset>')[0].match(/type="checkbox" checked/g).length,5);
+  assert.ok(checks.every(c=>c.checked));
+  const initial=await readManifest();
+  assert.equal(initial.smartrosary_partial,true);
+  assert.deepEqual(initial.builds[0].parts.map(p=>p.offset).sort(),[65536,0x7F5000,0x83F000,0xD3F000].sort());
+  elements.usbMode.value = 'full';
+  change(elements.usbMode);
   elements.usbErase.checked = true;
+  change(elements.usbErase);
+  assert.equal((await readManifest()).smartrosary_erase,true);
+  checks[0].checked=false;
   elements.usbMode.value = 'partial';
   change(elements.usbMode);
   assert.equal(elements.usbErase.disabled,true);
   assert.equal(elements.usbErase.checked,false);
+  assert.equal(checks[0].checked,false);
+  checks.forEach(c=>c.checked=false);
+  change(elements.usbChoices);
   assert.equal(button.manifest,'');
   const targets = vm.runInContext('FIRMWARE_TARGETS',scope);
   for (const [id,target] of Object.entries(targets)) {
+    checks.forEach(c=>c.checked=false);
     elements.firmwareHardware.value = id;
     change(elements.firmwareHardware);
     assert.equal(button.manifest,'');

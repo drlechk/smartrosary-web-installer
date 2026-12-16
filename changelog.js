@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.78",
+    "releaseCommit": "41a0f50",
+    "changes": [
+      {
+        "hash": "41a0f50",
+        "text": "Firmware v1.78 recognizes the installed Me\u0111ugorje wallpaper for the Rosary of Peace even after individual uploads or changes to the USB package order. Personal choices are preserved. For a firmware-only USB update, select only Firmware."
+      }
+    ]
+  },
+  {
     "version": "v1.77",
     "releaseCommit": "ca3bd0f",
     "changes": [

@@ -34,7 +34,7 @@ PMK Düsseldorf is available separately in the preset catalog.
 
 ## USB storage
 
-Choose **Full installation** for a new device. To update an existing rosary, select the exact model and orientation, then choose **Selected components only**. Check any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
+Choose **Full installation** for a new device. **Selected components only** is the default. Choose the exact model and orientation. All supported components start checked. Intentions are written only after selecting at least one entry or package. Select any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
 
 Before writing, the pinned dialog checks the device partition table against the shipped layout and validates all image sizes. Firmware updates follow the latest valid ESP-IDF OTA sequence and write the selected application slot in place. Keep USB connected throughout. If interrupted, retry via USB. Bluetooth firmware transfers use the other slot and activate the new image only after successful verification.
 

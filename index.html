@@ -576,14 +576,14 @@
               <td>
                 <select id="usbMode" autocomplete="off">
                   <option value="full" id="usbFull">Full installation</option>
-                  <option value="partial" id="usbPartial">Selected components only</option>
+                  <option value="partial" id="usbPartial" selected>Selected components only</option>
                 </select>
-                <fieldset id="usbChoices" hidden aria-labelledby="usbPartial" aria-describedby="usbScope">
-                  <label><input type="checkbox" value="firmware"><span id="usbFirmware">Firmware</span></label>
-                  <label><input type="checkbox" value="language"><span id="usbLanguage">Device language</span></label>
-                  <label><input type="checkbox" value="intentions"><span id="usbIntentions">Intentions</span></label>
-                  <label><input type="checkbox" value="audio"><span id="usbAudio">Audio</span></label>
-                  <label><input type="checkbox" value="wallpaper"><span id="usbPictures">Wallpapers</span></label>
+                <fieldset id="usbChoices" aria-labelledby="usbPartial" aria-describedby="usbScope">
+                  <label><input type="checkbox" checked autocomplete="off" value="firmware"><span id="usbFirmware">Firmware</span></label>
+                  <label><input type="checkbox" checked autocomplete="off" value="language"><span id="usbLanguage">Device language</span></label>
+                  <label><input type="checkbox" checked autocomplete="off" value="intentions"><span id="usbIntentions">Intentions</span></label>
+                  <label><input type="checkbox" checked autocomplete="off" value="audio"><span id="usbAudio">Audio</span></label>
+                  <label><input type="checkbox" checked autocomplete="off" value="wallpaper"><span id="usbPictures">Wallpapers</span></label>
                   <p class="hint" id="usbScope"></p>
                   <p class="hint" id="usbProblem" role="status"></p>
                 </fieldset>
@@ -1188,7 +1188,7 @@
             summary.textContent = !intentionsCatalog
               ? t(intentionsCatalogFailed ? 'intentionsCatalogError' : 'intentionsCatalogLoading')
               : bundle ? t('intentionsSelected').replace('{count}', bundle.model.numIntentions)
-                : t(id === 'intentions' && document.getElementById('usbMode').value !== 'partial' ? 'intentionsOptional' : 'intentionsChoose');
+                : t(id === 'intentions' ? 'intentionsOptional' : 'intentionsChoose');
           } catch (error) {
             summary.textContent = t(error.message) || t('errorIntentionsFailed');
           }
@@ -1328,8 +1328,7 @@
               const available = option.value !== 'audio' || target.audioOffset !== null;
               option.disabled = !available;
               option.parentElement.hidden = !available;
-              if (!available) option.checked = false;
-              if (option.checked) selected.add(option.value);
+              if (available && option.checked) selected.add(option.value);
             }
             for (const [key, controls] of Object.entries(rows)) {
               for (const control of controls) {
@@ -1384,8 +1383,12 @@
             try {
               if (include('intentions')) intent = selectedIntentionsBundle('intentions');
               if (partial && selected.has('intentions') && !intent) {
-                problem.textContent = t('usbNeedIntent');
-                return;
+                // A checked category alone must never create an empty NVS image.
+                selected.delete('intentions');
+                if (!selected.size) {
+                  problem.textContent = t('usbNeedIntent');
+                  return;
+                }
               }
             } catch (error) {
               updateIntentionsSummaries();
@@ -1464,17 +1467,14 @@
           }
           erase.checked = false;
           erase.addEventListener("change", buildManifest);
-          function resetComponents() {
-            for (const option of options) option.checked = false;
-            resetErase();
-          }
+          // Preserve explicit exclusions across mode, device and language changes.
           mode?.addEventListener('change', () => {
-            resetComponents();
+            resetErase();
             updateIntentionsSummaries();
           });
           choices?.addEventListener('change', resetErase);
           document.addEventListener('usb-locale', resetErase);
-          selHardware.addEventListener("change", resetComponents);
+          selHardware.addEventListener("change", resetErase);
           wallpaper?.addEventListener("change", resetErase);
           window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
           document.addEventListener("closed", event => {
