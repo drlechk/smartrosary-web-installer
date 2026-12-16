@@ -48,8 +48,12 @@ test('the offline USB gallery includes both styles for each mystery and enforces
       const jesus=items.filter(item=>item.category==='jesus' && item.id.endsWith('-graphic')===!!suffix);
       for(const id of ['sacred','blood','holyname','shepherd']) assert(jesus.some(item=>item.id===id+suffix));
       const saints=items.filter(item=>item.category==='saints' && item.id.endsWith('-graphic')===!!suffix);
-      assert.ok(saints.every(item=>item.names.de.startsWith('Hl. ') && item.name.startsWith('St. ')));
-      for(const id of ['frassati','aquinas','stein']) assert(saints.some(item=>item.id===id+suffix));
+      const chiara=saints.find(item=>item.id==='chiara'+suffix);
+      assert.equal(chiara.names.de,'Sel. Chiara Luce Badano');
+      assert.equal(chiara.name,'Bl. Chiara Luce Badano');
+      assert.equal(chiara.names.pl,'bł. Chiara Luce Badano');
+      assert.ok(saints.every(item=>item===chiara || (item.names.de.startsWith('Hl. ') && item.name.startsWith('St. '))));
+      for(const id of ['frassati','aquinas','stein','jacinta','francisco','romero','peterrot','troncatti']) assert(saints.some(item=>item.id===id+suffix));
       for(const id of 'fatima guadalupe czestochowa medjugorje neviges gietrzwald lasalette lourdes aparecida lujan elcobre velankanni lavang manaoag kibeho algiers harissa knock montserrat lichen walsingham sydney zaragoza akita sheshan loreto pompeii syracuse mariazell einsiedeln altoet banneux beauraing pontmain paris lepuy rocamadour vilnius siluva mariabist zarvany levoca kalwaria nazareth carmel zeitoun yama kiwamir meryemana chiquin lajas copacabana cartago quebec champion'.split(' ')) assert(items.some(item=>item.category==='mary' && item.id===id+suffix));
     }
     const sites=items.filter(item=>item.category==='mary');
