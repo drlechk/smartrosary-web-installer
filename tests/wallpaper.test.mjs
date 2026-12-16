@@ -35,7 +35,7 @@ test('the offline USB gallery includes both styles for each mystery and enforces
   const catalog=JSON.parse(readFileSync(new URL('dist/wallpaper/gallery/catalog.json',root)));
   for(const [dir,w,h] of models){
     const items=catalog[w===h?w:w+'x'+h];
-    assert(!items.some(item=>item.id==='uczniowie-misjonarze'));
+    assert(!items.some(item=>['uczniowie-misjonarze','zywyrozaniec'].includes(item.id)));
     for(const id of ['acutis', 'jp2', 'faustina', 'bernadette', 'therese', 'bosco', 'pio', 'teresa', 'kolbe', 'kolbe41', 'joseph', 'peter', 'paul', 'magdalene', 'augustine', 'nicholas', 'benedict', 'francis', 'anthony', 'clare', 'catherine', 'avila', 'adalbert', 'jadwiga', 'stanislaus','joyful','luminous','sorrowful','glorious','neviges','lasalette','lourdes','gietrzwald']){
       for(const suffix of ['','-graphic']){
         const item=items.find(a=>a.id===id+suffix);
@@ -43,6 +43,12 @@ test('the offline USB gallery includes both styles for each mystery and enforces
         assert.equal(png.readUInt32BE(16),w);
         assert.equal(png.readUInt32BE(20),h);
       }
+    }
+    for(const suffix of ['', '-graphic']){
+      const saints=items.filter(item=>item.category==='saints' && item.id.endsWith('-graphic')===!!suffix);
+      assert.ok(saints.every(item=>item.names.de.startsWith('Hl. ') && item.name.startsWith('St. ')));
+      for(const id of ['frassati','aquinas','stein']) assert(saints.some(item=>item.id===id+suffix));
+      for(const id of ['akita','sheshan']) assert(items.some(item=>item.category==='mary' && item.id===id+suffix));
     }
     const sites=items.filter(item=>item.category==='mary');
     for(const id of ['aparecida', 'lujan', 'elcobre', 'velankanni', 'lavang', 'manaoag', 'kibeho', 'algiers', 'harissa', 'knock', 'montserrat', 'lichen', 'walsingham', 'sydney', 'zaragoza']){
