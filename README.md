@@ -24,7 +24,7 @@ The Painted and Graphic checkboxes filter the gallery. Leave both checked to see
 All packages replace the entire wallpaper partition. Each hardware directory
 under `wallpaper/` contains the painted `littlefs.bin` and the alternative
 `graphic.bin`. The preview strip and zoom dialog use the original full-color
-PNGs. Quick Start uses locally bundled previews. Opening the custom gallery fetches
+PNGs. Quick Start uses locally bundled previews. Use × to remove a picture from the USB selection and + to fill a free slot. Custom packages use the motif ID as the filename, with `-g` for the graphic style. Fixed packages keep their factory filenames. An empty selection cannot overwrite the wallpaper partition. Opening the custom gallery fetches
 the two manifests from [smartrosary-wallpaper](https://github.com/drlechk/smartrosary-wallpaper).
 The browser loads PNGs for the selected screen size as needed. If the gallery is
 unavailable, the fixed painted and graphic packages remain selectable.

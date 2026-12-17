@@ -106,6 +106,9 @@ export function setupWizard(main:HTMLElement) {
     next.hidden = page === 'review';
     next.disabled = (page === 'audio' || page === 'tones') && (!selectedAudioItem('audioLanguage') ||
       get('usbBox').querySelector('[data-tones]')?.getAttribute('aria-busy') === 'true');
+    if (page === 'wallpaper') {
+      next.disabled = get<HTMLSelectElement>('wallpaperUsb').disabled || !get('wallpaperEmpty').hidden;
+    }
     if (page === 'intentions') {
       try { selectedIntentionsBundle('intentions'); }
       catch { next.disabled = true; } // The picker already displays the localized capacity error.
@@ -146,6 +149,8 @@ export function setupWizard(main:HTMLElement) {
   }
   other.ontoggle = () => { if (round() && page === 'hardware') other.open = true; };
   get('intentions').addEventListener('change',render);
+  document.addEventListener('wallpaper-packing',render);
+  get('wallpaperUsb').addEventListener('change',() => queueMicrotask(render));
   model.addEventListener('change',render);
   document.addEventListener('usb-locale',translate);
   document.addEventListener('audio-selection-change',render);

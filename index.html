@@ -739,6 +739,7 @@
                 <option value="graphic" data-wp="graphicPackage">Graphic</option>
               </select>
               <button type="button" id="wallGallery">Wallpaper gallery</button>
+              <p id="wallpaperEmpty" class="hint" role="status" hidden data-wp="slotNeeded"></p>
               <div id="previewUsb" class="wallpaper-strip" aria-live="polite"></div>
                 <p class="hint" data-wp="wallpaperUsbWarning"></p>
               </td>
@@ -1541,7 +1542,7 @@
 
             const custom = include('wallpaper') && wallpaper?.value === 'custom';
             const imageUrl = custom && window.usbWallpaperPackage?.(selHardware.value);
-            if (custom && !imageUrl) return;
+            if (include('wallpaper') && (wallpaper?.disabled || (custom && !imageUrl))) return;
             // Full installs include the boot chain. Partial updates never write it.
             const rawParts = target.parts.filter(part => !partial ||
               (selected.has('firmware') && part.offset === 0x10000) ||
@@ -1658,6 +1659,7 @@
           document.addEventListener('usb-locale', refreshOptions);
           selHardware.addEventListener("change", refreshOptions);
           wallpaper?.addEventListener("change", refreshOptions);
+          document.addEventListener('wallpaper-packing', buildManifest);
           window.addEventListener("pageshow", event => { if (event.persisted) resetErase(); });
           document.addEventListener("closed", event => {
             if (event.target.localName === "ewt-install-dialog") resetErase();

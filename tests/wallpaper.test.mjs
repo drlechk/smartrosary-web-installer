@@ -98,3 +98,26 @@ test('custom USB packages enforce device limits',async()=>{
     await assert.rejects(packWallpapers(bytes,w,h,[files[0],files[0]]),/write/);
   }
 });
+
+test('quick removal rebuilds a compact, unnumbered selection and blocks an empty write',async()=>{
+  const start=js.indexOf('  let removing');
+  const end=js.indexOf('  launch.onclick',start);
+  const items=['fatima','jezus','joyful-graphic'].map(id=>({id}));
+  const files=[];
+  const usb={add(){},dispatchEvent(){}};
+  const context={
+    hardware:{value:'device'},sizes:{device:[368,448]},usb,launch:{},strip:{children:[]},
+    active:null,previousIds:[],load:()=>items,document:{dispatchEvent(){}},Event,Option:class {},
+    get:async()=>({arrayBuffer(){}}),encode:async()=>null,discardPackage(){},
+    wallpaperGallery:{labels:()=>[]},URL:{createObjectURL:()=>'blob:custom'},Blob,
+    packWallpapers:async(_wasm,_w,_h,entries)=>{files.push(entries.map(e=>e.filename).join(','));return new Uint8Array(1)}
+  };
+  const remove=runInNewContext(js.slice(start,end)+'\nremovePicture',context);
+  await remove('jezus');
+  assert.equal(context.active.items.map(i=>i.id).join(','),'fatima,joyful-graphic');
+  await remove('fatima');
+  await remove('joyful-graphic');
+  assert.deepEqual(files,['fatima.bin,joyful-g.bin','joyful-g.bin']);
+  assert.equal(context.active.url,null);
+  assert.equal(usb.disabled,false);
+});

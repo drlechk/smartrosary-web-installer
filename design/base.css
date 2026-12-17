@@ -48,7 +48,7 @@ html[data-site] body :is(.card header,.kpi,.pill,.badge,.summary,.tools,.field-p
 }
 html[data-site] body :is(.hero h1,.sr-title){font:normal clamp(30px,4vw,48px)/1.08 Baskerville,Georgia,serif;letter-spacing:-.032em;color:var(--sr-ink)}
 html[data-site] body :is(.toolbar,.toolbar-status,.toolbar-device,.toolbar-bottom,.toolbar-top,#statusLine,#status,#globalStatus){background:transparent;color:var(--sr-ink);font-size:14px}
-html[data-site] body :is(.card,.panel,.header-with-lang,.toolbar,.header-controls,header,.rows,.sr-tabs) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color]),button:not(.danger,.uploadBtn,.primary,.nav-button,.nav-center-button,#sr-mode,#connectBtn)){
+html[data-site] body :is(.card,.panel,.header-with-lang,.toolbar,.header-controls,header,.rows,.sr-tabs) :is(select,textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color]),button:not(.wallpaper-remove,.wallpaper-thumb,.danger,.uploadBtn,.primary,.nav-button,.nav-center-button,#sr-mode,#connectBtn)){
   background:var(--sr-card);color:var(--sr-ink);border:1px solid var(--sr-line);border-radius:10px;
   max-width:100%;min-height:40px;box-sizing:border-box;
 }
@@ -345,7 +345,17 @@ html[data-sr-theme="dark"] #usbEraseWarning {
 }
 .wallpaper-strip img {width:100%; height:auto; border-radius:15%; display:block}
 .wallpaper-strip img.round {border-radius:50%}
-.wallpaper-strip button:not(.wallpaper-thumb) {grid-column:1/-1; white-space:normal}
+.wallpaper-cell {position:relative;min-width:0}
+html[data-site] #previewUsb .wallpaper-remove {
+  position:absolute;top:-5px;right:-4px;display:grid;place-items:center;
+  width:26px;height:26px;min-width:0;min-height:0;padding:0;margin:0;
+  border:1px solid #fff9;border-radius:50%;background:#102641ed;color:white;
+  font:500 19px/1 system-ui;cursor:pointer;box-shadow:0 1px 3px #0004;
+}
+html[data-site] #previewUsb .wallpaper-remove:is(:hover,:focus-visible) {background:#9e3036}
+#previewUsb .wallpaper-remove:focus-visible {outline:2px solid var(--sr-blue);outline-offset:2px}
+#previewUsb[inert] {opacity:.65}
+.wallpaper-strip > button:not(.wallpaper-thumb) {grid-column:1/-1; white-space:normal}
 #usbBox .wallpaper-strip {margin-inline:0; max-width:none}
 #usbBox #wallpaperUsb {width:100%; min-width:0; max-width:none}
 html[data-site] .wallpaper-strip button.wallpaper-thumb {

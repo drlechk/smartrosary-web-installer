@@ -60,14 +60,24 @@
       document.body.append(dialog);
       dialog.showModal();
     });
-    return button;
+    const cell = document.createElement('div');
+    cell.className = 'wallpaper-cell';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'wallpaper-remove';
+    remove.textContent = '×';
+    remove.title = t('slotRemove') + ' · ' + label;
+    remove.setAttribute('aria-label',remove.title);
+    remove.onclick = () => removePicture(item.id);
+    cell.append(button,remove);
+    return cell;
   }
 
   const launch=byId('wallGallery');
   let active=null;
   let previousIds=[];
   function discardPackage(){
-    if(active)URL.revokeObjectURL(active.url);
+    if(active?.url)URL.revokeObjectURL(active.url);
     active=null;
     usb.querySelector('[value=custom]')?.remove();
   }
@@ -86,19 +96,44 @@
     ctx.drawImage(image,0,0);
     return wallpaperPixels(ctx.getImageData(0,0,width,height).data,width,height);
   }
+  let removing = false;
+  async function removePicture(id) {
+    if (removing) return;
+    const model = hardware.value;
+    const items = active?.items ?? load(model,usb.value);
+    const index = items.findIndex(item => item.id === id);
+    if (index < 0) return;
+    removing = true;
+    strip.inert = true;
+    launch.disabled = usb.disabled = true;
+    document.dispatchEvent(new Event('wallpaper-packing'));
+    try {
+      await buildSelection(model,items.filter(item => item.id !== id));
+      await strip.job;
+    } catch {
+      if (model === hardware.value) alert(t('wallpaperPackFailed'));
+    } finally {
+      removing = false;
+      strip.inert = false;
+      launch.disabled = usb.disabled = false;
+      document.dispatchEvent(new Event('wallpaper-packing'));
+      const slot = strip.children[index];
+      (slot?.querySelector('.wallpaper-remove') ?? slot)?.focus({preventScroll:true});
+    }
+  }
   async function buildSelection(model,chosen){
     const [width,height]=sizes[model];
-    const wasm=await (await get('vendor/littlefs/wallpaper.wasm')).arrayBuffer();
+    const wasm=chosen.length && await (await get('vendor/littlefs/wallpaper.wasm')).arrayBuffer();
     const entries=[];
     for(const item of chosen){
       const stem=item.id.replace(/-graphic$/,'-g');
-      const filename=String(entries.length+1).padStart(2,'0')+'_'+stem+'.bin';
+      const filename=stem+'.bin';
       entries.push({width,height,filename,bytes:await encode(item,width,height)});
     }
-    const image=await packWallpapers(wasm,width,height,entries);
+    const image=entries.length ? await packWallpapers(wasm,width,height,entries) : null;
     if(model!==hardware.value)throw Error('Hardware changed');
     discardPackage();
-    const url=URL.createObjectURL(new Blob([image],{type:'application/octet-stream'}));
+    const url=image ? URL.createObjectURL(new Blob([image],{type:'application/octet-stream'})) : null;
     active={model,url,items:chosen};
     previousIds=chosen.map(item=>item.id);
     usb.add(new Option(wallpaperGallery.labels()[17]+' · '+entries.length,'custom',false,true));
@@ -147,6 +182,7 @@
     img.src='design/rosary-usb'+(shape==='portrait'?'':'-'+shape)+variant+'.webp';
     img.width=w;img.height=h;
     const items = usb.value === 'custom' ? active.items : load(hardware.value, usb.value);
+    byId('wallpaperEmpty').hidden = items.length > 0;
     const job = Promise.all(items.map(item => thumbnail(item,w,h)));
     strip.replaceChildren();
     strip.setAttribute('aria-busy','true');
