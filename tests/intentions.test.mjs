@@ -197,3 +197,18 @@ test('BLE shares the combined bundle and requires consent for legacy image repla
   assert.deepEqual(calls[1][1], bundle.data);
   assert.equal(calls[1][2], bundle.filename);
 });
+
+test('every prayer language is independently installable on USB', async () => {
+  const { readFileSync } = await import('node:fs');
+  const get = name => readFileSync(new URL('../dist/'+name, import.meta.url));
+  const select = get('index.html').toString().split('<select id="language">')[1].split('</select>')[0];
+  const items = JSON.parse(get('intentions/manifest.json')).items;
+  for (const lang of ['en','de','pl','fr','it','la','pt','es']) {
+    assert.ok(select.includes('value="'+lang+'"'), lang);
+    assert.ok(get('lang/nvs-lang-'+lang+'.bin').length);
+    const id = 'duchowa-adopcja' + (lang === 'pl' ? '' : '-'+lang);
+    const entry = items.find(row => row.id === id);
+    assert.equal(entry.count, 1);
+    assert.equal(get(entry.path).length, 20480);
+  }
+});
