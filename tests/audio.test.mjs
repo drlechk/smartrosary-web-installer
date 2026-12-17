@@ -310,3 +310,13 @@ test('manual first-use question supports keeping exclusions, cancelling or expli
   assert.equal(full.smartrosary_erase,true);
   assert.ok(full.builds[0].parts.some(p=>p.offset===0x10000));
 });
+
+test('all three guided samples match the pinned voice recordings', () => {
+  for (const voice of manifest.items) {
+    for (const clip of ['020.mp3','030.mp3','040.mp3']) {
+      const file = voice.path.replace('audio-rosary.bin',clip);
+      const source = file.replace(/^audio\//,'sources/smartrosary-audio/');
+      assert.deepEqual(readFileSync(new URL(file,assets)),readFileSync(new URL(source,root)));
+    }
+  }
+});

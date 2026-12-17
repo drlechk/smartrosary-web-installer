@@ -29,6 +29,9 @@ def main():
         relative = Path('audio') / directory / 'audio-rosary.bin'
         target = output / relative
         target.parent.mkdir(parents=True, exist_ok=True)
+        # Serve short samples of the exact recordings packed into this voice.
+        for clip in ('020.mp3', '030.mp3', '040.mp3'):
+            (target.parent / clip).write_bytes((source / directory / clip).read_bytes())
         subprocess.run([sys.executable, str(source / 'build_audiofs.py'), voice_id,
                         '--root', str(source), '--output', str(target)], check=True)
         payload = target.read_bytes()

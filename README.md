@@ -38,6 +38,19 @@ over Bluetooth, use the [dashboard wallpaper panel](https://drlechk.github.io/sm
 or the [Smart Rosary app](https://drlechk.github.io/smartrosary/app.html).
 PMK Düsseldorf is available separately in the preset catalog.
 
+## Guided setup
+
+After **New device**, choose **Guided installation** or **I know my way around**.
+The guide uses the same full USB manifest and final erase confirmation as the
+direct form. It starts with a computer and data cable check. On phones and
+tablets the new-device route stops there. Choose the 1.8 V2 portrait firmware
+(default) or landscape. **I have a different Rosary** reveals the two round
+test models, which are not publicly distributed. The C3 skips audio.
+Choose menu language, optional intentions, voice and wallpapers, then review
+the settings and erase warning. Only the final USB control opens a port.
+The audio build copies 020, 030 and 040 from each pinned voice folder beside
+its binary for on-demand samples. No additional device storage is required.
+
 ## USB storage
 
 Before either USB or Bluetooth is shown, choose **Existing device** for **Selected components only** or **New device** for **Full installation** over USB. Use **Back** beside USB to change the initial choice. This clears the erase checkbox and keeps the selected hardware. Only existing devices offer Bluetooth. New devices stay on USB even with a Bluetooth deep link. The guide follows the initial choice. Neither choice starts a transfer or authorizes erasing the device. Choose the exact model and orientation. All supported components start checked. Intentions are written only after selecting at least one entry or package. Select any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.

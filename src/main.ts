@@ -1,4 +1,5 @@
 import './project-links';
+import { setupWizard } from './setup';
 import { installation } from './installation';
 import './browser-hint';
 import './language-links';
@@ -41,6 +42,7 @@ function installationTabs() {
   const back = document.querySelector<HTMLButtonElement>('#startBack');
   if (main && scope && back) {
     nav.prepend(back);
+    const wizard = setupWizard(main);
     const progress = document.getElementById('globalProg');
     if (progress) {
       const updateBack = () => { back.disabled = progress.classList.contains('is-active'); };
@@ -49,6 +51,7 @@ function installationTabs() {
     }
     back.addEventListener('click', () => {
       if (progress?.classList.contains('is-active')) return;
+      wizard.clear();
       const previous = usbOnly ? 'full' : 'partial';
       main.setAttribute('data-choosing', '');
       main.removeAttribute('data-new-device');
@@ -75,6 +78,7 @@ function installationTabs() {
         select(bluetooth ? 'Bluetooth' : 'USB');
         main.removeAttribute('data-choosing');
         if (full && location.hash.startsWith('#ota')) history.replaceState(null,'','#usbBox');
+        if (full) { wizard.open(); return; }
         const anchor = document.getElementById(location.hash.slice(1));
         if (anchor?.getClientRects().length) anchor.scrollIntoView({block:'start'});
         const focus = location.hash === '#installation'

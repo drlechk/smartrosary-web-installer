@@ -176,3 +176,19 @@ test('both setup choices precede USB and Bluetooth in every installer language',
     assert.notEqual(strings.startExisting,strings.startNew);
   }
 });
+
+test('guided setup uses the USB targets and translated labels in every locale', () => {
+  const page=readFileSync('dist/index.html','utf8');
+  const models=[...page.matchAll(/data-model="([^"]+)"/g)].map(m=>m[1]);
+  const options=page.match(/<select id="firmwareHardware">([\s\S]*?)<\/select>/)[1];
+  assert.deepEqual(models,[...options.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]));
+  assert.match(options.trim(),/^<option value="esp32-s3-touch-amoled-1-8-portrait" selected>/);
+  for(const lang of ['de','en','fr','pl','es','it','pt']){
+    const window={};
+    new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
+    const strings=window.SmartRosaryLocales[lang]('1','1');
+    for(const [,key] of page.matchAll(/data-copy="(\w+)"/g)) assert.ok(strings[key],lang+' '+key);
+    assert.match(strings.firstComputer,/Linux/);
+    assert.notEqual(strings.guided,strings.expert);
+  }
+});

@@ -57,6 +57,169 @@
     new MutationObserver(projectLinks).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   });
 
+  // src/setup.ts
+  var headings = {
+    computer: ["computerTitle", "computerText"],
+    hardware: ["firmwareHardwareLabel", "hardwareHelp"],
+    language: ["usbLanguage", "guideLanguage"],
+    intentions: ["usbIntentions", "guideIntentions"],
+    audio: ["usbAudio", "guideVoice"],
+    wallpaper: ["usbPictures", "guideWalls"],
+    review: ["usbFull", "guideReview"]
+  };
+  var steps = Object.keys(headings);
+  function setupWizard(main) {
+    const get = (id) => document.getElementById(id);
+    const select = (id) => get(id);
+    const model = select("firmwareHardware");
+    const choices = get("setupRoutes");
+    const title = get("stepTitle");
+    const other = get("otherModels");
+    const next = get("stepNext");
+    const back = get("stepBack");
+    const sample = get("voiceSamples").querySelector("audio");
+    const failure = get("voiceSamples").querySelector("p");
+    const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    let page;
+    const hasAudio = () => model.value !== "esp32-c3-01";
+    const route = () => steps.filter((step) => step !== "audio" || hasAudio());
+    const round = () => !model.value.includes("1-8-");
+    const selected = (id) => select(id).selectedOptions[0]?.textContent ?? "";
+    const row = (id) => get(id).closest("tr");
+    function preview() {
+      const voice = selectedAudioItem("audioLanguage");
+      const src = page === "audio" && voice ? voice.path.replace(/audio-rosary\.bin$/, select("sampleClip").value + ".mp3") : "";
+      if ((sample.getAttribute("src") || "") === src) return;
+      sample.pause();
+      failure.hidden = true;
+      if (src) sample.src = src;
+      else sample.removeAttribute("src");
+      sample.load();
+    }
+    sample.onerror = () => {
+      if (sample.hasAttribute("src")) failure.hidden = false;
+    };
+    select("sampleClip").onchange = preview;
+    function review() {
+      const list = get("setupReview");
+      list.replaceChildren();
+      function add(label, value) {
+        const term = document.createElement("dt"), detail = document.createElement("dd");
+        term.textContent = t(label).replace(/\s*:$/, "");
+        detail.textContent = value;
+        list.append(term, detail);
+      }
+      add("firmwareHardwareLabel", selected(model.id));
+      add("usbLanguage", selected("language"));
+      const intentions = [...get("intentions").querySelectorAll("input:checked")];
+      add("usbIntentions", intentions.map((input) => input.parentElement?.textContent).join(", ") || "\u2014");
+      if (hasAudio()) add("usbAudio", selected("audioLanguage") || t("usbNeedAudio"));
+      add("usbPictures", selected("wallpaperUsb"));
+    }
+    function render() {
+      get("roundHint").hidden = !round();
+      choices.hidden = page !== "choice";
+      const guided = !!page && page !== "choice";
+      get("setupHeader").hidden = !guided;
+      get("setupActions").hidden = !guided || phone;
+      get("voiceSamples").hidden = page !== "audio";
+      get("modelChoices").hidden = page !== "hardware";
+      get("setupLaptop").toggleAttribute("hidden", page !== "computer");
+      get("setupReview").hidden = page !== "review";
+      const rows = {
+        language: "language",
+        intentions: "intentions",
+        audioBackendUsb: "audio",
+        audioLanguage: "audio",
+        wallpaperUsb: "wallpaper",
+        usbErase: "review"
+      };
+      for (const tr of get("usbBox").querySelectorAll(".controls-table tr")) tr.classList.remove("setup-current");
+      for (const [id, step] of Object.entries(rows)) if (step === page) row(id).classList.add("setup-current");
+      preview();
+      if (!page || page === "choice") return;
+      const sequence = route();
+      const count = sequence.indexOf(page) + 1;
+      const bar = get("stepBar");
+      bar.max = sequence.length;
+      bar.value = count;
+      bar.setAttribute("aria-label", t("guided"));
+      get("stepCount").textContent = t("guided") + " \xB7 " + count + " / " + sequence.length;
+      get("stepCount").hidden = bar.hidden = phone;
+      const [label, body] = headings[page];
+      title.textContent = t(label).replace(/\s*:$/, "");
+      get("stepText").textContent = t(phone ? "firstComputer" : body);
+      for (const button of main.querySelectorAll("[data-model]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.model === model.value));
+      }
+      if (page === "review") review();
+      next.hidden = page === "review";
+      next.disabled = page === "audio" && !selectedAudioItem("audioLanguage");
+      if (page === "intentions") {
+        try {
+          selectedIntentionsBundle("intentions");
+        } catch {
+          next.disabled = true;
+        }
+      }
+    }
+    function show(step) {
+      page = step;
+      if (page) main.dataset.setup = page;
+      else delete main.dataset.setup;
+      if (page === "hardware") other.open = round();
+      if (page === "audio" && !selectedAudioItem("audioLanguage")) {
+        void loadAudioManifest().then((result) => {
+          if (!result && page === "audio") get("audioUsbVersionHint").textContent = t("usbNeedAudio");
+        });
+      }
+      if (page === "intentions") get("intentions").closest("details").open = true;
+      render();
+      const target = page === "choice" ? get("routeTitle") : page ? title : model;
+      target.focus({ preventScroll: true });
+      (page === "choice" ? choices : get("usbBox")).scrollIntoView({ block: "start" });
+    }
+    function translate() {
+      for (const el of main.querySelectorAll("[data-copy]")) el.textContent = t(el.dataset.copy);
+      render();
+    }
+    get("guided").onclick = () => show("computer");
+    get("expert").onclick = () => show(void 0);
+    for (const button of main.querySelectorAll("[data-model]")) {
+      button.onclick = () => {
+        if (model.value === button.dataset.model) return;
+        model.value = button.dataset.model;
+        model.dispatchEvent(new Event("change", { bubbles: true }));
+        if (!round()) other.open = false;
+      };
+    }
+    other.ontoggle = () => {
+      if (round() && page === "hardware") other.open = true;
+    };
+    get("intentions").addEventListener("change", render);
+    model.addEventListener("change", render);
+    document.addEventListener("usb-locale", translate);
+    document.addEventListener("audio-selection-change", render);
+    new MutationObserver(render).observe(select("audioLanguage"), { childList: true });
+    next.onclick = () => {
+      if (!page || page === "choice" || page === "review") return;
+      show(route()[route().indexOf(page) + 1]);
+    };
+    back.onclick = () => {
+      if (!page || page === "choice" || get("globalProg").classList.contains("is-active")) return;
+      show(route()[route().indexOf(page) - 1] ?? "choice");
+    };
+    translate();
+    return {
+      open: () => show(phone ? "computer" : "choice"),
+      clear: () => {
+        page = void 0;
+        delete main.dataset.setup;
+        render();
+      }
+    };
+  }
+
   // src/installation.ts
   var instructions = {
     "en": {
@@ -65,9 +228,9 @@
       "prepare": "Back up your data before reinstalling. For USB use Chrome or Edge on a computer with a USB data cable. For Bluetooth updates see below.",
       "select": "Check the model printed on the board. Under Hardware select",
       "rect": "For the rectangular Waveshare ESP32-S3 Touch AMOLED 1.8, check for V2. Order the version with a case (1.8-EN) and a battery. Choose portrait for an upright display or landscape for a wide one. Changing orientation requires the other firmware.",
-      "round": "Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
+      "round": "Portrait is preselected. For a round model, open \u201CI have a different Rosary\u201D in guided setup. Only a few round models are in circulation for testing. They are not publicly available. Unless you have one, stay with the Waveshare 1.8 V2. Use the C3 option for the round ESP32-C3 only. For the round 1.75\u2033 AMOLED select ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choose the device language. To replace intentions, select a package or individual entries. An empty selection preserves installed intentions. Choose the painted or graphic set, or build your own in Wallpaper gallery. Quick Start restores the painted set with five images on C3 or nine on AMOLED, including the four mystery groups. Check the preview. Selecting wallpapers replaces all existing wallpapers.",
-      "voice": "Speech requires an installed voice. OmniVoice is preselected. You can switch to Chatterbox. Choose the audio language and voice. Preview the recording and wait for the package to load.",
+      "voice": "Speech requires an installed voice. OmniVoice is preselected. You can switch to Chatterbox. Choose the audio language and voice. Preview the recording and wait for the package to load. In \u201CVoice sample\u201D, compare voices using three prayer excerpts.",
       "example": "The menu and prayer languages are independent. You can keep the menus in English and hear the prayers in Latin.",
       "voiceUpdate": "You can install a missing voice or replace it at any time without reinstalling the firmware. In the web installer, open Bluetooth, then \u201CUpload audio via Bluetooth\u201D. Choose the audio set, language and voice. Click \u201CConnect & Upload\u201D, select your Smart Rosary and approve the transfer on its display. Wait for confirmation.",
       "voiceAction": "Install or change a voice",
@@ -79,7 +242,7 @@
       "confirm": "Check the model and erase option before confirming. With selected components, answer No to keep your choices or Yes for a full installation with erase. Empty flash or a recognized Waveshare V2 demo selects full installation automatically. Confirm only if you want to delete all data. Cancel to stop before writing.",
       "finish": "Keep the cable connected until installation completes. Restart if needed, check the language and connect the app to set the clock. If no port appears, try another data cable or USB port.",
       "update": "Bluetooth is for an existing installation. Select the desired update, choose the correct Smart Rosary and approve access on its display. Install complete wallpaper sets by USB only. This replaces all wallpapers, including personal pictures. For individual pictures such as PMK D\xFCsseldorf, use Bluetooth in the dashboard or the Smart Rosary app. If the Bluetooth firmware upload fails, simply try again. The current firmware stays active until the new version has been fully uploaded and verified.",
-      "firstUSB": "For a new device only USB is available. Full installation and erasing all data are preselected. Erasing all data requires separate confirmation. Connect the board to a computer with a USB data cable. Use Chrome or Edge and close any other serial tools.",
+      "firstUSB": "\u201CGuided installation\u201D takes you through each choice and a final review. \u201CI know my way around\u201D opens all settings on one page. Use Chrome or Edge on a computer with a USB data cable. Back up existing data first. For a new device only USB is available. Full installation and erasing all data are preselected. Erasing all data requires separate confirmation. Connect the board to a computer with a USB data cable. Use Chrome or Edge and close any other serial tools.",
       "components": "For updates, \u201CSelected components only\u201D is preset with every available component checked. Uncheck anything you want to keep."
     },
     "de": {
@@ -88,9 +251,9 @@
       "prepare": "Sichere deine Daten vor einer Neuinstallation. Verwende f\xFCr USB am Computer Chrome oder Edge und ein USB-Datenkabel. Hinweise zu Bluetooth-Updates findest du weiter unten.",
       "select": "Pr\xFCfe die Modellbezeichnung auf der Platine. W\xE4hle unter Hardware",
       "rect": "Pr\xFCfe beim rechteckigen Waveshare ESP32-S3 Touch AMOLED 1.8 die Kennzeichnung V2. Bestelle die Variante mit Geh\xE4use (1.8-EN) und Akku. W\xE4hle \u201Eportrait\u201C f\xFCr Hochformat oder \u201Elandscape\u201C f\xFCr Querformat. F\xFCr einen Wechsel brauchst du die jeweils andere Firmware.",
-      "round": "W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
+      "round": "Das Hochformat ist vorausgew\xE4hlt. F\xFCr einen runden Rosary \xF6ffne in der gef\xFChrten Installation \u201EIch habe einen anderen Rosary\u201C. Die runden Modelle sind nur in kleiner St\xFCckzahl f\xFCr Tests im Umlauf und nicht \xF6ffentlich erh\xE4ltlich. Wenn du keines davon hast, bleib beim Waveshare 1.8 V2. W\xE4hle die C3-Option nur f\xFCr den runden ESP32-C3. F\xFCr das runde 1,75-Zoll-Modell w\xE4hle ESP32-S3 Touch AMOLED 1.75.",
       "language": "W\xE4hle die Ger\xE4tesprache. Um Intentionen zu ersetzen, w\xE4hle ein Paket oder einzelne Eintr\xE4ge. Ohne Auswahl bleiben deine Intentionen erhalten. W\xE4hle das malerische oder grafische Paket oder stelle in der Bildergalerie dein eigenes zusammen. Quick Start l\xE4dt die malerischen Standardbilder. Auf dem C3 sind es f\xFCnf, auf AMOLED neun inklusive der vier Geheimnisgruppen. Pr\xFCfe die Vorschau. Bei Auswahl eines Hintergrundpakets werden alle bisherigen Hintergrundbilder ersetzt.",
-      "voice": "F\xFCr die Sprachausgabe muss eine Stimme installiert sein. OmniVoice ist vorausgew\xE4hlt. Du kannst zu Chatterbox wechseln. W\xE4hle dann Audiosprache und Stimme. H\xF6re dir bei Bedarf eine Probe an und warte, bis das Paket geladen ist.",
+      "voice": "F\xFCr die Sprachausgabe muss eine Stimme installiert sein. OmniVoice ist vorausgew\xE4hlt. Du kannst zu Chatterbox wechseln. W\xE4hle dann Audiosprache und Stimme. H\xF6re dir bei Bedarf eine Probe an und warte, bis das Paket geladen ist. Unter \u201EH\xF6rprobe\u201C kannst du die Stimmen mit drei Gebetsausz\xFCgen vergleichen.",
       "example": "Men\xFCsprache und Gebetssprache sind unabh\xE4ngig voneinander. Du kannst zum Beispiel das Men\xFC auf Deutsch nutzen und die Gebete auf Latein h\xF6ren.",
       "voiceUpdate": "Du kannst eine Stimme jederzeit nachinstallieren oder wechseln. Die Firmware musst du daf\xFCr nicht neu installieren. \xD6ffne im Web-Installer unter \u201EBluetooth\u201C den Bereich \u201EAudio per Bluetooth hochladen\u201C. W\xE4hle Audioset, Sprache und Stimme. Klicke auf \u201EVerbinden & Hochladen\u201C, w\xE4hle deinen Smart Rosary und best\xE4tige den Zugriff auf dem Ger\xE4t. Warte auf die Erfolgsmeldung.",
       "voiceAction": "Stimme installieren oder wechseln",
@@ -102,7 +265,7 @@
       "confirm": "Pr\xFCfe vor der Best\xE4tigung das Modell und die L\xF6schoption. Bei \u201ENur ausgew\xE4hlte Bereiche\u201C beh\xE4lt \u201ENein\u201C deine Auswahl. \u201EJa\u201C wechselt zur Komplettinstallation mit L\xF6schen. Bei leerem Speicher oder erkannter Waveshare-V2-Demo ist diese bereits vorausgew\xE4hlt. Best\xE4tige nur, wenn alle Daten gel\xF6scht werden d\xFCrfen. Mit \u201EAbbrechen\u201C wird nichts geschrieben.",
       "finish": "Lass das Kabel bis zur Erfolgsmeldung angeschlossen. Starte das Ger\xE4t bei Bedarf neu, pr\xFCfe die Sprache und verbinde die App zum Stellen der Uhr. Fehlt der Anschluss, probiere ein anderes Datenkabel oder einen anderen USB-Port.",
       "update": "Bluetooth ist f\xFCr bereits installierte Ger\xE4te gedacht. W\xE4hle das gew\xFCnschte Update, dann den passenden Smart Rosary und best\xE4tige den Zugriff auf seinem Display. Ganze Hintergrundpakete installierst du nur per USB. Dabei werden alle Hintergrundbilder ersetzt, auch eigene. Einzelne Bilder wie PMK D\xFCsseldorf \xFCbertr\xE4gst du per Bluetooth mit dem Dashboard oder der Smart Rosary App. Falls der Firmware-Upload per Bluetooth fehlschl\xE4gt, versuche es einfach noch einmal. Die bisherige Firmware bleibt aktiv, bis die neue Version vollst\xE4ndig \xFCbertragen und gepr\xFCft wurde.",
-      "firstUSB": "Bei einem neuen Ger\xE4t ist nur USB verf\xFCgbar. Komplettinstallation und vollst\xE4ndiges L\xF6schen sind vorausgew\xE4hlt. Das L\xF6schen aller Daten musst du separat best\xE4tigen. Verbinde das Ger\xE4t per USB-Datenkabel mit dem Computer. Verwende Chrome oder Edge und schlie\xDFe andere Programme, die den Anschluss verwenden.",
+      "firstUSB": "\u201EGef\xFChrte Installation\u201C f\xFChrt dich durch die Auswahl bis zur Schlusskontrolle. \u201EIch kenne mich aus\u201C zeigt alle Einstellungen auf einer Seite. Verwende Chrome oder Edge am Computer und ein USB-Datenkabel. Sichere vorhandene Daten vorher. Bei einem neuen Ger\xE4t ist nur USB verf\xFCgbar. Komplettinstallation und vollst\xE4ndiges L\xF6schen sind vorausgew\xE4hlt. Das L\xF6schen aller Daten musst du separat best\xE4tigen. Verbinde das Ger\xE4t per USB-Datenkabel mit dem Computer. Verwende Chrome oder Edge und schlie\xDFe andere Programme, die den Anschluss verwenden.",
       "components": "F\xFCr Updates ist \u201ENur ausgew\xE4hlte Bereiche\u201C mit allen verf\xFCgbaren H\xE4kchen voreingestellt. Entferne die H\xE4kchen bei allem, was du behalten m\xF6chtest."
     },
     "pl": {
@@ -111,9 +274,9 @@
       "prepare": "Przed ponown\u0105 instalacj\u0105 zapisz kopi\u0119 danych. Do instalacji przez USB u\u017Cyj Chrome lub Edge na komputerze i kabla do transmisji danych. Wskaz\xF3wki dotycz\u0105ce Bluetooth znajdziesz poni\u017Cej.",
       "select": "Sprawd\u017A model na p\u0142ytce. W polu sprz\u0119tu wybierz",
       "rect": "Na prostok\u0105tnym Waveshare ESP32-S3 Touch AMOLED 1.8 sprawd\u017A oznaczenie V2. Zam\xF3w wersj\u0119 z obudow\u0105 (1.8-EN) i akumulatorem. Wybierz \u201Eportrait\u201D dla uk\u0142adu pionowego lub \u201Elandscape\u201D dla poziomego. Zmiana uk\u0142adu wymaga innej wersji oprogramowania.",
-      "round": "Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
+      "round": "Domy\u015Blnie wybrano uk\u0142ad pionowy. Je\u015Bli masz okr\u0105g\u0142y model, w instalacji z przewodnikiem wybierz \u201EMam inny r\xF3\u017Caniec\u201D. Okr\u0105g\u0142e modele powsta\u0142y w niewielkiej liczbie wy\u0142\u0105cznie do test\xF3w i nie s\u0105 og\xF3lnie dost\u0119pne. Je\u015Bli takiego nie masz, pozosta\u0144 przy Waveshare 1.8 V2. Opcja C3 jest tylko dla okr\u0105g\u0142ego ESP32-C3. Dla okr\u0105g\u0142ego ekranu 1,75\u2033 wybierz ESP32-S3 Touch AMOLED 1.75.",
       "language": "Wybierz j\u0119zyk urz\u0105dzenia. Aby zast\u0105pi\u0107 intencje, wybierz pakiet lub pojedyncze wpisy. Pusty wyb\xF3r zachowuje zapisane intencje. Wybierz zestaw malarski lub graficzny albo utw\xF3rz w\u0142asny w galerii tapet. Quick Start przywraca zestaw malarski. C3 ma pi\u0119\u0107 obraz\xF3w, a AMOLED dziewi\u0119\u0107, w tym cztery cz\u0119\u015Bci r\xF3\u017Ca\u0144ca. Sprawd\u017A podgl\u0105d. Instalacja pakietu tapet zast\u0119puje wszystkie zapisane tapety.",
-      "voice": "Aby s\u0142ucha\u0107 modlitw, trzeba zainstalowa\u0107 g\u0142os. Domy\u015Blnie wybrano OmniVoice. Mo\u017Cesz prze\u0142\u0105czy\u0107 na Chatterbox. Nast\u0119pnie wybierz j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Poczekaj na za\u0142adowanie pakietu.",
+      "voice": "Aby s\u0142ucha\u0107 modlitw, trzeba zainstalowa\u0107 g\u0142os. Domy\u015Blnie wybrano OmniVoice. Mo\u017Cesz prze\u0142\u0105czy\u0107 na Chatterbox. Nast\u0119pnie wybierz j\u0119zyk nagra\u0144 i g\u0142os. Mo\u017Cesz ods\u0142ucha\u0107 pr\xF3bk\u0119. Poczekaj na za\u0142adowanie pakietu. W polu \u201EPr\xF3bka g\u0142osu\u201D mo\u017Cesz por\xF3wna\u0107 g\u0142osy na trzech fragmentach modlitw.",
       "example": "J\u0119zyk menu i j\u0119zyk modlitw wybierasz niezale\u017Cnie. Mo\u017Cesz na przyk\u0142ad korzysta\u0107 z polskiego menu i s\u0142ucha\u0107 modlitw po \u0142acinie.",
       "voiceUpdate": "G\u0142os mo\u017Cesz doinstalowa\u0107 lub zmieni\u0107 w dowolnej chwili bez ponownej instalacji oprogramowania. W instalatorze internetowym wybierz Bluetooth i przejd\u017A do sekcji \u201EWgraj audio przez Bluetooth\u201D. Wybierz zestaw nagra\u0144, j\u0119zyk i g\u0142os. Kliknij \u201EPo\u0142\u0105cz i wgraj\u201D, wybierz sw\xF3j Smart Rosary i zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Poczekaj na potwierdzenie.",
       "voiceAction": "Zainstaluj lub zmie\u0144 g\u0142os",
@@ -125,7 +288,7 @@
       "confirm": "Przed potwierdzeniem sprawd\u017A model i opcj\u0119 kasowania. Przy wybranych elementach \u201ENie\u201D zachowuje wyb\xF3r, a \u201ETak\u201D oznacza pe\u0142n\u0105 instalacj\u0119 z usuni\u0119ciem danych. Przy pustej pami\u0119ci lub rozpoznanej wersji demonstracyjnej Waveshare V2 instalator sam wybiera pe\u0142n\u0105 instalacj\u0119. Potwierd\u017A tylko wtedy, gdy chcesz usun\u0105\u0107 wszystkie dane. Anulowanie zatrzyma instalacj\u0119 przed zapisem.",
       "finish": "Nie od\u0142\u0105czaj kabla do zako\u0144czenia instalacji. W razie potrzeby uruchom urz\u0105dzenie ponownie. Sprawd\u017A j\u0119zyk i po\u0142\u0105cz aplikacj\u0119, aby ustawi\u0107 zegar. Je\u015Bli nie ma portu, wypr\xF3buj inny kabel lub port USB.",
       "update": "Bluetooth s\u0142u\u017Cy do aktualizacji po instalacji. Wybierz aktualizacj\u0119 i w\u0142a\u015Bciwy Smart Rosary, a nast\u0119pnie zezw\xF3l na dost\u0119p na ekranie urz\u0105dzenia. Ca\u0142e pakiety tapet instaluj tylko przez USB. Zast\u0105pi to wszystkie tapety, r\xF3wnie\u017C w\u0142asne. Pojedyncze tapety, np. PMK D\xFCsseldorf, prze\u015Blij przez Bluetooth w panelu lub aplikacji Smart Rosary. Je\u015Bli przesy\u0142anie oprogramowania przez Bluetooth si\u0119 nie powiedzie, spr\xF3buj ponownie. Obecna wersja pozostaje aktywna do czasu przes\u0142ania i sprawdzenia ca\u0142ej nowej wersji.",
-      "firstUSB": "Dla nowego urz\u0105dzenia dost\u0119pne jest tylko USB. Domy\u015Blnie wybrano pe\u0142n\u0105 instalacj\u0119 i usuni\u0119cie wszystkich danych. Usuni\u0119cie wszystkich danych wymaga osobnego potwierdzenia. Pod\u0142\u0105cz urz\u0105dzenie do komputera kablem USB do transmisji danych. U\u017Cyj Chrome lub Edge i zamknij inne programy korzystaj\u0105ce z portu.",
+      "firstUSB": "\u201EInstalacja z przewodnikiem\u201D prowadzi krok po kroku do podsumowania. \u201EZnam si\u0119 na tym\u201D pokazuje wszystkie opcje na jednej stronie. U\u017Cyj Chrome lub Edge na komputerze oraz kabla USB do transmisji danych. Najpierw wykonaj kopi\u0119 danych. Dla nowego urz\u0105dzenia dost\u0119pne jest tylko USB. Domy\u015Blnie wybrano pe\u0142n\u0105 instalacj\u0119 i usuni\u0119cie wszystkich danych. Usuni\u0119cie wszystkich danych wymaga osobnego potwierdzenia. Pod\u0142\u0105cz urz\u0105dzenie do komputera kablem USB do transmisji danych. U\u017Cyj Chrome lub Edge i zamknij inne programy korzystaj\u0105ce z portu.",
       "components": "Przy aktualizacji domy\u015Blnie zaznaczone s\u0105 wszystkie dost\u0119pne elementy w trybie \u201ETylko wybrane elementy\u201D. Odznacz te, kt\xF3re chcesz zachowa\u0107."
     },
     "fr": {
@@ -134,9 +297,9 @@
       "prepare": "Sauvegardez vos donn\xE9es avant toute r\xE9installation. Pour l\u2019USB, utilisez Chrome ou Edge sur ordinateur et un c\xE2ble de donn\xE9es. Consultez les conseils Bluetooth ci-dessous.",
       "select": "V\xE9rifiez la r\xE9f\xE9rence sur la carte. Dans la liste du mat\xE9riel, choisissez",
       "rect": "Sur le Waveshare ESP32-S3 Touch AMOLED 1.8 rectangulaire, v\xE9rifiez la mention V2. Commandez la version avec bo\xEEtier (1.8-EN) et batterie. Choisissez \xAB portrait \xBB \xE0 la verticale ou \xAB landscape \xBB \xE0 l\u2019horizontale. Changer de format n\xE9cessite l\u2019autre micrologiciel.",
-      "round": "R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
+      "round": "Le mode portrait est pr\xE9s\xE9lectionn\xE9. Pour un mod\xE8le rond, ouvrez \xAB J\u2019ai un autre chapelet \xBB dans l\u2019installation guid\xE9e. Les rares mod\xE8les ronds sont r\xE9serv\xE9s aux essais et ne sont pas distribu\xE9s au public. Si vous n\u2019en avez pas, gardez le Waveshare 1.8 V2. R\xE9servez l\u2019option C3 au mod\xE8le rond ESP32-C3. Pour l\u2019\xE9cran rond de 1,75\u2033, choisissez ESP32-S3 Touch AMOLED 1.75.",
       "language": "Choisissez la langue de l\u2019appareil. Pour remplacer les intentions, s\xE9lectionnez un lot ou des entr\xE9es. Sans s\xE9lection, vos intentions sont conserv\xE9es. Choisissez un lot de peintures ou d\u2019illustrations ou cr\xE9ez le v\xF4tre dans la galerie de fonds. Quick Start r\xE9tablit les images peintes. Le C3 en propose cinq et les mod\xE8les AMOLED neuf, dont les quatre groupes de myst\xE8res. V\xE9rifiez l\u2019aper\xE7u. L\u2019installation d\u2019un pack remplace tous les fonds enregistr\xE9s.",
-      "voice": "Pour \xE9couter les pri\xE8res, vous devez installer une voix. OmniVoice est pr\xE9s\xE9lectionn\xE9. Vous pouvez passer \xE0 Chatterbox. Choisissez ensuite la langue et la voix. \xC9coutez un extrait et attendez le chargement du fichier.",
+      "voice": "Pour \xE9couter les pri\xE8res, vous devez installer une voix. OmniVoice est pr\xE9s\xE9lectionn\xE9. Vous pouvez passer \xE0 Chatterbox. Choisissez ensuite la langue et la voix. \xC9coutez un extrait et attendez le chargement du fichier. Dans \xAB Extrait audio \xBB, comparez les voix sur trois passages de pri\xE8res.",
       "example": "La langue des menus et celle des pri\xE8res sont ind\xE9pendantes. Vous pouvez garder les menus en fran\xE7ais et \xE9couter les pri\xE8res en latin.",
       "voiceUpdate": "Vous pouvez installer ou remplacer une voix \xE0 tout moment sans r\xE9installer le micrologiciel. Dans l\u2019installateur web, ouvrez Bluetooth, puis \xAB T\xE9l\xE9verser l\u2019audio via Bluetooth \xBB. Choisissez le jeu audio, la langue et la voix. Cliquez sur \xAB Connecter et t\xE9l\xE9verser \xBB, s\xE9lectionnez votre Smart Rosary et autorisez le transfert sur son \xE9cran. Attendez la confirmation.",
       "voiceAction": "Installer ou changer de voix",
@@ -148,7 +311,7 @@
       "confirm": "V\xE9rifiez le mod\xE8le et l\u2019option d\u2019effacement avant de confirmer. Pour les \xE9l\xE9ments s\xE9lectionn\xE9s, \xAB Non \xBB conserve le choix et \xAB Oui \xBB lance une installation compl\xE8te avec effacement. Si la m\xE9moire est vide ou si la d\xE9mo Waveshare V2 est reconnue, ce mode est pr\xE9s\xE9lectionn\xE9. Confirmez uniquement pour supprimer toutes les donn\xE9es. Annuler emp\xEAche toute \xE9criture.",
       "finish": "Laissez le c\xE2ble branch\xE9 jusqu\u2019\xE0 la fin. Red\xE9marrez si n\xE9cessaire, v\xE9rifiez la langue et connectez l\u2019application pour r\xE9gler l\u2019heure. Si le port manque, essayez un autre c\xE2ble ou port USB.",
       "update": "Bluetooth sert aux mises \xE0 jour apr\xE8s installation. Choisissez la mise \xE0 jour et le bon Smart Rosary, puis autorisez l\u2019acc\xE8s sur son \xE9cran. Les packs complets s\u2019installent uniquement par USB. Toutes les images de fond sont remplac\xE9es, y compris les images personnelles. Pour une seule image comme PMK D\xFCsseldorf, utilisez le Bluetooth depuis le tableau de bord ou l\u2019application Smart Rosary. Si le transfert du micrologiciel par Bluetooth \xE9choue, r\xE9essayez simplement. La version actuelle reste active jusqu\u2019au transfert complet et \xE0 la v\xE9rification de la nouvelle version.",
-      "firstUSB": "Pour un appareil neuf, seul le port USB est disponible. L\u2019installation compl\xE8te et l\u2019effacement de toutes les donn\xE9es sont pr\xE9s\xE9lectionn\xE9s. L\u2019effacement de toutes les donn\xE9es n\xE9cessite une confirmation distincte. Branchez l\u2019appareil \xE0 votre ordinateur avec un c\xE2ble USB de donn\xE9es. Utilisez Chrome ou Edge et fermez les autres applications qui utilisent le port.",
+      "firstUSB": "\xAB Installation guid\xE9e \xBB vous accompagne jusqu\u2019au r\xE9capitulatif. \xAB Je connais la proc\xE9dure \xBB regroupe les r\xE9glages sur une page. Utilisez Chrome ou Edge sur ordinateur avec un c\xE2ble de donn\xE9es USB. Sauvegardez vos donn\xE9es au pr\xE9alable. Pour un appareil neuf, seul le port USB est disponible. L\u2019installation compl\xE8te et l\u2019effacement de toutes les donn\xE9es sont pr\xE9s\xE9lectionn\xE9s. L\u2019effacement de toutes les donn\xE9es n\xE9cessite une confirmation distincte. Branchez l\u2019appareil \xE0 votre ordinateur avec un c\xE2ble USB de donn\xE9es. Utilisez Chrome ou Edge et fermez les autres applications qui utilisent le port.",
       "components": "Pour les mises \xE0 jour, le mode \xAB \xC9l\xE9ments s\xE9lectionn\xE9s uniquement \xBB coche tous les \xE9l\xE9ments disponibles par d\xE9faut. D\xE9cochez ceux \xE0 conserver."
     },
     "es": {
@@ -157,9 +320,9 @@
       "prepare": "Haz una copia de seguridad antes de reinstalar. Para USB usa Chrome o Edge en un ordenador y un cable de datos. Consulta las instrucciones de Bluetooth m\xE1s abajo.",
       "select": "Comprueba el modelo de la placa. En la lista de hardware elige",
       "rect": "En el Waveshare ESP32-S3 Touch AMOLED 1.8 rectangular comprueba la marca V2. Pide la versi\xF3n con carcasa (1.8-EN) y bater\xEDa. Elige \xABportrait\xBB en vertical o \xABlandscape\xBB en horizontal. Para cambiar de formato se necesita el otro firmware.",
-      "round": "Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
+      "round": "Se preselecciona la orientaci\xF3n vertical. Para el modelo redondo, abre \xABTengo otro rosario\xBB en la instalaci\xF3n guiada. Solo circulan unos pocos modelos redondos para pruebas. No est\xE1n disponibles al p\xFAblico. Si no tienes uno, sigue con el Waveshare 1.8 V2. Usa C3 solo para el ESP32-C3 redondo. Para el modelo redondo de 1,75\u2033 elige ESP32-S3 Touch AMOLED 1.75.",
       "language": "Elige el idioma del dispositivo. Para sustituir intenciones, selecciona un paquete o entradas individuales. Si no eliges ninguna, se conservan las guardadas. Elige el paquete pict\xF3rico o gr\xE1fico o crea uno en la galer\xEDa de fondos. Quick Start restaura las im\xE1genes pintadas. El C3 incluye cinco y los modelos AMOLED nueve, con los cuatro grupos de misterios. Revisa la vista previa. Instalar un paquete de fondos sustituye todos los fondos guardados.",
-      "voice": "Para escuchar las oraciones debes instalar una voz. OmniVoice est\xE1 preseleccionado. Puedes cambiar a Chatterbox. Elige el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete.",
+      "voice": "Para escuchar las oraciones debes instalar una voz. OmniVoice est\xE1 preseleccionado. Puedes cambiar a Chatterbox. Elige el idioma del audio y la voz. Puedes escuchar una muestra. Espera a que se cargue el paquete. En \xABMuestra de voz\xBB puedes comparar voces con tres fragmentos de oraciones.",
       "example": "El idioma del men\xFA y el de las oraciones se eligen por separado. Puedes usar el men\xFA en espa\xF1ol y escuchar las oraciones en lat\xEDn.",
       "voiceUpdate": "Puedes instalar o cambiar la voz en cualquier momento sin reinstalar el firmware. En el instalador web, abre Bluetooth y busca \xABSubir audio por Bluetooth\xBB. Elige el conjunto de audio, el idioma y la voz. Pulsa \xABConectar y subir\xBB, selecciona tu Smart Rosary y autoriza el acceso en la pantalla del dispositivo. Espera la confirmaci\xF3n.",
       "voiceAction": "Instalar o cambiar la voz",
@@ -171,7 +334,7 @@
       "confirm": "Antes de confirmar, comprueba el modelo y la opci\xF3n de borrado. Con los componentes seleccionados, \xABNo\xBB mantiene la selecci\xF3n y \xABS\xED\xBB elige la instalaci\xF3n completa con borrado. Si la memoria est\xE1 vac\xEDa o se reconoce la demo de Waveshare V2, se preselecciona la instalaci\xF3n completa. Confirma solo si deseas borrar todos los datos. Cancelar evita la escritura.",
       "finish": "Mant\xE9n el cable conectado hasta que termine la instalaci\xF3n. Reinicia si hace falta, comprueba el idioma y conecta la aplicaci\xF3n para ajustar la hora. Si no aparece el puerto, prueba otro cable o puerto USB.",
       "update": "Bluetooth permite actualizar un dispositivo ya instalado. Elige la actualizaci\xF3n y el Smart Rosary correcto y autoriza el acceso en la pantalla. Los paquetes completos se instalan solo por USB. Se sustituyen todos los fondos, tambi\xE9n los personales. Env\xEDa im\xE1genes individuales como PMK D\xFCsseldorf por Bluetooth desde el panel o la aplicaci\xF3n Smart Rosary. Si falla la carga del firmware por Bluetooth, vuelve a intentarlo. La versi\xF3n actual sigue activa hasta que la nueva se haya transferido y verificado por completo.",
-      "firstUSB": "En un dispositivo nuevo solo se admite USB. La instalaci\xF3n completa y el borrado de todos los datos est\xE1n preseleccionados. Debes confirmar por separado el borrado de todos los datos. Conecta el dispositivo al ordenador con un cable USB de datos. Usa Chrome o Edge y cierra las dem\xE1s aplicaciones que utilicen el puerto.",
+      "firstUSB": "\xABInstalaci\xF3n guiada\xBB te lleva paso a paso hasta el resumen final. \xABYa s\xE9 c\xF3mo hacerlo\xBB re\xFAne los ajustes en una p\xE1gina. Usa Chrome o Edge en un ordenador y un cable USB de datos. Guarda antes una copia de los datos. En un dispositivo nuevo solo se admite USB. La instalaci\xF3n completa y el borrado de todos los datos est\xE1n preseleccionados. Debes confirmar por separado el borrado de todos los datos. Conecta el dispositivo al ordenador con un cable USB de datos. Usa Chrome o Edge y cierra las dem\xE1s aplicaciones que utilicen el puerto.",
       "components": "Para actualizar, \xABSolo elementos seleccionados\xBB incluye todos los elementos disponibles de forma predeterminada. Desmarca los que quieras conservar."
     },
     "pt": {
@@ -180,9 +343,9 @@
       "prepare": "Fa\xE7a uma c\xF3pia dos dados antes de reinstalar. Para USB, use o Chrome ou o Edge no computador e um cabo de dados. Veja abaixo as instru\xE7\xF5es de Bluetooth.",
       "select": "Confirme o modelo na placa. Na lista de hardware escolha",
       "rect": "No Waveshare ESP32-S3 Touch AMOLED 1.8 retangular confirme a indica\xE7\xE3o V2. Encomende a vers\xE3o com caixa (1.8-EN) e bateria. Escolha \xABportrait\xBB na vertical ou \xABlandscape\xBB na horizontal. Para mudar de formato precisa do outro firmware.",
-      "round": "Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
+      "round": "A orienta\xE7\xE3o vertical est\xE1 pr\xE9-selecionada. Para os modelos redondos abre \xABTenho outro ter\xE7o\xBB na instala\xE7\xE3o guiada. H\xE1 poucos modelos redondos em circula\xE7\xE3o, apenas para testes. N\xE3o est\xE3o dispon\xEDveis ao p\xFAblico. Se n\xE3o tens um, mant\xE9m o Waveshare 1.8 V2. Use C3 apenas para o ESP32-C3 redondo. Para o modelo redondo de 1,75\u2033 escolha ESP32-S3 Touch AMOLED 1.75.",
       "language": "Escolha o idioma do dispositivo. Para substituir inten\xE7\xF5es, selecione um pacote ou entradas individuais. Se n\xE3o selecionar nenhuma, as inten\xE7\xF5es guardadas s\xE3o mantidas. Escolhe o pacote de pinturas ou ilustra\xE7\xF5es ou cria um na galeria de fundos. Quick Start rep\xF5e as imagens pintadas. S\xE3o cinco no C3 e nove nos modelos AMOLED, incluindo os quatro grupos de mist\xE9rios. Verifica a pr\xE9-visualiza\xE7\xE3o. A instala\xE7\xE3o de um pacote de fundos substitui todos os fundos guardados.",
-      "voice": "Para ouvir as ora\xE7\xF5es, \xE9 necess\xE1rio instalar uma voz. O OmniVoice est\xE1 pr\xE9-selecionado. Pode mudar para o Chatterbox. Selecione o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote.",
+      "voice": "Para ouvir as ora\xE7\xF5es, \xE9 necess\xE1rio instalar uma voz. O OmniVoice est\xE1 pr\xE9-selecionado. Pode mudar para o Chatterbox. Selecione o idioma do \xE1udio e a voz. Pode ouvir uma amostra. Aguarde o carregamento do pacote. Em \xABAmostra de voz\xBB podes comparar vozes com tr\xEAs excertos de ora\xE7\xF5es.",
       "example": "O idioma dos menus e o das ora\xE7\xF5es s\xE3o independentes. Pode manter os menus em portugu\xEAs e ouvir as ora\xE7\xF5es em latim.",
       "voiceUpdate": "Pode instalar ou mudar a voz a qualquer momento sem reinstalar o firmware. No instalador web, abra Bluetooth e procure \xABEnviar \xE1udio via Bluetooth\xBB. Escolha o conjunto de \xE1udio, o idioma e a voz. Prima \xABConectar e enviar\xBB, selecione o seu Smart Rosary e autorize o acesso no ecr\xE3 do dispositivo. Aguarde a confirma\xE7\xE3o.",
       "voiceAction": "Instalar ou mudar a voz",
@@ -194,7 +357,7 @@
       "confirm": "Verifique o modelo e a op\xE7\xE3o de apagar antes de confirmar. Com os componentes selecionados, \xABN\xE3o\xBB mant\xE9m a sele\xE7\xE3o e \xABSim\xBB escolhe a instala\xE7\xE3o completa com apagamento. Se a mem\xF3ria estiver vazia ou a demonstra\xE7\xE3o Waveshare V2 for reconhecida, a instala\xE7\xE3o completa fica pr\xE9-selecionada. Confirme apenas para apagar todos os dados. Cancelar impede a escrita.",
       "finish": "Mantenha o cabo ligado at\xE9 concluir. Reinicie se necess\xE1rio, confirme o idioma e ligue a aplica\xE7\xE3o para acertar o rel\xF3gio. Se n\xE3o aparecer a porta, tente outro cabo ou porta USB.",
       "update": "O Bluetooth permite atualizar um dispositivo j\xE1 instalado. Selecione a atualiza\xE7\xE3o e o Smart Rosary correto e autorize o acesso no ecr\xE3. Os pacotes completos instalam-se apenas por USB. Todos os fundos s\xE3o substitu\xEDdos, incluindo os pessoais. Transfira imagens individuais como PMK D\xFCsseldorf por Bluetooth no painel ou na aplica\xE7\xE3o Smart Rosary. Se o envio do firmware por Bluetooth falhar, tente novamente. A vers\xE3o atual mant\xE9m-se ativa at\xE9 a nova vers\xE3o ser totalmente transferida e verificada.",
-      "firstUSB": "Num dispositivo novo, s\xF3 est\xE1 dispon\xEDvel a liga\xE7\xE3o USB. A instala\xE7\xE3o completa e a elimina\xE7\xE3o de todos os dados est\xE3o pr\xE9-selecionadas. A elimina\xE7\xE3o de todos os dados exige uma confirma\xE7\xE3o separada. Ligue o dispositivo ao computador com um cabo USB de dados. Use o Chrome ou o Edge e feche os outros programas que utilizem a porta.",
+      "firstUSB": "A \xABInstala\xE7\xE3o guiada\xBB leva-te passo a passo at\xE9 ao resumo. \xABJ\xE1 sei como fazer\xBB mostra todas as op\xE7\xF5es numa p\xE1gina. Usa o Chrome ou Edge num computador e um cabo USB de dados. Faz primeiro uma c\xF3pia dos dados. Num dispositivo novo, s\xF3 est\xE1 dispon\xEDvel a liga\xE7\xE3o USB. A instala\xE7\xE3o completa e a elimina\xE7\xE3o de todos os dados est\xE3o pr\xE9-selecionadas. A elimina\xE7\xE3o de todos os dados exige uma confirma\xE7\xE3o separada. Ligue o dispositivo ao computador com um cabo USB de dados. Use o Chrome ou o Edge e feche os outros programas que utilizem a porta.",
       "components": "Nas atualiza\xE7\xF5es, \xABApenas elementos selecionados\xBB come\xE7a com todos os elementos dispon\xEDveis marcados. Desmarque os que pretende manter."
     },
     "it": {
@@ -203,9 +366,9 @@
       "prepare": "Salva i dati prima di reinstallare. Per USB usa Chrome o Edge sul computer e un cavo dati. Le istruzioni per Bluetooth sono riportate sotto.",
       "select": "Controlla il modello sulla scheda. Nell\u2019elenco dell\u2019hardware scegli",
       "rect": "Sul Waveshare ESP32-S3 Touch AMOLED 1.8 rettangolare verifica la sigla V2. Ordina la versione con custodia (1.8-EN) e batteria. Scegli \xABportrait\xBB in verticale o \xABlandscape\xBB in orizzontale. Per cambiare orientamento serve l\u2019altro firmware.",
-      "round": "Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
+      "round": "\xC8 preselezionata la modalit\xE0 verticale. Per un modello rotondo apri \xABHo un altro rosario\xBB nella procedura guidata. I pochi modelli rotondi in circolazione servono solo per i test e non sono disponibili al pubblico. Se non ne hai uno, mantieni il Waveshare 1.8 V2. Usa C3 solo per il modello rotondo ESP32-C3. Per il modello rotondo da 1,75\u2033 scegli ESP32-S3 Touch AMOLED 1.75.",
       "language": "Scegli la lingua del dispositivo. Per sostituire le intenzioni, seleziona un pacchetto o singole voci. Senza selezione, le intenzioni restano invariate. Scegli il pacchetto pittorico o grafico o creane uno nella galleria sfondi. Quick Start ripristina le immagini dipinte. Sono cinque sul C3 e nove sui modelli AMOLED, compresi i quattro gruppi di misteri. Controlla l\u2019anteprima. Installare un pacchetto di sfondi sostituisce tutti gli sfondi salvati.",
-      "voice": "Per ascoltare le preghiere devi installare una voce. OmniVoice \xE8 preselezionato. Puoi passare a Chatterbox. Scegli quindi la lingua e la voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto.",
+      "voice": "Per ascoltare le preghiere devi installare una voce. OmniVoice \xE8 preselezionato. Puoi passare a Chatterbox. Scegli quindi la lingua e la voce. Puoi ascoltare un esempio. Attendi il caricamento del pacchetto. In \xABCampione vocale\xBB puoi confrontare le voci su tre brani di preghiera.",
       "example": "La lingua dei menu e quella delle preghiere sono indipendenti. Puoi usare i menu in italiano e ascoltare le preghiere in latino.",
       "voiceUpdate": "Puoi installare o cambiare la voce in qualsiasi momento senza reinstallare il firmware. Nel programma di installazione web apri Bluetooth, poi \xABCarica audio via Bluetooth\xBB. Scegli il set audio, la lingua e la voce. Premi \xABConnetti e carica\xBB, seleziona il tuo Smart Rosary e autorizza l\u2019accesso sullo schermo del dispositivo. Attendi la conferma.",
       "voiceAction": "Installa o cambia voce",
@@ -217,30 +380,30 @@
       "confirm": "Prima di confermare verifica il modello e l\u2019opzione di cancellazione. Con i componenti selezionati, \xABNo\xBB mantiene la scelta e \xABS\xEC\xBB seleziona l\u2019installazione completa con cancellazione. Se la memoria \xE8 vuota o viene riconosciuta la demo Waveshare V2, l\u2019installazione completa \xE8 preselezionata. Conferma solo per eliminare tutti i dati. Annulla per interrompere prima della scrittura.",
       "finish": "Lascia collegato il cavo fino al termine. Riavvia se necessario, verifica la lingua e collega l\u2019app per regolare l\u2019ora. Se la porta non appare, prova un altro cavo o un\u2019altra porta USB.",
       "update": "Bluetooth serve per aggiornare un dispositivo gi\xE0 configurato. Scegli l\u2019aggiornamento e lo Smart Rosary corretto, poi autorizza l\u2019accesso sullo schermo. I pacchetti completi si installano solo tramite USB. Tutti gli sfondi vengono sostituiti, anche quelli personali. Invia singole immagini come PMK D\xFCsseldorf tramite Bluetooth dalla dashboard o dall\u2019app Smart Rosary. Se il trasferimento del firmware via Bluetooth non riesce, riprova. La versione attuale resta attiva fino al trasferimento completo e alla verifica della nuova versione.",
-      "firstUSB": "Per un dispositivo nuovo \xE8 disponibile solo USB. L\u2019installazione completa e la cancellazione di tutti i dati sono preselezionate. La cancellazione di tutti i dati richiede una conferma separata. Collega il dispositivo al computer con un cavo USB dati. Usa Chrome o Edge e chiudi gli altri programmi che utilizzano la porta.",
+      "firstUSB": "\xABInstallazione guidata\xBB ti accompagna fino al riepilogo. \xABSo come fare\xBB mostra tutte le opzioni su una pagina. Usa Chrome o Edge su un computer con un cavo dati USB. Salva prima i dati. Per un dispositivo nuovo \xE8 disponibile solo USB. L\u2019installazione completa e la cancellazione di tutti i dati sono preselezionate. La cancellazione di tutti i dati richiede una conferma separata. Collega il dispositivo al computer con un cavo USB dati. Usa Chrome o Edge e chiudi gli altri programmi che utilizzano la porta.",
       "components": "Per gli aggiornamenti, \xABSolo elementi selezionati\xBB include inizialmente tutti gli elementi disponibili. Deseleziona quelli da conservare."
     }
   };
   function installation(language, id, name, newDevice = false) {
-    const t = instructions[language] ?? instructions.en;
+    const t2 = instructions[language] ?? instructions.en;
     const rectangular = id.startsWith("esp32-s3-touch-amoled-1-8-");
     const audio = id !== "esp32-c3-01";
     return {
-      title: t.title,
-      port: { title: t.portTitle, pick: t.portPick, check: t.portCheck },
-      battery: rectangular ? { label: t.battery, href: "https://www.youtube.com/watch?v=QyjqcGFo9sU" } : null,
-      voice: audio && !newDevice ? { example: t.example, update: t.voiceUpdate, action: t.voiceAction } : null,
+      title: t2.title,
+      port: { title: t2.portTitle, pick: t2.portPick, check: t2.portCheck },
+      battery: rectangular ? { label: t2.battery, href: "https://www.youtube.com/watch?v=QyjqcGFo9sU" } : null,
+      voice: audio && !newDevice ? { example: t2.example, update: t2.voiceUpdate, action: t2.voiceAction } : null,
       steps: [
-        newDevice ? t.firstUSB : t.prepare,
-        t.select + " " + name + ". " + (rectangular ? t.rect : t.round),
-        newDevice ? t.language : t.components + " " + t.language,
-        audio ? t.voice + " " + t.example : t.silent,
-        t.write,
-        t.portPick + " Windows (COM3), macOS (cu.usbmodem\u2026), Linux (/dev/ttyACM0, /dev/ttyUSB0). " + t.portCheck,
-        t.confirm,
-        t.finish
+        newDevice ? t2.firstUSB : t2.prepare,
+        t2.select + " " + name + ". " + (rectangular ? t2.rect : t2.round),
+        newDevice ? t2.language : t2.components + " " + t2.language,
+        audio ? t2.voice + " " + t2.example : t2.silent,
+        t2.write,
+        t2.portPick + " Windows (COM3), macOS (cu.usbmodem\u2026), Linux (/dev/ttyACM0, /dev/ttyUSB0). " + t2.portCheck,
+        t2.confirm,
+        t2.finish
       ],
-      update: newDevice ? "" : t.update
+      update: newDevice ? "" : t2.update
     };
   }
 
@@ -399,6 +562,7 @@
     const back = document.querySelector("#startBack");
     if (main && scope && back) {
       nav.prepend(back);
+      const wizard = setupWizard(main);
       const progress = document.getElementById("globalProg");
       if (progress) {
         const updateBack = () => {
@@ -409,6 +573,7 @@
       }
       back.addEventListener("click", () => {
         if (progress?.classList.contains("is-active")) return;
+        wizard.clear();
         const previous = usbOnly ? "full" : "partial";
         main.setAttribute("data-choosing", "");
         main.removeAttribute("data-new-device");
@@ -434,6 +599,10 @@
           select(bluetooth ? "Bluetooth" : "USB");
           main.removeAttribute("data-choosing");
           if (full && location.hash.startsWith("#ota")) history.replaceState(null, "", "#usbBox");
+          if (full) {
+            wizard.open();
+            return;
+          }
           const anchor = document.getElementById(location.hash.slice(1));
           if (anchor?.getClientRects().length) anchor.scrollIntoView({ block: "start" });
           const focus = location.hash === "#installation" ? document.querySelector("#installation summary") : bluetooth ? buttons.get("Bluetooth") : document.getElementById("firmwareHardware");
