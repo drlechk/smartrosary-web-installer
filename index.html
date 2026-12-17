@@ -231,13 +231,6 @@
       .change-text { min-width: 0; overflow-wrap: anywhere; }
       .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; text-align: center; }
       .version-hint { color: var(--accent); font-weight: 600; }
-      .intentions-disclosure { border: 1px solid var(--border); border-radius: 8px; text-align: left; }
-      .intentions-disclosure summary { display: grid; grid-template-columns: 0.65em minmax(0, 1fr); column-gap: 0.5em; cursor: pointer; padding: 10px; min-height: 44px; color: var(--text); list-style: none; }
-      .intentions-disclosure summary::-webkit-details-marker { display: none; }
-      .intentions-disclosure summary::before { content: ""; width: 0.6em; height: 0.6em; margin-top: 0.4em; background: currentColor; clip-path: polygon(15% 0, 100% 50%, 15% 100%); }
-      .intentions-disclosure[open] summary::before { transform: rotate(90deg); }
-      .intentions-disclosure summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
-      .intentions-disclosure .intentions-picker { padding: 0 8px 8px; }
       .intentions-picker { display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
       .intentions-picker label { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; text-align: left; color: var(--text); font-weight: 400; overflow-wrap: anywhere; }
       .intentions-picker label:has(input:checked) { border-color: var(--accent); background: var(--soft); }
@@ -444,22 +437,22 @@
       window.GlobalUI = GlobalUI;
       document.addEventListener('DOMContentLoaded', () => GlobalUI.reset());
     </script>
-    <script src="i18n/pl.js?setup=6"></script>
-    <script src="i18n/en.js?setup=6"></script>
-    <script src="i18n/de.js?setup=6"></script>
-    <script src="i18n/es.js?setup=6"></script>
-    <script src="i18n/fr.js?setup=6"></script>
-    <script src="i18n/it.js?setup=6"></script>
-    <script src="i18n/pt.js?setup=6"></script>
+    <script src="i18n/pl.js?setup=7"></script>
+    <script src="i18n/en.js?setup=7"></script>
+    <script src="i18n/de.js?setup=7"></script>
+    <script src="i18n/es.js?setup=7"></script>
+    <script src="i18n/fr.js?setup=7"></script>
+    <script src="i18n/it.js?setup=7"></script>
+    <script src="i18n/pt.js?setup=7"></script>
     <script src="intentions-nvs.js"></script>
-    <script src="intentions-catalog.js?setup=6"></script>
+    <script src="intentions-catalog.js?setup=7"></script>
     <script src="audio-catalog.js"></script>
-    <script src="sound-picker.js?setup=6"></script>
+    <script src="sound-picker.js?setup=7"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=2"></script>
-    <link rel="stylesheet" href="design/rosary-frame.css?setup=6">
-    <link rel="stylesheet" href="design/base.css?setup=6">
+    <link rel="stylesheet" href="design/rosary-frame.css?setup=7">
+    <link rel="stylesheet" href="design/base.css?setup=7">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=6"></script>
+  <script defer src="design/site.js?setup=7"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -583,11 +576,19 @@
                   <span class="adoption-app"><a href="https://adoptujzycie.pl/" target="_blank" rel="noopener noreferrer" lang="pl" hreflang="pl">Adoptuj Życie ↗</a> <span data-copy="adoptionApp"></span></span>
                   <a data-copy="intentionCreate" href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" target="_blank" rel="noopener"></a>
                 </p>
-                <details class="intentions-disclosure">
-                    <summary><span id="intentionsFileSelectSummary" aria-live="polite"></span></summary>
-                    <label class="intention-language"><span data-copy="intentionLanguage"></span><select id="intentionsFileSelectLanguage" disabled></select></label>
-                    <div id="intentionsFileSelect" class="intentions-picker" role="group" aria-labelledby="intentsTitle" aria-describedby="intentionsFileSelectSummary"></div>
-                  </details>
+                <div class="intention-selection">
+                  <div class="intention-fields">
+                    <div>
+                      <label for="intentionsFileSelectLanguage" data-copy="intentionLanguage"></label>
+                      <select id="intentionsFileSelectLanguage" disabled></select>
+                    </div>
+                    <div>
+                      <span id="intentionsFileSelectTitle" data-copy="usbIntentions"></span>
+                      <div id="intentionsFileSelect" class="intentions-picker" role="group" aria-labelledby="intentionsFileSelectTitle" aria-describedby="intentionsFileSelectSummary"></div>
+                      <div id="intentionsFileSelectSummary" class="intention-status" role="status"></div>
+                    </div>
+                  </div>
+                </div>
           <button type="button" data-intentions-retry hidden>Retry</button>
 	        </div>
         <div style="text-align: center; margin-top: 1em;">
@@ -695,11 +696,19 @@
                   <span class="adoption-app"><a href="https://adoptujzycie.pl/" target="_blank" rel="noopener noreferrer" lang="pl" hreflang="pl">Adoptuj Życie ↗</a> <span data-copy="adoptionApp"></span></span>
                   <a data-copy="intentionCreate" href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" target="_blank" rel="noopener"></a>
                 </p>
-                <details class="intentions-disclosure">
-                    <summary><span id="intentionsSummary" aria-live="polite"></span></summary>
-                    <label class="intention-language"><span data-copy="intentionLanguage"></span><select id="intentionsLanguage" disabled></select></label>
-                    <div id="intentions" class="intentions-picker" role="group" aria-labelledby="intentionsLabel" aria-describedby="intentionsSummary"></div>
-                  </details>
+                <div class="intention-selection">
+                  <div class="intention-fields">
+                    <div>
+                      <label for="intentionsLanguage" data-copy="intentionLanguage"></label>
+                      <select id="intentionsLanguage" disabled></select>
+                    </div>
+                    <div>
+                      <span id="intentionsTitle" data-copy="usbIntentions"></span>
+                      <div id="intentions" class="intentions-picker" role="group" aria-labelledby="intentionsTitle" aria-describedby="intentionsSummary"></div>
+                      <div id="intentionsSummary" class="intention-status" role="status"></div>
+                    </div>
+                  </div>
+                </div>
                   <button type="button" data-intentions-retry hidden>Retry</button>
 	              </td>
 	            </tr>
@@ -1315,7 +1324,7 @@
             summary.textContent = !intentionsCatalog
               ? t(intentionsCatalogFailed ? 'intentionsCatalogError' : 'intentionsCatalogLoading')
               : bundle ? t('intentionsSelected').replace('{count}', bundle.model.numIntentions)
-                : t(id === 'intentions' ? 'intentionPresets' : 'intentionsChoose');
+                : document.getElementById(id + 'Language').value ? '' : t('intentionFirst');
           } catch (error) {
             summary.textContent = t(error.message) || t('errorIntentionsFailed');
           }
@@ -1335,7 +1344,7 @@
           const languages = [...new Set(intentionsCatalog.items.map(item => item.language))];
           languages.sort((a,b) => names.of(a).localeCompare(names.of(b),currentLang));
           const active = select.value;
-          select.replaceChildren(new Option(t('intentionLanguage'), ''),
+          select.replaceChildren(new Option(t('intentionPlaceholder'), ''),
             ...languages.map(code => new Option(names.of(code), code)));
           select.value = active;
           select.disabled = false;
@@ -2215,6 +2224,6 @@
     </script>
     <script src="design/gallery.js"></script>
     <script src="wallpaper-fs.js"></script>
-    <script src="wallpaper-packages.js?setup=6"></script>
+    <script src="wallpaper-packages.js?setup=7"></script>
   </body>
 </html>

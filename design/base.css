@@ -107,7 +107,7 @@ html[data-site] .action-grid[data-transport="USB"] #usbBox{grid-column:1/-1}
 html[data-site] .action-grid{gap:18px}
 html[data-site] .uploadBox{padding:24px;text-align:left}
 html[data-site] .uploadBox h2{font-size:20px;letter-spacing:-.025em;text-align:left}
-html[data-site] .uploadBox :is(.hint,td,summary,.footer,.intentions-disclosure,.intentions-picker){color:var(--sr-muted);background:var(--sr-card);border-color:var(--sr-line)}
+html[data-site] .uploadBox :is(.hint,td,summary,.footer,.intentions-picker){color:var(--sr-muted);background:var(--sr-card);border-color:var(--sr-line)}
 html[data-site] .uploadBox :is(select,summary){width:100%;max-width:100%;min-height:46px;padding:10px;font-size:15px}
 html[data-site] .controls-table{width:100%;max-width:760px;margin:auto}
 html[data-site] .top-shell{position:relative;border-radius:12px;margin:12px auto}
@@ -257,7 +257,6 @@ html[data-site] #usbBox tr[hidden] {display:none!important}
 #usbBox #audioBackendUsb {margin-bottom:0}
 #usbBox .hint {text-align:left}
 #usbBox [data-audio-preview-link] {display:inline-block}
-#usbBox .intentions-disclosure summary {border-radius:8px; align-items:center}
 /* Device preview from the Quick Start charging lesson, without callouts. */
 .usb-visual {
   --case-width:min(67.7%,221px);
@@ -535,8 +534,28 @@ details[data-tones] section button[data-playing] {background:var(--sr-blue);colo
 
 .intention-note .adoption-app {display:block;margin:.55em 0}
 
-html[data-site] .intention-language {display:grid;gap:6px;padding:8px;box-sizing:border-box;width:100%;text-align:left}
-html[data-site] .intention-language select {width:100%;min-width:0}
+.intention-selection {text-align:left;max-width:680px;margin:0 auto}
+.intention-fields {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+  align-items:start;gap:14px;line-height:1.45
+}
+.intention-fields > div > :first-child {
+  display:block;margin:0 0 6px;width:auto;font-size:14px;font-weight:700;color:var(--sr-ink)
+}
+.intention-fields select {box-sizing:border-box;min-width:0;text-overflow:ellipsis}
+.intention-fields .intentions-picker label {box-sizing:border-box;min-width:0;font-size:14px;min-height:46px;color:var(--sr-ink)}
+.intention-fields .intentions-picker label:has(input:checked) {border-color:var(--sr-blue);background:var(--sr-soft)}
+.intention-fields .intentions-picker input {accent-color:var(--sr-blue)}
+.intention-status {font-size:14px;color:var(--sr-muted);overflow-wrap:anywhere}
+.intention-status:empty {display:none}
+.intentions-picker:empty + .intention-status {display:flex;align-items:center;min-height:46px}
+.intentions-picker:not(:empty) + .intention-status {margin-top:8px}
+main[data-setup=intentions] #usbBox tr.setup-current td:first-child {display:none}
+main[data-setup=intentions] #usbBox :is(table,tbody,tr.setup-current,td:last-child) {display:block;width:100%;box-sizing:border-box}
+@media (max-width:640px) {
+  .intention-fields {grid-template-columns:minmax(0,1fr);gap:12px}
+  .intentions-picker:empty + .intention-status {min-height:0}
+}
 main[data-setup=tones] #usbBox tr.setup-current td:first-child,
 main[data-setup=tones] #usbBox tr.setup-current td > :not([data-tones]),
 main[data-setup=audio] #usbBox [data-tones] {display:none!important}
