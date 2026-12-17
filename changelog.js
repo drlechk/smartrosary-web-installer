@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.81",
+    "releaseCommit": "775ff6d",
+    "changes": [
+      {
+        "hash": "775ff6d",
+        "text": "Display and wallpaper brightness now sync even in compact Bluetooth replies. Both start at 50% on new rectangular rosaries. Saved settings are preserved."
+      }
+    ]
+  },
+  {
     "version": "v1.80",
     "releaseCommit": "15730a5",
     "changes": [

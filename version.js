@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.80";
+window.SMARTROSARY_VERSION = "v1.81";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Idle shutdown now defaults to Never on all models. Saved timers are kept. Prayer wallpaper assignments load in one request on a new rosary. AMOLED devices report speaker mute to Dashboard and Companion.",
-  "de": "Die automatische Abschaltung steht bei der Ersteinrichtung auf allen Modellen auf „Nie“. Gespeicherte Zeiten bleiben erhalten. Bei einem neuen Rosenkranz genügt eine Abfrage für die Gebetshintergründe. AMOLED-Geräte melden die Stummschaltung an Dashboard und App.",
-  "pl": "Domyślnie różaniec nie wyłącza się samoczynnie. Zapisany czas pozostaje bez zmian. Na nowym urządzeniu wystarczy jedno zapytanie o tapety modlitw. Modele AMOLED przekazują stan wyciszenia do panelu i aplikacji.",
-  "fr": "L’arrêt automatique est désactivé par défaut sur tous les modèles. Les délais enregistrés sont conservés. Une seule requête suffit pour les fonds de prière d’un nouveau chapelet. Les modèles AMOLED signalent le mode silencieux au tableau de bord et à l’application.",
-  "es": "El apagado automático está desactivado por defecto. Se conservan los tiempos guardados. Basta una consulta para leer los fondos de oración de un rosario nuevo. Los modelos AMOLED indican al panel y a la aplicación si el altavoz está silenciado.",
-  "it": "Lo spegnimento automatico è disattivato per impostazione predefinita. I tempi salvati restano invariati. Basta una richiesta per leggere gli sfondi di preghiera su un nuovo rosario. I modelli AMOLED segnalano al pannello e all’app se l’altoparlante è disattivato.",
-  "pt": "O desligamento automático está desativado por predefinição. Os tempos guardados mantêm-se. Basta um pedido para ler os fundos de oração de um terço novo. Os modelos AMOLED indicam ao painel e à aplicação se o altifalante está silenciado."
+  "en": "Display and wallpaper brightness now sync even in compact Bluetooth replies. Both start at 50% on new rectangular rosaries. Saved settings are preserved.",
+  "de": "Display- und Hintergrundhelligkeit werden auch bei kurzen Bluetooth-Antworten übertragen. Bei neuen rechteckigen Rosenkränzen starten beide bei 50 %. Gespeicherte Werte bleiben erhalten.",
+  "pl": "Jasność ekranu i tapety jest przesyłana także w skróconych odpowiedziach Bluetooth. W nowych prostokątnych różańcach obie wartości wynoszą 50%. Zapisane ustawienia zostają zachowane.",
+  "fr": "Les réponses Bluetooth courtes transmettent la luminosité de l’écran et du fond. Les deux sont réglées à 50 % sur les nouveaux chapelets rectangulaires. Les réglages enregistrés sont conservés.",
+  "es": "Las respuestas Bluetooth breves incluyen el brillo de la pantalla y del fondo. Ambos empiezan al 50 % en los rosarios rectangulares nuevos. Se conservan los ajustes guardados.",
+  "pt": "As respostas Bluetooth curtas incluem o brilho do ecrã e do fundo. Nos novos rosários retangulares, ambos começam nos 50 %. Os valores guardados mantêm-se.",
+  "it": "Le risposte Bluetooth brevi includono la luminosità dello schermo e dello sfondo. Nei nuovi rosari rettangolari entrambe partono dal 50%. Le impostazioni salvate restano invariate.",
+  "la": "Etiam responsa brevia per Bluetooth claritatem veli et imaginis indicant. In novis rosariis rectangulis utraque est 50 %. Optiones servatae manent."
 };
