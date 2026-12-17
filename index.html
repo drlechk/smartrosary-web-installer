@@ -444,22 +444,22 @@
       window.GlobalUI = GlobalUI;
       document.addEventListener('DOMContentLoaded', () => GlobalUI.reset());
     </script>
-    <script src="i18n/pl.js?setup=5"></script>
-    <script src="i18n/en.js?setup=5"></script>
-    <script src="i18n/de.js?setup=5"></script>
-    <script src="i18n/es.js?setup=5"></script>
-    <script src="i18n/fr.js?setup=5"></script>
-    <script src="i18n/it.js?setup=5"></script>
-    <script src="i18n/pt.js?setup=5"></script>
+    <script src="i18n/pl.js?setup=6"></script>
+    <script src="i18n/en.js?setup=6"></script>
+    <script src="i18n/de.js?setup=6"></script>
+    <script src="i18n/es.js?setup=6"></script>
+    <script src="i18n/fr.js?setup=6"></script>
+    <script src="i18n/it.js?setup=6"></script>
+    <script src="i18n/pt.js?setup=6"></script>
     <script src="intentions-nvs.js"></script>
-    <script src="intentions-catalog.js"></script>
+    <script src="intentions-catalog.js?setup=6"></script>
     <script src="audio-catalog.js"></script>
-    <script src="sound-picker.js"></script>
+    <script src="sound-picker.js?setup=6"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=2"></script>
-    <link rel="stylesheet" href="design/rosary-frame.css?setup=5">
-    <link rel="stylesheet" href="design/base.css?setup=5">
+    <link rel="stylesheet" href="design/rosary-frame.css?setup=6">
+    <link rel="stylesheet" href="design/base.css?setup=6">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=5"></script>
+  <script defer src="design/site.js?setup=6"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -585,6 +585,7 @@
                 </p>
                 <details class="intentions-disclosure">
                     <summary><span id="intentionsFileSelectSummary" aria-live="polite"></span></summary>
+                    <label class="intention-language"><span data-copy="intentionLanguage"></span><select id="intentionsFileSelectLanguage" disabled></select></label>
                     <div id="intentionsFileSelect" class="intentions-picker" role="group" aria-labelledby="intentsTitle" aria-describedby="intentionsFileSelectSummary"></div>
                   </details>
           <button type="button" data-intentions-retry hidden>Retry</button>
@@ -696,6 +697,7 @@
                 </p>
                 <details class="intentions-disclosure">
                     <summary><span id="intentionsSummary" aria-live="polite"></span></summary>
+                    <label class="intention-language"><span data-copy="intentionLanguage"></span><select id="intentionsLanguage" disabled></select></label>
                     <div id="intentions" class="intentions-picker" role="group" aria-labelledby="intentionsLabel" aria-describedby="intentionsSummary"></div>
                   </details>
                   <button type="button" data-intentions-retry hidden>Retry</button>
@@ -1278,11 +1280,7 @@
         if (intentionsCatalogLoadPromise) return intentionsCatalogLoadPromise;
         intentionsCatalogFailed = false;
         updateIntentionsSummaries();
-        intentionsCatalogLoadPromise = fetch(IntentionsCatalog.url, { cache: 'no-cache' })
-          .then(resp => {
-            if (!resp.ok) throw new Error('intentionsCatalogError');
-            return resp.json();
-          })
+        intentionsCatalogLoadPromise = IntentionsCatalog.load()
           .then(json => {
             intentionsCatalog = IntentionsCatalog.validateCatalog(json);
             populateIntentionsSelectors();
@@ -1331,23 +1329,41 @@
       function populateIntentionsSelectors() {
         for (const id of ['intentionsFileSelect', 'intentions']) {
           const picker = document.getElementById(id);
-          const previous = new Set(selectedIntentionsIds(id));
+          const select = document.getElementById(id + 'Language');
+          const names = new Intl.DisplayNames([currentLang], {type:'language'});
+          const languages = [...new Set(intentionsCatalog.items.map(item => item.language))];
+          languages.sort((a,b) => names.of(a).localeCompare(names.of(b),currentLang));
+          const active = select.value;
+          select.replaceChildren(new Option(t('intentionLanguage'), ''),
+            ...languages.map(code => new Option(names.of(code), code)));
+          select.value = active;
+          select.disabled = false;
+          select.onchange = () => renderIntentions(id, select.value);
+          if (!active) renderIntentions(id, '');
+        }
+        updateIntentionsSummaries();
+      }
+
+      function renderIntentions(id, language) {
+          const picker = document.getElementById(id);
+          // A language change removes old boxes as well as their selections.
           picker.replaceChildren();
           for (const item of intentionsCatalog.items) {
+            if (item.language !== language) continue;
             const label = document.createElement('label');
             const input = document.createElement('input');
             input.type = 'checkbox';
             input.value = item.id;
-            input.checked = previous.has(item.id);
             const text = document.createElement('span');
             text.textContent = `${item.label} (${item.count})`;
             label.append(input, text);
             picker.appendChild(label);
           }
           picker.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-        updateIntentionsSummaries();
       }
+      document.addEventListener('usb-locale', () => {
+        if (intentionsCatalog) populateIntentionsSelectors();
+      });
 
 	      (() => {
 	        const uiLangSelect = document.getElementById("uiLangSelect");
@@ -2197,6 +2213,6 @@
     </script>
     <script src="design/gallery.js"></script>
     <script src="wallpaper-fs.js"></script>
-    <script src="wallpaper-packages.js?setup=5"></script>
+    <script src="wallpaper-packages.js?setup=6"></script>
   </body>
 </html>

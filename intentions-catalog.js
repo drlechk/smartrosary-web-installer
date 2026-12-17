@@ -1,7 +1,21 @@
-// Catalog built from the pinned canonical smartrosary-intentions submodule.
+// The published canonical catalog includes complete entries for local encoding.
 (function (global) {
   'use strict';
-  const url = 'intentions/intentions-data.json';
+  const url = 'https://drlechk.github.io/smartrosary-intentions/intentions-data.json';
+  const fallback = 'intentions/intentions-data.json';
+  async function load() {
+    for (const source of [url, fallback]) {
+      try {
+        const response = await fetch(source, { cache: 'no-cache', signal: AbortSignal.timeout(8000) });
+        if (!response.ok) continue;
+        const data = validateCatalog(await response.json());
+        if (data.items.every(item => typeof item.language === 'string' &&
+            /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(item.language) &&
+            Intl.getCanonicalLocales(item.language)[0] === item.language)) return data;
+      } catch { /* The pinned copy also works when the catalog is unavailable. */ }
+    }
+    throw new Error('intentionsCatalogError');
+  }
 
   function validateCatalog(catalog) {
     if (!catalog || !Array.isArray(catalog.items) || !catalog.items.length) {
@@ -42,5 +56,5 @@
       label: items.map(item => item.label).join(' + ') };
   }
 
-  global.IntentionsCatalog = { url, validateCatalog, buildSelection };
+  global.IntentionsCatalog = { url, fallback, load, validateCatalog, buildSelection };
 })(window);

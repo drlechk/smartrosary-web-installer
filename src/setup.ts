@@ -8,7 +8,7 @@ declare function selectedAudioItem(id:string):{path:string}|null;
 const headings = {
   computer:['computerTitle','computerText'], hardware:['firmwareHardwareLabel','hardwareHelp'],
   language:['usbLanguage','guideLanguage'], intentions:['usbIntentions','guideIntentions'],
-  audio:['usbAudio','guideVoice'], wallpaper:['usbPictures','guideWalls'],
+  tones:['tonesLabel','guideTones'], audio:['audioLanguageLabel','guideVoice'], wallpaper:['usbPictures','guideWalls'],
   review:['usbFull','guideReview']
 } as const;
 type Step = keyof typeof headings;
@@ -29,7 +29,7 @@ export function setupWizard(main:HTMLElement) {
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   let page:Step|'choice'|undefined;
   const hasAudio = () => model.value !== 'esp32-c3-01';
-  const route = () => steps.filter(step => step !== 'audio' || hasAudio());
+  const route = () => steps.filter(step => (step !== 'audio' && step !== 'tones') || hasAudio());
   const round = () => !model.value.includes('1-8-');
   const selected = (id:string) => select(id).selectedOptions[0]?.textContent ?? '';
   const row = (id:string) => get(id).closest('tr')!;
@@ -82,7 +82,7 @@ export function setupWizard(main:HTMLElement) {
     get('setupReview').hidden = page !== 'review';
     const rows:Record<string,Step> = {
       language:'language',intentions:'intentions',audioBackendUsb:'audio',
-      audioLanguage:'audio',wallpaperUsb:'wallpaper',usbErase:'review'
+      audioLanguage:page === 'tones' ? 'tones' : 'audio',wallpaperUsb:'wallpaper',usbErase:'review'
     };
     for (const tr of get('usbBox').querySelectorAll('.controls-table tr')) tr.classList.remove('setup-current');
     for (const [id,step] of Object.entries(rows)) if (step === page) row(id).classList.add('setup-current');
@@ -104,7 +104,7 @@ export function setupWizard(main:HTMLElement) {
     }
     if (page === 'review') review();
     next.hidden = page === 'review';
-    next.disabled = page === 'audio' && (!selectedAudioItem('audioLanguage') ||
+    next.disabled = (page === 'audio' || page === 'tones') && (!selectedAudioItem('audioLanguage') ||
       get('usbBox').querySelector('[data-tones]')?.getAttribute('aria-busy') === 'true');
     if (page === 'intentions') {
       try { selectedIntentionsBundle('intentions'); }
@@ -117,13 +117,13 @@ export function setupWizard(main:HTMLElement) {
     if (page) main.dataset.setup = page;
     else delete main.dataset.setup;
     if (page === 'hardware') other.open = round();
-    if (page === 'audio' && !selectedAudioItem('audioLanguage')) {
+    if ((page === 'audio' || page === 'tones') && !selectedAudioItem('audioLanguage')) {
       void loadAudioManifest().then(result => {
-        if (!result && page === 'audio') get('audioUsbVersionHint').textContent = t('usbNeedAudio');
+        if (!result && (page === 'audio' || page === 'tones')) get('stepText').textContent = t('usbNeedAudio');
       });
     }
-    if (page === 'audio') get('usbBox').querySelector<HTMLDetailsElement>('details[data-tones]')!.open = true;
-    if (page !== 'audio') get('usbBox').querySelector<HTMLAudioElement>('[data-tones] audio')?.pause();
+    if (page === 'tones') get('usbBox').querySelector<HTMLDetailsElement>('details[data-tones]')!.open = true;
+    if (page !== 'tones') get('usbBox').querySelector<HTMLAudioElement>('[data-tones] audio')?.pause();
     render();
     const target = page === 'choice' ? get('routeTitle') : page ? title : model;
     target.focus({preventScroll:true});

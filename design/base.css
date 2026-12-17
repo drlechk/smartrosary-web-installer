@@ -524,3 +524,10 @@ details[data-tones] section button {min-width:36px;height:36px;padding:0;cursor:
 details[data-tones] section button[data-playing] {background:var(--sr-blue);color:var(--sr-card)}
 
 .intention-note .adoption-app {display:block;margin:.55em 0}
+
+html[data-site] .intention-language {display:grid;gap:6px;padding:8px;box-sizing:border-box;width:100%;text-align:left}
+html[data-site] .intention-language select {width:100%;min-width:0}
+main[data-setup=tones] #usbBox tr.setup-current td:first-child,
+main[data-setup=tones] #usbBox tr.setup-current td > :not([data-tones]),
+main[data-setup=audio] #usbBox [data-tones] {display:none!important}
+main[data-setup=tones] #usbBox :is(table,tbody,tr.setup-current,td:last-child) {display:block;width:100%;box-sizing:border-box}

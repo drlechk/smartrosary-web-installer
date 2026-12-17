@@ -4,7 +4,7 @@ async function packAudio(bytes, voice, catalog, selected, load) {
     n => n.toString(16).padStart(2, '0')).join('');
   if (bytes.length !== 0x134000 || await sha(bytes) !== voice.sha256) throw Error('Audio checksum');
   const chosen = catalog.themes.filter(t => selected.includes(t.id));
-  if (!chosen.length || chosen.length !== selected.length ||
+  if (!chosen.length || chosen.length > 3 || chosen.length !== selected.length ||
       chosen.reduce((sum,t) => sum + t.blocks, 0) > voice.themeBlocks) throw Error('Audio capacity');
   const {instance} = await WebAssembly.instantiate(await load('vendor/littlefs/wallpaper.wasm'));
   const api = instance.exports;
@@ -57,7 +57,7 @@ else window.soundPicker = (() => {
       url = null;
       pending = null;
       status = '';
-      if (remaining < 0 || !selected.size) status = 'tonesFull';
+      if (remaining < 0 || !selected.size || selected.size > 3) status = 'tonesFull';
       else if (selected.size === catalog.preselected.length && catalog.preselected.every(id=>selected.has(id))) {
         url = voice.path;
       } else {
@@ -83,7 +83,7 @@ else window.soundPicker = (() => {
       box.hidden = false;
       box.setAttribute('aria-busy',String(!!status));
       const title = box.querySelector('summary');
-      title.textContent = t('tonesLabel') + ' (' + selected.size + '/' + catalog.themes.length + ')';
+      title.textContent = t('tonesLabel') + ' (' + selected.size + '/3' + ')';
       box.querySelector('p').textContent = t('tonesReplace');
       box.querySelector('output').textContent = status ? t(status) : t('tonesFree').replace('{n}', remaining*4);
       if (status === 'tonesFull' || status === 'tonesError') box.open = true;
@@ -138,7 +138,7 @@ else window.soundPicker = (() => {
           });
         };
         input.checked = selected.has(theme.id);
-        input.disabled = input.checked ? selected.size === 1 : theme.blocks > remaining;
+        input.disabled = input.checked ? selected.size === 1 : selected.size >= 3 || theme.blocks > remaining;
         input.onchange = () => {
           if (input.checked) selected.add(theme.id);
           else selected.delete(theme.id);

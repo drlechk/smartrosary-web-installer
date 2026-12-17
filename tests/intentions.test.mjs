@@ -212,3 +212,16 @@ test('every prayer language is independently installable on USB', async () => {
     assert.equal(get(entry.path).length, 20480);
   }
 });
+
+test('runtime language catalog prefers new remote presets and falls back on invalid metadata', async () => {
+  const calls = [];
+  const scope = vm.createContext({window:{}, AbortSignal, fetch:async url=>{
+    calls.push(url);
+    return {ok:true,json:async()=>({items:[{...catalog.items[0],language:calls.length===2?'':calls.length===1?'nl':'pl'}]})};
+  }});
+  vm.runInContext(readFileSync(new URL('intentions-catalog.js',root),'utf8'),scope);
+  const api=scope.window.IntentionsCatalog;
+  assert.equal((await api.load()).items[0].language,'nl');
+  assert.equal((await api.load()).items[0].language,'pl');
+  assert.deepEqual(calls,[api.url,api.url,api.fallback]);
+});

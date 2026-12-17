@@ -56,13 +56,14 @@ test('local intentions catalog and every downloadable package agree with pinned 
   for (const file of ['intentions-nvs.js', 'intentions-catalog.js']) {
     vm.runInContext(readFileSync(new URL(file, site), 'utf8'), scope);
   }
-  assert.equal(scope.IntentionsCatalog.url, 'intentions/intentions-data.json');
-  const catalog = json(scope.IntentionsCatalog.url);
+  assert.equal(scope.IntentionsCatalog.url, 'https://drlechk.github.io/smartrosary-intentions/intentions-data.json');
+  const catalog = json(scope.IntentionsCatalog.fallback);
   scope.IntentionsCatalog.validateCatalog(catalog);
   const manifest = json('intentions/manifest.json');
   assert.equal(manifest.items.length, catalog.items.length);
   for (const item of catalog.items) {
     const source = JSON.parse(readFileSync(new URL(`sources/smartrosary-intentions/${item.source}`, root), 'utf8'));
+    assert.equal(item.language, source.language);
     const entry = manifest.items.find(entry => entry.id === item.id);
     const bytes = readFileSync(new URL(entry.path, site));
     assert.equal(bytes.length, entry.size);

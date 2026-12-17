@@ -68,9 +68,10 @@ The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the bool
 ## Intentions selection
 
 Both USB and Bluetooth offer checkboxes for multiple packages and single
-intentions from `intentions/intentions-data.json`, generated from the pinned
-`smartrosary-intentions` submodule during the installer build. The picker and
-downloadable packages use the same content revision. A failed catalog request offers Retry.
+intentions. Choose a language first. The list comes from the [published catalog](https://drlechk.github.io/smartrosary-intentions/intentions-data.json).
+Changing the language clears prior selections in that picker. Both transfers
+encode the selected catalog entries locally. The pinned submodule provides
+the local fallback and standalone binary downloads. Retry appears if both sources fail.
 USB can still install firmware without optional intentions.
 
 Selected items are combined in catalog order, preserving each package's entry
@@ -253,6 +254,5 @@ removes all previous data. A plus sign opens the gallery for a free slot.
 The default AMOLED selection occupies nine of ten slots and the C3 uses five.
 
 Listen to each sound theme before installation. The standard audio package
-contains Chapel bell, Olive wood and Evening light. Additional themes are
-limited by the selected voice and remaining space. To add sounds after an
+contains Chapel bell, Olive wood and Evening light. Select one to three themes before choosing the voice. Deselect a theme to make room for a different one. To add sounds after an
 OTA update, install audio separately via USB or Bluetooth.

@@ -14,13 +14,14 @@ test('all voices allow selecting a custom subset within the original audio parti
     let remaining = voice.themeBlocks;
     const ids = [];
     for (const t of [...catalog.themes].reverse()) {
+      if (ids.length === 3) break;
       if (remaining < t.blocks) continue;
       ids.push(t.id);
       remaining -= t.blocks;
     }
     const result = await packAudio(bytes, voice, catalog, ids, read);
     assert.equal(result.length, 0x134000);
-    assert.ok(ids.length>=3);
+    assert.equal(ids.length,3);
     const extra = catalog.themes.find(t=>!ids.includes(t.id));
     if (extra) await assert.rejects(packAudio(bytes,voice,catalog,[...ids,extra.id],read), /capacity/);
   }
