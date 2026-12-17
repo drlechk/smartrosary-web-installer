@@ -444,21 +444,22 @@
       window.GlobalUI = GlobalUI;
       document.addEventListener('DOMContentLoaded', () => GlobalUI.reset());
     </script>
-    <script src="i18n/pl.js?setup=3"></script>
-    <script src="i18n/en.js?setup=3"></script>
-    <script src="i18n/de.js?setup=3"></script>
-    <script src="i18n/es.js?setup=3"></script>
-    <script src="i18n/fr.js?setup=3"></script>
-    <script src="i18n/it.js?setup=3"></script>
-    <script src="i18n/pt.js?setup=3"></script>
+    <script src="i18n/pl.js?setup=4"></script>
+    <script src="i18n/en.js?setup=4"></script>
+    <script src="i18n/de.js?setup=4"></script>
+    <script src="i18n/es.js?setup=4"></script>
+    <script src="i18n/fr.js?setup=4"></script>
+    <script src="i18n/it.js?setup=4"></script>
+    <script src="i18n/pt.js?setup=4"></script>
     <script src="intentions-nvs.js"></script>
     <script src="intentions-catalog.js"></script>
     <script src="audio-catalog.js"></script>
+    <script src="sound-picker.js"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=2"></script>
-    <link rel="stylesheet" href="design/rosary-frame.css">
-    <link rel="stylesheet" href="design/base.css?setup=3">
+    <link rel="stylesheet" href="design/rosary-frame.css?setup=4">
+    <link rel="stylesheet" href="design/base.css?setup=4">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=3"></script>
+  <script defer src="design/site.js?setup=4"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -567,6 +568,7 @@
           <label for="audioBackendBle" data-audio-backend-label>Audio set:</label>
           <select id="audioBackendBle"><option value="omnivoice" selected>OmniVoice</option><option value="chatterbox">Chatterbox</option></select>
           <select id="audioFileSelect" aria-label="Audio language and voice"></select>
+                <details data-tones hidden><summary></summary><p class="hint"></p><div></div><output aria-live="polite"></output><button type="button"></button></details>
         </div>
         <div style="text-align: center; margin-top: 1em;">
           <button id="uploadAudioBtn" class="uploadBtn">Connect & Upload</button>
@@ -577,7 +579,10 @@
       <div class="uploadBox" id="otaIntsBox">
         <h2 id="intentsTitle">Upload intentions via Bluetooth</h2>
         <div style="text-align: center; margin-top: 1em;">
-	          <details class="intentions-disclosure">
+	          <p class="hint intention-note"><span data-copy="intentionInfo"></span>
+                  <a data-copy="intentionCreate" href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" target="_blank" rel="noopener"></a>
+                </p>
+                <details class="intentions-disclosure">
                     <summary><span id="intentionsFileSelectSummary" aria-live="polite"></span></summary>
                     <div id="intentionsFileSelect" class="intentions-picker" role="group" aria-labelledby="intentsTitle" aria-describedby="intentionsFileSelectSummary"></div>
                   </details>
@@ -621,6 +626,7 @@
               <button type="button" data-model="esp32-s3-touch-amoled-1-8-portrait" data-copy="upright"></button>
               <button type="button" data-model="esp32-s3-touch-amoled-1-8-landscape" data-copy="sideways"></button>
             </div>
+            <p data-copy="halfTurn"></p>
             <details id="otherModels">
               <summary data-copy="otherModel"></summary>
               <p data-copy="testModel"></p>
@@ -643,6 +649,7 @@
                   <option value="esp32-c3-01">SmartRosary ESP32-C3</option>
                   <option value="esp32-s3-touch-amoled-1-75">ESP32-S3 Touch AMOLED 1.75</option>
                 </select>
+                <p class="hint" data-copy="halfTurn"></p>
                 <p id="roundHint" class="hint" hidden data-copy="testModel"></p>
               </td>
             </tr>
@@ -681,7 +688,10 @@
             <tr>
               <td><span id="intentionsLabel">Intentions:</span></td>
               <td>
-	                <details class="intentions-disclosure">
+	                <p class="hint intention-note"><span data-copy="intentionInfo"></span>
+                  <a data-copy="intentionCreate" href="https://drlechk.github.io/smartrosary-dashboard/#intentionsEditorTitle" target="_blank" rel="noopener"></a>
+                </p>
+                <details class="intentions-disclosure">
                     <summary><span id="intentionsSummary" aria-live="polite"></span></summary>
                     <div id="intentions" class="intentions-picker" role="group" aria-labelledby="intentionsLabel" aria-describedby="intentionsSummary"></div>
                   </details>
@@ -696,6 +706,7 @@
               <td><label for="audioLanguage" id="audioLanguageLabel">Audio language:</label></td>
               <td>
                 <select id="audioLanguage"></select>
+                <details data-tones hidden><summary></summary><p class="hint"></p><div></div><output aria-live="polite"></output><button type="button"></button></details>
                 <div id="voiceSamples" hidden>
                   <label for="sampleClip" data-copy="previewSample"></label>
                   <select id="sampleClip">
@@ -717,6 +728,7 @@
             <tr>
               <td><label for="wallpaperUsb" data-wp="wallpaperPackage">Wallpaper package</label></td>
               <td>
+                <p class="hint preset-intro" data-copy="guideWalls"></p>
                 <select id="wallpaperUsb" autocomplete="off">
                 <option value="painted" data-wp="paintedPackage">Painted (default)</option>
                 <option value="graphic" data-wp="graphicPackage">Graphic</option>
@@ -785,15 +797,16 @@
       </dialog>
 
       <!-- Changelog -->
-      <div class="uploadBox" id="changelogBox">
-        <h2 id="changelogTitle">Firmware changelog</h2>
+      <details class="uploadBox" id="changelogBox">
+        <summary id="changelogTitle">Firmware changelog</summary>
+        <p><a href="firmware/SmartRosary-v1.82-OTA.zip" download>Firmware 1.82 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
         </div>
         <p class="changelog-meta" id="changelogMeta"></p>
         <ul class="changelog-list" id="changelogList"></ul>
-      </div>
+      </details>
 
         </div>
 	      <div id="log" style="display:none;"></div>
@@ -1227,6 +1240,7 @@
 
       function updateAudioVersionHint() {
         const item = selectedAudioItem();
+        window.soundPicker?.render(audioManifest,item,currentLang,t);
         const hints = [
           document.getElementById('audioVersionHint'),
           document.getElementById('audioUsbVersionHint'),
@@ -1299,9 +1313,7 @@
             summary.textContent = !intentionsCatalog
               ? t(intentionsCatalogFailed ? 'intentionsCatalogError' : 'intentionsCatalogLoading')
               : bundle ? t('intentionsSelected').replace('{count}', bundle.model.numIntentions)
-                : id === 'intentions' && document.querySelector('main[data-new-device]')
-                  ? t('guideIntentions')
-                  : t(id === 'intentions' ? 'intentionsOptional' : 'intentionsChoose');
+                : t(id === 'intentions' ? 'intentionPresets' : 'intentionsChoose');
           } catch (error) {
             summary.textContent = t(error.message) || t('errorIntentionsFailed');
           }
@@ -1537,8 +1549,10 @@
               return;
             }
             if (audio && target.audioOffset !== null) {
+              const path = window.soundPicker ? window.soundPicker.path(audio) : audio.path;
+              if (!path) return;
               rawParts.push({
-                path: audio.path,
+                path,
                 offset: target.audioOffset
               });
             }
@@ -2058,7 +2072,12 @@
           alert(msg);
           return;
         }
-        const resp=await fetch(audio.path);
+        const path = window.soundPicker ? window.soundPicker.path(audio) : audio.path;
+        if (!path) {
+          window.GlobalUI?.error(t('errorAudioMissing'));
+          return;
+        }
+        const resp=await fetch(path);
         if(!resp.ok){
           const msg = t('errorAudioMissing');
           if (window.GlobalUI) GlobalUI.error(msg);
@@ -2175,6 +2194,6 @@
     </script>
     <script src="design/gallery.js"></script>
     <script src="wallpaper-fs.js"></script>
-    <script src="wallpaper-packages.js"></script>
+    <script src="wallpaper-packages.js?setup=4"></script>
   </body>
 </html>

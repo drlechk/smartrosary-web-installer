@@ -132,6 +132,19 @@ encoding as device packages. Matching source files are packaged unchanged;
 older or custom inputs are normalized in temporary copies. Keep package
 versions aligned with that repository's `audio-package.json`.
 
+### Sound selection
+
+The USB and Bluetooth audio panels share a selection. The manifest supplies
+localized names, default IDs 0/1/2, SHA-256 digests and each voice’s free
+LittleFS block budget after reserving two blocks. For custom selections the
+browser modifies a private copy of the selected voice image, checks the
+available space and replaces only the tone files. The transferred image
+replaces the full audio partition, including previous custom selections.
+Firmware-only updates preserve the audio image. The partition table is unchanged.
+
+On phones, choosing New device directs the user to a computer and USB data
+cable. Back returns to the device choice. The firmware changelog starts closed.
+
 ## Build from content submodules
 
 The installer pins three independent repositories under `sources/`:
@@ -225,3 +238,21 @@ The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlef
 After connecting to the ESP bootloader and before downloading the selected parts, the installer checks for erased flash or a known Waveshare 1.8 V2 demo. It checks the partition table, bootloader and all eight MiB of the factory app against the [manufacturer images](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/firmware). A demo identifies software, not ownership or previous usage. A blank device must read as erased throughout the model's expected flash range. A matching device switches to full installation with erase, subject to a separate confirmation that all data will be lost. Cancelling stops the operation without writing. Unknown layouts never trigger automatic erase. For other factory versions choose a full installation manually.
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
+
+### Firmware 1.82 and guided setup
+
+The same four USB profiles and partition offsets apply. The fifth, classic
+ESP32 binary is included in the OTA archive only. In Auto mode a rectangular
+device can rotate by 180 degrees within the installed layout. Switching
+between portrait and landscape requires the other firmware.
+
+The display language covers menus, prayer names and mysteries. The spoken
+language is independent. Spiritual adoption is optional in all eight device
+languages. Leaving the list empty adds no intention data. Full erase still
+removes all previous data. A plus sign opens the gallery for a free slot.
+The default AMOLED selection occupies nine of ten slots and the C3 uses five.
+
+Listen to each sound theme before installation. The standard audio package
+contains Chapel bell, Olive wood and Evening light. Additional themes are
+limited by the selected voice and remaining space. To add sounds after an
+OTA update, install audio separately via USB or Bluetooth.

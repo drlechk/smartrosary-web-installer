@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.82",
+    "releaseCommit": "95ec309",
+    "changes": [
+      {
+        "hash": "95ec309",
+        "text": "On AMOLED devices, install a voice with sound themes and choose the active theme in the dashboard. Interrupted Bluetooth firmware updates are reported on restart."
+      }
+    ]
+  },
+  {
     "version": "v1.81",
     "releaseCommit": "775ff6d",
     "changes": [

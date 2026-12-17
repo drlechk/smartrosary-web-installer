@@ -61,12 +61,17 @@ export function setupWizard(main:HTMLElement) {
     add('usbLanguage',selected('language'));
     const intentions = [...get('intentions').querySelectorAll('input:checked')];
     add('usbIntentions',intentions.map(input=>input.parentElement?.textContent).join(', ') || '—');
-    if (hasAudio()) add('usbAudio',selected('audioLanguage') || t('usbNeedAudio'));
+    if (hasAudio()) {
+      add('usbAudio',selected('audioLanguage') || t('usbNeedAudio'));
+      const tones = get('usbBox').querySelectorAll('[data-tones] input:checked + span');
+      if (tones.length) add('tonesLabel', [...tones].map(name=>name.textContent).join(', '));
+    }
     add('usbPictures',selected('wallpaperUsb'));
   }
 
   function render() {
     get('roundHint').hidden = !round();
+    for (const note of main.querySelectorAll<HTMLElement>('[data-copy="halfTurn"]')) note.hidden = round();
     choices.hidden = page !== 'choice';
     const guided = !!page && page !== 'choice';
     get('setupHeader').hidden = !guided;
@@ -99,7 +104,8 @@ export function setupWizard(main:HTMLElement) {
     }
     if (page === 'review') review();
     next.hidden = page === 'review';
-    next.disabled = page === 'audio' && !selectedAudioItem('audioLanguage');
+    next.disabled = page === 'audio' && (!selectedAudioItem('audioLanguage') ||
+      get('usbBox').querySelector('[data-tones]')?.getAttribute('aria-busy') === 'true');
     if (page === 'intentions') {
       try { selectedIntentionsBundle('intentions'); }
       catch { next.disabled = true; } // The picker already displays the localized capacity error.
@@ -116,7 +122,8 @@ export function setupWizard(main:HTMLElement) {
         if (!result && page === 'audio') get('audioUsbVersionHint').textContent = t('usbNeedAudio');
       });
     }
-    if (page === 'intentions') get('intentions').closest('details')!.open = true;
+    if (page === 'audio') get('usbBox').querySelector<HTMLDetailsElement>('details[data-tones]')!.open = true;
+    if (page !== 'audio') get('usbBox').querySelector<HTMLAudioElement>('[data-tones] audio')?.pause();
     render();
     const target = page === 'choice' ? get('routeTitle') : page ? title : model;
     target.focus({preventScroll:true});

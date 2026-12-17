@@ -44,3 +44,16 @@ int append(unsigned len){
     return count==(int)len?rc:-1;
 }
 unsigned char *finish(void){return lfs_unmount(&fs)==0 ? image : NULL;}
+
+// Edit a private copy of the selected voice image. Never format that image.
+unsigned char *audio_image(void) { return image; }
+int mount_audio(void) {
+    size=0x134000;
+    config.block_count=size/SECTOR;
+    return lfs_mount(&fs,&config);
+}
+int remove_file(void) { return lfs_remove(&fs,path); }
+int remaining(void) {
+    lfs_ssize_t used=lfs_fs_size(&fs);
+    return used < 0 ? -1 : (int)config.block_count-used;
+}

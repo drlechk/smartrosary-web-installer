@@ -138,7 +138,10 @@
   async function preview() {
     const [w,h]=sizes[hardware.value];
     const shape=w===h?'round':w>h?'landscape':'portrait';
-    document.querySelector('.usb-device').dataset.shape=shape;
+    const device = document.querySelector('.usb-device');
+    device.dataset.shape=shape;
+    device.toggleAttribute('data-amoled-round', w === 466);
+    byId('usbBox').querySelector('.preset-intro').hidden = usb.value === 'custom';
     const img=document.querySelector('.usb-case img');
     const variant=usb.value==='graphic'?'-graphic':'';
     img.src='design/rosary-usb'+(shape==='portrait'?'':'-'+shape)+variant+'.webp';
@@ -151,6 +154,19 @@
     try {
       const buttons = await job;
       if (strip.job !== job) return;
+      const capacity = w === 240 ? 5 : 10;
+      while (buttons.length < capacity) {
+        const slot = document.createElement('button');
+        slot.type = 'button';
+        slot.className = 'wallpaper-thumb empty-slot';
+        slot.style.aspectRatio = w + '/' + h;
+        slot.style.borderRadius = w === h ? '50%' : '15%';
+        slot.textContent = '+';
+        slot.title = t('slotAdd');
+        slot.setAttribute('aria-label', slot.title + ' (' + (buttons.length+1) + '/' + capacity + ')');
+        slot.onclick = () => launch.click();
+        buttons.push(slot);
+      }
       strip.replaceChildren(...buttons);
     } catch {
       if (strip.job !== job) return;

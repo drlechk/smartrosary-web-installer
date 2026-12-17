@@ -449,7 +449,7 @@ footer:has(.sr-project-links) {flex-wrap:wrap;gap:6px 18px;align-items:center}
 main[data-setup] :is(#installation,#usbTitle,#changelogBox,.sr-tabs button[aria-pressed],#usbBox .footer),
 main[data-setup=choice] .action-grid,main[data-setup]:not([data-setup=review]) .sr-messages,
 main[data-setup]:not([data-setup=review]) :is(#flashAction,.usb-port-help),
-main[data-setup]:not([data-setup=hardware]) .usb-visual,
+main[data-setup]:not([data-setup=hardware],[data-setup=review]) .usb-visual,
 main[data-setup=computer] #usbBox .controls-container,
 main[data-setup=hardware] #usbBox :is(table,figcaption),
 main[data-setup] #usbBox .controls-table tr:not(.setup-current),
@@ -494,3 +494,31 @@ html[data-site] #otherModels summary {color:var(--sr-blue);cursor:pointer;width:
   #setupReview {grid-template-columns:1fr;gap:3px}
   #setupReview dd {margin-bottom:8px}
 }
+
+#changelogTitle,details[data-tones] summary {cursor:pointer;font-weight:650;color:var(--sr-blue)}
+details[data-tones] {margin:.8rem auto; padding:.7rem; border:1px solid var(--sr-line);border-radius:12px;text-align:left;max-width:36rem}
+details[data-tones] div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:.35rem}
+html[data-site] details[data-tones] label {display:flex;align-items:center;width:auto;gap:.45rem;min-height:32px;font-size:.88rem;cursor:pointer;overflow-wrap:anywhere}
+details[data-tones] input {width:1rem;flex:none;margin:0;accent-color:var(--sr-blue)}
+details[data-tones] label:has(:disabled:not(:checked)) {opacity:.55;cursor:default}
+details[data-tones] output {display:block;margin:.6rem 0;font-size:.87rem}
+details[data-tones] button {background:var(--sr-soft);color:var(--sr-blue);font:inherit;border:1px solid var(--sr-line);border-radius:10px;padding:.4rem .8rem;cursor:pointer}
+
+main[data-setup=wallpaper] .preset-intro {display:none}
+#usbBox .intention-note, #usbBox .preset-intro {margin:0 0 .75rem;line-height:1.55}
+html[data-site] #previewUsb .empty-slot {
+  box-sizing:border-box; border:2px dashed var(--sr-muted); color:var(--sr-blue);
+  background:var(--sr-soft); font:400 clamp(18px,3vw,34px)/1 system-ui;cursor:pointer
+}
+html[data-site] #previewUsb .empty-slot:hover {border-color:var(--sr-blue)}
+main[data-setup=review] #usbBox .controls-container {display:flex;flex-direction:column;align-items:stretch}
+main[data-setup=review] #usbBox .usb-visual {order:-1;width:100%;margin:0 auto 12px}
+main[data-setup=review] #usbBox :is(.controls-table,tbody,tr.setup-current,td) {
+  display:block;width:100%;max-width:none;box-sizing:border-box;padding-inline:0;text-align:left
+}
+main[data-setup=review] #usbBox tr.setup-current td:first-child {display:none}
+main[data-setup=review] #usbEraseWarning {width:100%;max-width:none;box-sizing:border-box}
+details[data-tones] div {grid-template-columns:repeat(auto-fit,minmax(min(204px,100%),1fr));gap:.35rem 1rem}
+details[data-tones] section {display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
+details[data-tones] section button {min-width:36px;height:36px;padding:0;cursor:pointer}
+details[data-tones] section button[data-playing] {background:var(--sr-blue);color:var(--sr-card)}

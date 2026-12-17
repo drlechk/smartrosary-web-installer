@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.81";
+window.SMARTROSARY_VERSION = "v1.82";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Display and wallpaper brightness now sync even in compact Bluetooth replies. Both start at 50% on new rectangular rosaries. Saved settings are preserved.",
-  "de": "Display- und Hintergrundhelligkeit werden auch bei kurzen Bluetooth-Antworten übertragen. Bei neuen rechteckigen Rosenkränzen starten beide bei 50 %. Gespeicherte Werte bleiben erhalten.",
-  "pl": "Jasność ekranu i tapety jest przesyłana także w skróconych odpowiedziach Bluetooth. W nowych prostokątnych różańcach obie wartości wynoszą 50%. Zapisane ustawienia zostają zachowane.",
-  "fr": "Les réponses Bluetooth courtes transmettent la luminosité de l’écran et du fond. Les deux sont réglées à 50 % sur les nouveaux chapelets rectangulaires. Les réglages enregistrés sont conservés.",
-  "es": "Las respuestas Bluetooth breves incluyen el brillo de la pantalla y del fondo. Ambos empiezan al 50 % en los rosarios rectangulares nuevos. Se conservan los ajustes guardados.",
-  "pt": "As respostas Bluetooth curtas incluem o brilho do ecrã e do fundo. Nos novos rosários retangulares, ambos começam nos 50 %. Os valores guardados mantêm-se.",
-  "it": "Le risposte Bluetooth brevi includono la luminosità dello schermo e dello sfondo. Nei nuovi rosari rettangolari entrambe partono dal 50%. Le impostazioni salvate restano invariate.",
-  "la": "Etiam responsa brevia per Bluetooth claritatem veli et imaginis indicant. In novis rosariis rectangulis utraque est 50 %. Optiones servatae manent."
+  "de": "Wähle auf AMOLED-Geräten im Installer eine Stimme mit Klangthemen und anschließend das aktive Thema im Dashboard. Nach einem abgebrochenen Bluetooth-Update erscheint beim Neustart ein Hinweis.",
+  "en": "On AMOLED devices, install a voice with sound themes and choose the active theme in the dashboard. Interrupted Bluetooth firmware updates are reported on restart.",
+  "pl": "W modelach AMOLED zainstaluj głos z motywami dźwiękowymi i wybierz aktywny motyw w panelu. Po przerwanej aktualizacji przez Bluetooth przy ponownym uruchomieniu pojawi się komunikat.",
+  "fr": "Sur AMOLED, installez une voix avec des thèmes sonores et choisissez le thème actif dans le tableau de bord. Le redémarrage signale toute mise à jour Bluetooth interrompue.",
+  "es": "En AMOLED, instala una voz con temas de sonido y selecciona el tema activo en el panel. Si se interrumpe la actualización por Bluetooth, verás un aviso al reiniciar.",
+  "it": "Su AMOLED installa una voce con temi sonori e scegli il tema attivo nel pannello. Al riavvio compare un avviso se l’aggiornamento Bluetooth è stato interrotto.",
+  "pt": "Nos modelos AMOLED instala uma voz com temas sonoros e escolhe o tema ativo no painel. Ao reiniciar, surge um aviso se a atualização por Bluetooth foi interrompida."
 };
