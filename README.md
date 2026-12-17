@@ -67,10 +67,13 @@ The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the bool
 
 ## Intentions selection
 
-Both USB and Bluetooth offer checkboxes for multiple packages and single
-intentions. Choose a language to see the matching intentions directly beside it on desktop or below it on a narrow screen. Changing the language clears any checked intentions. The list comes from the [published catalog](https://drlechk.github.io/smartrosary-intentions/intentions-data.json).
-Changing the language clears prior selections in that picker. Both transfers
-encode the selected catalog entries locally. The pinned submodule provides
+Choose a language to see the matching intentions from the
+[published catalog](https://drlechk.github.io/smartrosary-intentions/intentions-data.json).
+They appear beside the language selector on desktop and below it on narrow
+screens. You can select multiple packages and individual intentions. Changing
+the language clears this selection.
+
+Both USB and Bluetooth encode the selected entries locally. The pinned submodule provides
 the local fallback and standalone binary downloads. Retry appears if both sources fail.
 USB can still install firmware without optional intentions.
 
