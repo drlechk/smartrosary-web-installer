@@ -240,7 +240,9 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
-### Firmware 1.82 and guided setup
+### Firmware 1.83 and guided setup
+
+The startup landscape, Marian mark, wordmark and running version are built into each firmware. The horizontal layout leaves space above the cross. Compatible clients can request on-device confirmation of a completed restore. A firmware-only update leaves installed pictures and audio untouched.
 
 The same four USB profiles and partition offsets apply. The fifth, classic
 ESP32 binary is included in the OTA archive only. In Auto mode a rectangular

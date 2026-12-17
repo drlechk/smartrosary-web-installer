@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.83",
+    "releaseCommit": "121403f",
+    "changes": [
+      {
+        "hash": "121403f",
+        "text": "The new start screen shows a landscape, the Marian logo and the firmware version. In landscape mode, prayer text stays above the cross. Compatible apps can request confirmation on the device after a backup restore."
+      }
+    ]
+  },
+  {
     "version": "v1.82",
     "releaseCommit": "95ec309",
     "changes": [

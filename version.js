@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.82";
+window.SMARTROSARY_VERSION = "v1.83";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Wähle auf AMOLED-Geräten im Installer eine Stimme mit Klangthemen und anschließend das aktive Thema im Dashboard. Nach einem abgebrochenen Bluetooth-Update erscheint beim Neustart ein Hinweis.",
-  "en": "On AMOLED devices, install a voice with sound themes and choose the active theme in the dashboard. Interrupted Bluetooth firmware updates are reported on restart.",
-  "pl": "W modelach AMOLED zainstaluj głos z motywami dźwiękowymi i wybierz aktywny motyw w panelu. Po przerwanej aktualizacji przez Bluetooth przy ponownym uruchomieniu pojawi się komunikat.",
-  "fr": "Sur AMOLED, installez une voix avec des thèmes sonores et choisissez le thème actif dans le tableau de bord. Le redémarrage signale toute mise à jour Bluetooth interrompue.",
-  "es": "En AMOLED, instala una voz con temas de sonido y selecciona el tema activo en el panel. Si se interrumpe la actualización por Bluetooth, verás un aviso al reiniciar.",
-  "it": "Su AMOLED installa una voce con temi sonori e scegli il tema attivo nel pannello. Al riavvio compare un avviso se l’aggiornamento Bluetooth è stato interrotto.",
-  "pt": "Nos modelos AMOLED instala uma voz com temas sonoros e escolhe o tema ativo no painel. Ao reiniciar, surge um aviso se a atualização por Bluetooth foi interrompida."
+  "de": "Das neue Startbild zeigt die Landschaft, das Marien-Logo und die Firmware-Version. Im Querformat bleibt das Kreuz unter dem Gebetstext frei. Kompatible Apps können nach der Wiederherstellung eine Bestätigung am Gerät anzeigen.",
+  "en": "The new start screen shows a landscape, the Marian logo and the firmware version. In landscape mode, prayer text stays above the cross. Compatible apps can request confirmation on the device after a backup restore.",
+  "pl": "Na nowym ekranie startowym widać krajobraz, znak Maryi i wersję oprogramowania. W układzie poziomym tekst modlitwy nie zasłania krzyża. Zgodne aplikacje mogą wyświetlić na urządzeniu potwierdzenie przywrócenia kopii.",
+  "fr": "Le nouvel écran de démarrage affiche un paysage, le monogramme de Marie et la version du micrologiciel. En mode paysage, le texte reste au-dessus de la croix. Les applications compatibles peuvent demander une confirmation sur le chapelet après la restauration.",
+  "es": "La nueva pantalla de inicio muestra un paisaje, el símbolo de María y la versión del firmware. En horizontal, el texto queda por encima de la cruz. Las aplicaciones compatibles pueden mostrar una confirmación en el rosario tras restaurar una copia.",
+  "it": "La nuova schermata di avvio mostra un paesaggio, il simbolo di Maria e la versione del firmware. In orizzontale il testo resta sopra la croce. Le app compatibili possono mostrare sul rosario la conferma del ripristino.",
+  "pt": "O novo ecrã de arranque mostra uma paisagem, o símbolo de Maria e a versão do firmware. Na horizontal, o texto fica acima da cruz. As aplicações compatíveis podem mostrar no rosário a confirmação do restauro."
 };
