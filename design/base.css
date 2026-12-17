@@ -522,3 +522,5 @@ details[data-tones] div {grid-template-columns:repeat(auto-fit,minmax(min(204px,
 details[data-tones] section {display:flex;justify-content:space-between;align-items:center;gap:6px;min-width:0}
 details[data-tones] section button {min-width:36px;height:36px;padding:0;cursor:pointer}
 details[data-tones] section button[data-playing] {background:var(--sr-blue);color:var(--sr-card)}
+
+.intention-note .adoption-app {display:block;margin:.55em 0}

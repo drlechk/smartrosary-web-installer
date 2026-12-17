@@ -56,7 +56,10 @@ function installationTabs() {
       main.setAttribute('data-choosing', '');
       main.removeAttribute('data-new-device');
       usbOnly = false;
-      if (location.hash) history.replaceState(history.state, '', location.pathname + location.search);
+      const url = new URL(location.href);
+      url.searchParams.delete('setup');
+      url.hash = '';
+      history.replaceState(history.state, '', url);
       // A new choice must never inherit consent to erase the device.
       scope.value = 'partial';
       scope.dispatchEvent(new Event('change'));
@@ -86,6 +89,10 @@ function installationTabs() {
           : bluetooth ? buttons.get('Bluetooth') : document.getElementById('firmwareHardware');
         focus?.focus({preventScroll:true});
       });
+    }
+    // Use the ordinary choice so all transport and erase safeguards stay in force.
+    if (new URLSearchParams(location.search).get('setup') === 'existing') {
+      main.querySelector<HTMLButtonElement>('[data-install="partial"]')?.click();
     }
   }
   // The fragment can already be set after switching back to the USB tab.

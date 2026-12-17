@@ -584,7 +584,10 @@
         main.setAttribute("data-choosing", "");
         main.removeAttribute("data-new-device");
         usbOnly = false;
-        if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        const url = new URL(location.href);
+        url.searchParams.delete("setup");
+        url.hash = "";
+        history.replaceState(history.state, "", url);
         scope.value = "partial";
         scope.dispatchEvent(new Event("change"));
         main.querySelector('[data-install="' + previous + '"]')?.focus({ preventScroll: true });
@@ -614,6 +617,9 @@
           const focus = location.hash === "#installation" ? document.querySelector("#installation summary") : bluetooth ? buttons.get("Bluetooth") : document.getElementById("firmwareHardware");
           focus?.focus({ preventScroll: true });
         });
+      }
+      if (new URLSearchParams(location.search).get("setup") === "existing") {
+        main.querySelector('[data-install="partial"]')?.click();
       }
     }
     document.getElementById("installation")?.addEventListener("click", (event) => {
