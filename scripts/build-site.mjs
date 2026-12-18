@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
+import { models, buildPreferences, checkLayout } from '../factory-defaults.js';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
@@ -96,6 +97,16 @@ try {
   for (const name of ['intentions-nvs.js', 'intentions-catalog.js']) {
     vm.runInContext(fs.readFileSync(path.join(root, name), 'utf8'), intentionsContext);
   }
+  const defaults = readJson(path.join(root, 'factory-defaults.json'));
+  for (const id of models) {
+    const image = buildPreferences(defaults, id, intentionsContext.SmartRosaryNvsBuilder);
+    assert.equal(image.length, 0x5000);
+    if (id === 'esp32-01') continue; // OTA only
+    const dir = id === 'esp32-c3-01' ? '' : id === 'esp32-s3-touch-amoled-1-75' ? 's3' :
+      id.replace('esp32-s3-touch-', 's3-');
+    checkLayout(id, fs.readFileSync(path.join(site, 'firmware', dir, 'partitions.bin'), 'latin1'));
+  }
+  writeJson(path.join(site, 'factory-defaults.json'), defaults);
   intentionsContext.IntentionsCatalog.validateCatalog(catalog);
   fs.mkdirSync(path.join(site, 'intentions'));
   fs.copyFileSync(path.join(intentionsScratch, 'intentions-data.json'), path.join(site, 'intentions/intentions-data.json'));

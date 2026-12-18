@@ -324,6 +324,16 @@
       this.writtenNamespaces.set(name, idx);
       return idx;
     }
+    writeBool(nsIdx, key, value) {
+      const e = this._entryHeaderTemplate();
+      e[0] = nsIdx;
+      e[1] = TYPES.U8; // Arduino Preferences::putBool
+      this._setKey(e, key);
+      e[24] = value ? 1 : 0;
+      this._setHeaderCrc(e);
+      this._ensureSpace(1);
+      this._writeEntryBytes(e);
+    }
     writeI32(nsIdx, key, value) {
       const e = this._entryHeaderTemplate();
       e[0] = nsIdx;
@@ -392,9 +402,12 @@
       this._ensureSpace(1);
       this._writeEntryBytes(idxE);
     }
-    finalize() {
+    finalize({ seal = false } = {}) {
       // ensure we have exactly activePages non-reserved pages
       while (this.pages.length < this.activePages) this._newPage();
+      // Espressif's factory image generator seals the last data page too.
+      // Keep the original open-page format for existing intention packages.
+      if (seal) this.cur.dv.setUint32(0, CONSTS.STATE_FULL, true);
       // add reserved page
       const reserved = new Uint8Array(CONSTS.PAGE_SIZE);
       reserved.fill(0xFF);
@@ -428,5 +441,7 @@
     return b.finalize();
   }
 
+  // Share the NVS v2 page writer with the factory settings generator.
+  global.SmartRosaryNvsBuilder = NvsBuilder;
   global.IntentionsNVS = { parseIntentions, buildIntentionsBin };
 })(window);

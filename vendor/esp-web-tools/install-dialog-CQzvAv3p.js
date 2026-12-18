@@ -857,10 +857,18 @@ if (!o && r.smartrosary_device) {
 }
 n({state:"preparing",message:"Preparing installation...",details:{done:!1}});const c=new URL(i,location.toString()).toString(),h=a.parts.map((async e=>{const t=new URL(e.path,c).toString(),i=await fetch(t);if(!i.ok)throw new Error(`Downlading firmware ${e.path} failed: ${i.status}`);const r=new FileReader,o=await i.blob();return new Promise((e=>{r.addEventListener("load",(()=>e(r.result))),r.readAsBinaryString(o)}))})),p=[];let u=0;for(let e=0;e<h.length;e++)try{const t=await h[e];p.push({data:t,address:a.parts[e].offset}),u+=t.length}catch(e){return n({state:"error",message:e.message,details:{error:"failed_firmware_download",details:e.message}}),await Za(l),void await l.disconnect()}
 // SmartRosary: check the connected board and every selected file before erase/write.
-if (r.smartrosary_partial) {
+if (r.smartrosary_partial || (o && r.smartrosary_device)) {
   try {
-    const { prepareUsbUpdate } = await import("./smartrosary-usb.js");
-    await prepareUsbUpdate(d, p, o);
+    if (r.smartrosary_partial) {
+      const { prepareUsbUpdate } = await import("./smartrosary-usb.js");
+      await prepareUsbUpdate(d, p, o);
+    } else {
+      const { factoryPart } = await import("../../factory-defaults.js");
+      const prefs = await factoryPart(r, o, p);
+      if (!prefs) throw new Error("Unconfirmed factory initialization");
+      p.push(prefs);
+      u += prefs.data.length;
+    }
   } catch (error) {
     console.error(error);
     n({state:"error",message:r.smartrosary_invalid || "USB update check failed. Nothing was written.",details:{error:"write_failed",details:error}});

@@ -65,6 +65,37 @@ Only **New device** preselects full erase and displays the data loss warning. Yo
 
 The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the boolean `smartrosary_erase` in the generated manifest for the non-Improv USB flow. Keep `new_install_prompt_erase` true as a fallback for upstream clients. Setting that flag to false can trigger automatic erase. When updating ESP Web Tools, verify both choices and cancellation before publishing.
 
+## Factory settings for USB installations
+
+Edit [factory-defaults.json](factory-defaults.json) to set initial device preferences.
+The installer reads this file before a confirmed full erase and builds a 20 KiB
+NVS v2 image in the browser. Review the JSON change and run `npm run build && npm test`.
+Publish the installer to apply it to future installations. Firmware 1.84 already
+reads these preferences. No firmware, language or partition-table rebuild is needed.
+
+Settings are merged in this order, with later values taking precedence.
+
+1. `common` applies to every model.
+2. `amoled` applies to all S3 devices.
+3. `rectangular` applies to both S3 1.8 layouts.
+4. `models[hardwareId]` overrides any supported setting for that model.
+
+For example, set `"afeed-vol": 20` in `amoled` for 20% feedback volume, or
+`"usb-off": false` under `models.esp32-s3-touch-amoled-1-8-portrait` to stay
+on after unplugging just that model. Remove a key from all applicable levels
+to use the compiled firmware fallback. The validation rules and supported
+keys are in [factory-defaults.js](factory-defaults.js). Missing or invalid
+profile files and layout mismatches abort preparation before erasing.
+
+A partial update, a full installation without erase and Bluetooth updates
+leave `nvsprefs` alone. This partition also holds statistics and prayer progress.
+Never use a factory image as a settings update on a used device.
+
+To export a profile offline, run
+`node scripts/export-preferences.mjs esp32-01 /tmp/nvsprefs-esp32-01.bin`.
+This optional tool creates a new file without flashing. The legacy ESP32-01
+has no USB installer entry. The four public USB targets use the browser flow.
+
 ## Intentions selection
 
 Use Back and Next at the top edges of guided setup. Each + in the gallery tray represents one unused slot on the selected model.
