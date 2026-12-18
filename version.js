@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v1.83";
+window.SMARTROSARY_VERSION = "v1.84";
 window.SMARTROSARY_LANG_VERSION = "v1.47";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Das neue Startbild zeigt die Landschaft, das Marien-Logo und die Firmware-Version. Im Querformat bleibt das Kreuz unter dem Gebetstext frei. Kompatible Apps können nach der Wiederherstellung eine Bestätigung am Gerät anzeigen.",
-  "en": "The new start screen shows a landscape, the Marian logo and the firmware version. In landscape mode, prayer text stays above the cross. Compatible apps can request confirmation on the device after a backup restore.",
-  "pl": "Na nowym ekranie startowym widać krajobraz, znak Maryi i wersję oprogramowania. W układzie poziomym tekst modlitwy nie zasłania krzyża. Zgodne aplikacje mogą wyświetlić na urządzeniu potwierdzenie przywrócenia kopii.",
-  "fr": "Le nouvel écran de démarrage affiche un paysage, le monogramme de Marie et la version du micrologiciel. En mode paysage, le texte reste au-dessus de la croix. Les applications compatibles peuvent demander une confirmation sur le chapelet après la restauration.",
-  "es": "La nueva pantalla de inicio muestra un paisaje, el símbolo de María y la versión del firmware. En horizontal, el texto queda por encima de la cruz. Las aplicaciones compatibles pueden mostrar una confirmación en el rosario tras restaurar una copia.",
-  "it": "La nuova schermata di avvio mostra un paesaggio, il simbolo di Maria e la versione del firmware. In orizzontale il testo resta sopra la croce. Le app compatibili possono mostrare sul rosario la conferma del ripristino.",
-  "pt": "O novo ecrã de arranque mostra uma paisagem, o símbolo de Maria e a versão do firmware. Na horizontal, o texto fica acima da cruz. As aplicações compatíveis podem mostrar no rosário a confirmação do restauro."
+  "de": "„Anliegen (Auto)“ wählt das Gebetsanliegen nach Zeitplan. Bei beiden rechteckigen AMOLED-Modellen kannst du im Dashboard einstellen, ob der Rosenkranz beim Abziehen des USB-Kabels ausgeht. Die Akkuabschaltung wurde angepasst.",
+  "en": "Intention (Auto) selects a prayer intention from your schedule. On both rectangular AMOLED models, choose in the dashboard whether disconnecting USB powers off the rosary. Battery-only shutdown has been adjusted.",
+  "pl": "„Intencja (Auto)” wybiera intencję zgodnie z harmonogramem. W obu prostokątnych modelach AMOLED możesz ustawić w panelu, czy różaniec ma się wyłączyć po odłączeniu kabla USB. Zmieniono sposób wyłączania przy zasilaniu z akumulatora.",
+  "fr": "« Intention (Auto) » choisit une intention selon le calendrier. Pour les deux modèles AMOLED rectangulaires, le tableau de bord permet de choisir si le rosaire s’éteint au débranchement du câble USB. L’arrêt sur batterie a été ajusté.",
+  "it": "«Intenzione (Auto)» sceglie l’intenzione secondo il calendario. Per entrambi i modelli AMOLED rettangolari puoi scegliere nel pannello se spegnere il rosario quando scolleghi il cavo USB. È stato aggiornato lo spegnimento a batteria.",
+  "es": "«Intención (Auto)» elige la intención según el calendario. En ambos modelos AMOLED rectangulares puedes elegir en el panel si el rosario se apaga al desconectar el cable USB. Se ha ajustado el apagado con batería.",
+  "pt": "«Intenção (Auto)» escolhe a intenção de acordo com o calendário. Nos dois modelos AMOLED retangulares, podes escolher no painel se o rosário se desliga ao retirar o cabo USB. O desligamento com bateria foi ajustado."
 };

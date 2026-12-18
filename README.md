@@ -67,6 +67,8 @@ The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the bool
 
 ## Intentions selection
 
+Use Back and Next at the top edges of guided setup. Each + in the gallery tray represents one unused slot on the selected model.
+
 In guided USB setup, choose the device language, sound themes, spoken
 language and voice, then wallpapers. Optional intentions are the last choice
 before the summary. The C3 skips both audio steps.
@@ -246,6 +248,10 @@ The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlef
 After connecting to the ESP bootloader and before downloading the selected parts, the installer checks for erased flash or a known Waveshare 1.8 V2 demo. It checks the partition table, bootloader and all eight MiB of the factory app against the [manufacturer images](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/firmware). A demo identifies software, not ownership or previous usage. A blank device must read as erased throughout the model's expected flash range. A matching device switches to full installation with erase, subject to a separate confirmation that all data will be lost. Cancelling stops the operation without writing. Unknown layouts never trigger automatic erase. For other factory versions choose a full installation manually.
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
+
+### Firmware 1.84
+
+Choose Intention (Auto) to use the scheduled prayer. On rectangular AMOLED devices the dashboard offers a USB disconnect power-off setting, enabled by default. The battery-only shutdown configuration has also changed. Use a firmware-only update to preserve your settings, audio and wallpapers.
 
 ### Firmware 1.83 and guided setup
 

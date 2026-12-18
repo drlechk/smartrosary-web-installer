@@ -187,7 +187,7 @@
       render();
       const target = page === "choice" ? get("routeTitle") : page ? title : model;
       target.focus({ preventScroll: true });
-      (page === "choice" ? choices : get("usbBox")).scrollIntoView({ block: "start" });
+      (page === "choice" ? choices : get("usbBox")).scrollIntoView({ block: "start", behavior: "instant" });
     }
     function translate() {
       for (const el of main.querySelectorAll("[data-copy]")) el.textContent = t(el.dataset.copy);

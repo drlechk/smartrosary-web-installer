@@ -150,7 +150,7 @@
       const ids=defaultsFor(width).filter(id=>available.has(id));
       const initial=(usb.value==='custom' ? previousIds
         : ids.map(id=>id+(usb.value==='graphic'?'-graphic':''))).filter(id=>available.has(id));
-      wallpaperGallery.show({items,categories,round:width===height,initial,defaults:ids,
+      wallpaperGallery.show({items,categories,round:width===height,slotAdd:t('slotAdd'),initial,defaults:ids,
         limit:width===240?5:10,apply:chosen=>buildSelection(model,chosen),error:t('wallpaperPackFailed')});
     }catch{if(model===hardware.value)alert(t('wallpaperGalleryFailed'))}
     finally{launch.disabled=false}

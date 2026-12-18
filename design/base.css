@@ -464,6 +464,10 @@ main[data-setup=hardware] #usbBox :is(table,figcaption),
 main[data-setup] #usbBox .controls-table tr:not(.setup-current),
 main[data-setup] #usbBox [hidden],#setupRoutes[hidden] {display:none!important}
 main[data-setup]:not([data-setup=choice]) .sr-tabs:has(~ .action-grid #setupActions:not([hidden])) {display:none}
+/* Allow the same scroll target even on the shortest step. */
+main[data-setup] .action-grid:has(#setupActions:not([hidden])) {
+  min-height:calc(100dvh - 88px);align-content:start;
+}
 main[data-setup] #usbBox {width:min(100%,850px);box-sizing:border-box;margin:18px auto;scroll-margin-top:88px}
 main[data-setup] #usbBox .controls-container {display:block;max-width:680px;margin:18px auto}
 main[data-setup] #usbBox .usb-visual {max-width:320px;margin:10px auto 0}
@@ -474,11 +478,21 @@ main[data-setup=hardware] #usbBox .usb-device {margin-bottom:0}
 #setupHeader p {color:var(--sr-muted);font:500 16px/1.55 Manrope,system-ui,sans-serif;margin:8px auto;text-wrap:pretty}
 #setupHeader #stepTitle,#setupRoutes h2 {text-align:center;font:500 clamp(26px,3vw,34px)/1.2 Georgia,serif;color:var(--sr-ink);margin:14px auto}
 #stepBar {accent-color:var(--sr-blue);width:min(320px,100%);height:9px}
-#setupHeader #stepCount {font-weight:700;font-size:14px;color:var(--sr-blue)}
+#setupActions #stepCount {margin:0;text-align:center;font-weight:700;font-size:14px;color:var(--sr-blue)}
 #setupLaptop {display:block;width:min(254px,90%);margin:12px auto;color:var(--sr-blue)}
 #setupRoutes {scroll-margin-top:100px}
-.model-links,#setupActions {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
-html[data-site] #setupActions {justify-content:space-between;margin:22px auto 0;max-width:660px}
+.model-links {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
+html[data-site] #setupActions:not([hidden]) {
+  display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:12px;
+  margin:0 auto 22px;text-align:center;
+}
+#stepBack {justify-self:start}
+#stepNext {justify-self:end;grid-column:3}
+@media (max-width:680px) {
+  html[data-site] #setupActions:not([hidden]) {grid-template-columns:1fr 1fr}
+  #setupActions div {grid-row:2;grid-column:1/-1}
+  #stepNext {grid-column:2}
+}
 html[data-site] #setupActions button,.model-links button {min-height:44px;font:650 15px Manrope,system-ui,sans-serif;cursor:pointer}
 html[data-site] :is(#stepBack,.model-links button) {
   padding:12px 18px;background:var(--sr-card);border:1px solid var(--sr-line);border-radius:12px;color:var(--sr-ink)

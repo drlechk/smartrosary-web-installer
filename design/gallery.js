@@ -79,7 +79,7 @@ const wallpaperGallery = (() => {
     const lang = source === 'vatican.va' ? 'es' : url.split('/')[3];
     return {url, source, lang};
   }
-  function show({items,categories=[],round,initial=[],defaults=[],limit=1,apply,error}) {
+  function show({items,categories=[],round,initial=[],defaults=[],limit=1,apply,error,slotAdd}) {
     const t=labels(), multi=limit>1;
     const selected=new Set(initial);
     const dialog=document.createElement('dialog');
@@ -219,6 +219,12 @@ const wallpaperGallery = (() => {
         b.title=t[9]+' · '+describe(item).name;
         const thumb=make(b,'img');thumb.crossOrigin='anonymous';thumb.referrerPolicy='no-referrer';thumb.src=item.url;thumb.alt=b.title;
         b.onclick=()=>{selected.delete(id);update()};
+      }
+      if(multi)for(let i=selected.size;i<limit;i++){
+        const free=make(tray,'button','+','wg-free');
+        free.title=slotAdd+' ('+(i+1)+'/'+limit+')';
+        free.setAttribute('aria-label',free.title);
+        free.onclick=()=>cards.find(({card,item})=>!card.hidden&&!selected.has(item.id))?.card.focus();
       }
       submit.disabled=!selected.size || selected.size>limit;
     }

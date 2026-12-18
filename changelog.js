@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v1.84",
+    "releaseCommit": "861bf30",
+    "changes": [
+      {
+        "hash": "861bf30",
+        "text": "Intention (Auto) selects a prayer intention from your schedule. On both rectangular AMOLED models, choose in the dashboard whether disconnecting USB powers off the rosary. Battery-only shutdown has been adjusted."
+      }
+    ]
+  },
+  {
     "version": "v1.83",
     "releaseCommit": "121403f",
     "changes": [

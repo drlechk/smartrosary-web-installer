@@ -130,7 +130,7 @@ export function setupWizard(main:HTMLElement) {
     render();
     const target = page === 'choice' ? get('routeTitle') : page ? title : model;
     target.focus({preventScroll:true});
-    (page === 'choice' ? choices : get('usbBox')).scrollIntoView({block:'start'});
+    (page === 'choice' ? choices : get('usbBox')).scrollIntoView({block:'start',behavior:'instant'});
   }
 
   function translate() {

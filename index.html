@@ -612,8 +612,12 @@
       <!-- USB -->
       <div class="uploadBox" id="usbBox">
 	        <h2 id="usbTitle">Upload firmware via USB</h2>
+        <div id="setupActions" hidden>
+          <button type="button" id="stepBack" data-copy="startBack"></button>
+          <div><p id="stepCount"></p><progress id="stepBar"></progress></div>
+          <button type="button" class="primary" id="stepNext" data-copy="nextStep"></button>
+        </div>
         <div id="setupHeader" hidden>
-          <p id="stepCount"></p><progress id="stepBar"></progress>
           <svg id="setupLaptop" viewBox="0 0 264 132" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
             <rect x="28" y="12" width="158" height="96" rx="8" fill="var(--sr-soft)"/>
             <path d="M10 108h194l-9 10H19zM90 108h34"/>
@@ -778,10 +782,6 @@
             <figcaption id="usbCaption">Connect and flash</figcaption>
           </figure>
 	        </div>
-        <div id="setupActions" hidden>
-          <button type="button" id="stepBack" data-copy="startBack"></button>
-          <button type="button" class="primary" id="stepNext" data-copy="nextStep"></button>
-        </div>
         <p align="center" id="flashAction">
           <esp-web-install-button>
             <button slot="activate" id="usbInstallActivate" aria-describedby="portPick" class="uploadBtn" type="button" disabled>Connect & Upload</button>
@@ -814,7 +814,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v1.83-OTA.zip" download>Firmware 1.83 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v1.84-OTA.zip" download>Firmware 1.84 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>

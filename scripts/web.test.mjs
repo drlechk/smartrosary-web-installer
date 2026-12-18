@@ -187,6 +187,7 @@ test('both setup choices precede USB and Bluetooth in every installer language',
 
 test('guided setup uses the USB targets and translated labels in every locale', () => {
   const page=readFileSync('dist/index.html','utf8');
+  assert.match(page,/id="setupActions"[\s\S]*id="stepBack"[\s\S]*id="stepBar"[\s\S]*id="stepNext"[\s\S]*id="setupHeader"/);
   const models=[...page.matchAll(/data-model="([^"]+)"/g)].map(m=>m[1]);
   const options=page.match(/<select id="firmwareHardware">([\s\S]*?)<\/select>/)[1];
   assert.deepEqual(models,[...options.matchAll(/<option value="([^"]+)"/g)].map(m=>m[1]));
