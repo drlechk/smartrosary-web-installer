@@ -7,9 +7,9 @@ declare function selectedAudioItem(id:string):{path:string}|null;
 
 const headings = {
   computer:['computerTitle','computerText'], hardware:['firmwareHardwareLabel','hardwareHelp'],
-  language:['usbLanguage','guideLanguage'], intentions:['usbIntentions','guideIntentions'],
+  language:['usbLanguage','guideLanguage'],
   tones:['tonesLabel','guideTones'], audio:['audioLanguageLabel','guideVoice'], wallpaper:['usbPictures','guideWalls'],
-  review:['usbFull','guideReview']
+  intentions:['usbIntentions','guideIntentions'], review:['usbFull','guideReview']
 } as const;
 type Step = keyof typeof headings;
 const steps = Object.keys(headings) as Step[];
@@ -59,14 +59,14 @@ export function setupWizard(main:HTMLElement) {
     }
     add('firmwareHardwareLabel',selected(model.id));
     add('usbLanguage',selected('language'));
-    const intentions = [...get('intentions').querySelectorAll('input:checked')];
-    add('usbIntentions',intentions.map(input=>input.parentElement?.textContent).join(', ') || '—');
     if (hasAudio()) {
-      add('usbAudio',selected('audioLanguage') || t('usbNeedAudio'));
       const tones = get('usbBox').querySelectorAll('[data-tones] input:checked + span');
       if (tones.length) add('tonesLabel', [...tones].map(name=>name.textContent).join(', '));
+      add('usbAudio',selected('audioLanguage') || t('usbNeedAudio'));
     }
     add('usbPictures',selected('wallpaperUsb'));
+    const intentions = [...get('intentions').querySelectorAll('input:checked')];
+    add('usbIntentions',intentions.map(input=>input.parentElement?.textContent).join(', ') || '—');
   }
 
   function render() {

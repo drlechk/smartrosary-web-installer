@@ -1,6 +1,6 @@
 import './project-links';
 import { setupWizard } from './setup';
-import { installation } from './installation';
+import { installation, initialTransport } from './installation';
 import './browser-hint';
 import './language-links';
 import { enableTheme } from './theme';
@@ -35,7 +35,11 @@ function installationTabs() {
     document.getElementById('wallpaperUsb')?.focus({preventScroll:true});
   });
   grid.before(nav);
-  select(location.hash.startsWith('#ota') ? 'Bluetooth' : 'USB');
+  function requestedTransport(newDevice:boolean) {
+    const target=document.getElementById(location.hash.slice(1));
+    return initialTransport(newDevice, target?.closest('#usbBox') ? '#usbBox' : location.hash);
+  }
+  select(requestedTransport(false));
   const start = document.querySelector<HTMLElement>('#deviceStart');
   const scope = document.querySelector<HTMLSelectElement>('#usbMode');
   const main = start?.closest('main');
@@ -77,8 +81,8 @@ function installationTabs() {
         else nav.append(wireless);
         scope.value = full ? 'full' : 'partial';
         scope.dispatchEvent(new Event('change'));
-        const bluetooth = !full && location.hash.startsWith('#ota');
-        select(bluetooth ? 'Bluetooth' : 'USB');
+        const transport = requestedTransport(full);
+        select(transport);
         main.removeAttribute('data-choosing');
         if (full && location.hash.startsWith('#ota')) history.replaceState(null,'','#usbBox');
         if (full) { wizard.open(); return; }
@@ -86,7 +90,7 @@ function installationTabs() {
         if (anchor?.getClientRects().length) anchor.scrollIntoView({block:'start'});
         const focus = location.hash === '#installation'
           ? document.querySelector<HTMLElement>('#installation summary')
-          : bluetooth ? buttons.get('Bluetooth') : document.getElementById('firmwareHardware');
+          : transport === 'Bluetooth' ? buttons.get('Bluetooth') : document.getElementById('firmwareHardware');
         focus?.focus({preventScroll:true});
       });
     }

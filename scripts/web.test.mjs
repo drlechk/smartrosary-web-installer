@@ -103,6 +103,10 @@ test('first installation defaults to portrait, with audio instructions only on S
   const { buildSync } = await import('esbuild');
   const source=buildSync({entryPoints:['src/installation.ts'],bundle:true,format:'iife',globalName:'guide',write:false}).outputFiles[0].text;
   const api=new Script(source+';guide').runInNewContext({});
+  for(const hash of ['', '#otaFwBox', '#otaAudioBox', '#usbBox', '#installation']){
+    assert.equal(api.initialTransport(true,hash),'USB');
+    assert.equal(api.initialTransport(false,hash),['#usbBox','#installation'].includes(hash)?'USB':'Bluetooth');
+  }
   const html=readFileSync('dist/index.html','utf8');
   assert.match(html,/value="esp32-s3-touch-amoled-1-8-portrait" selected/);
   const titles=new Set();
@@ -114,16 +118,20 @@ test('first installation defaults to portrait, with audio instructions only on S
       assert.equal(fresh.update,'');
       assert.doesNotMatch(fresh.steps.join(' '),/Bluetooth/i);
       assert.match(fresh.steps[0],/USB/);
-      assert.equal(fresh.steps[4],guide.steps[4]);
+      assert.match(guide.steps[0],/Bluetooth.*USB/);
+      assert.equal(fresh.steps[6],guide.steps[6]);
       titles.add(guide.title);
       assert.equal(!!guide.battery,model.includes('1-8-'));
       if(guide.battery) assert.match(guide.battery.href,/QyjqcGFo9sU$/);
-      assert.equal(guide.steps.length,8);
-      assert.equal(fresh.steps[5],guide.steps[5]);
+      assert.equal(guide.steps.length,10);
+      assert.match(guide.steps[4],/AMOLED/);
+      assert.ok(guide.steps[5].length > 0);
+      assert.deepEqual(fresh.steps.slice(3),guide.steps.slice(3));
+      assert.equal(fresh.steps[7],guide.steps[7]);
       for(const token of ['USB JTAG/serial debug unit','COM3','cu.usbmodem','/dev/ttyACM0','/dev/ttyUSB0']){
-        assert.ok(guide.steps[5].includes(token));
+        assert.ok(guide.steps[7].includes(token));
       }
-      assert.ok(guide.steps[5].includes(guide.port.check));
+      assert.ok(guide.steps[7].includes(guide.port.check));
       assert.ok(guide.steps[1].includes(model));
       assert.equal(guide.steps[3].includes('OmniVoice'),model!=='esp32-c3-01');
       assert.equal(!!guide.voice,model!=='esp32-c3-01');
@@ -137,8 +145,8 @@ test('first installation defaults to portrait, with audio instructions only on S
         }
       }
       const labels = readFileSync('i18n/'+lang+'.js','utf8');
-      assert.ok(guide.steps[4].includes(labels.match(/usbEraseLabel: "([^"]+)"/)[1]));
-      assert.ok(guide.steps[4].includes(labels.match(/connectUpload: "([^"]+)"/)[1]));
+      assert.ok(guide.steps[6].includes(labels.match(/usbEraseLabel: "([^"]+)"/)[1]));
+      assert.ok(guide.steps[6].includes(labels.match(/connectUpload: "([^"]+)"/)[1]));
     }
   }
   assert.equal(titles.size,7);

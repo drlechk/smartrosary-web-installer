@@ -53,7 +53,7 @@ its binary for on-demand samples. No additional device storage is required.
 
 ## USB storage
 
-Before either USB or Bluetooth is shown, choose **Existing device** for **Selected components only** or **New device** for **Full installation** over USB. Use **Back** beside USB to change the initial choice. This clears the erase checkbox and keeps the selected hardware. Only existing devices offer Bluetooth. New devices stay on USB even with a Bluetooth deep link. The guide follows the initial choice. Neither choice starts a transfer or authorizes erasing the device. Choose the exact model and orientation. All supported components start checked. Intentions are written only after selecting at least one entry or package. Select any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
+Before either USB or Bluetooth is shown, choose **Existing device** to open Bluetooth updates or **New device** for **Full installation** over USB. For a wired update, switch to **USB**. It starts with **Selected components only**. Use **Back** beside USB to change the initial choice. This clears the erase checkbox and keeps the selected hardware. Only existing devices offer Bluetooth. New devices stay on USB even with a Bluetooth deep link. The guide follows the initial choice. Neither choice starts a transfer or authorizes erasing the device. Choose the exact model and orientation. All supported components start checked. Intentions are written only after selecting at least one entry or package. Select any combination of firmware, device language, intentions, wallpapers and (on S3) audio. Selected data images replace the entire corresponding partition. Leave a component unchecked to preserve its contents. Partial mode disables full erase and never writes bootloader, partition table, OTA selection records, history or preferences.
 
 When the browser asks for a serial port, choose the rosary. The native USB port often appears as `USB JTAG/serial debug unit`. Examples include `COM3` on Windows, `cu.usbmodem…` on macOS and `/dev/ttyACM0` on Linux. A USB-to-UART adapter can appear as `/dev/ttyUSB0`. Before flashing, identify the port by unplugging and reconnecting the board. Never disconnect during a write. See [Espressif’s connection guide](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/get-started/establish-serial-connection.html).
 
@@ -66,6 +66,10 @@ Only **New device** preselects full erase and displays the data loss warning. Yo
 The pinned ESP Web Tools 10.1.0 dialog in `vendor/esp-web-tools/` reads the boolean `smartrosary_erase` in the generated manifest for the non-Improv USB flow. Keep `new_install_prompt_erase` true as a fallback for upstream clients. Setting that flag to false can trigger automatic erase. When updating ESP Web Tools, verify both choices and cancellation before publishing.
 
 ## Intentions selection
+
+In guided USB setup, choose the device language, sound themes, spoken
+language and voice, then wallpapers. Optional intentions are the last choice
+before the summary. The C3 skips both audio steps.
 
 Choose a language to see the matching intentions from the
 [published catalog](https://drlechk.github.io/smartrosary-intentions/intentions-data.json).
