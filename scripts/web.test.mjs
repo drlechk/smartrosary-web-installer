@@ -174,7 +174,7 @@ test('both setup choices precede USB and Bluetooth in every installer language',
   assert.match(page, /<main class="content" data-choosing>/);
   const gate=page.match(/<section id="deviceStart"[\s\S]*?<\/section>/)[0];
   assert.ok(page.indexOf(gate)<page.indexOf('<div class="action-grid"'));
-  for(const mode of ['partial','full']) assert.ok(gate.includes('data-install="'+mode+'"'));
+  assert.deepEqual([...gate.matchAll(/data-install="([^"]+)"/g)].map(match=>match[1]), ['full','partial']);
   for(const lang of ['de','en','fr','pl','es','it','pt']){
     const window={};
     new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
