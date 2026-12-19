@@ -56,6 +56,7 @@ export function preferences(config, device) {
   }
   if (board.rect) {
     rules['usb-off'] = bool;
+    rules['wifi-idle'] = v => Number.isInteger(v) && v >= 10 && v <= 3600;
     apply('rectangular',config.rectangular);
   }
   if (board.haptic) rules['haptic-en'] = bool;

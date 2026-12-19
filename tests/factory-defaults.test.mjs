@@ -47,6 +47,7 @@ test('published JSON and NVS v2 profiles match the five firmware targets',()=>{
     const actual=decode(buildPreferences(config,id,Builder));
     assert.deepEqual(actual,preferences(config,id));
     assert.equal(Object.hasOwn(actual,'audio-en'),id.includes('s3'));
+    assert.equal(actual['wifi-idle'],id.includes('1-8') ? 60 : undefined);
     assert.equal(Object.hasOwn(actual,'usb-off'),id.includes('1-8'));
     assert.equal(Object.hasOwn(actual,'haptic-en'),id==='esp32-c3-01');
   }
@@ -68,6 +69,7 @@ test('overrides keep zero and false, omitted settings fall back to firmware',()=
 
 test('no arbitrary settings, identities, statistics, invalid values or unsupported options',()=>{
   for(const [id,key,value] of [
+    [1,'wifi-idle',60],[3,'wifi-idle',9],[4,'wifi-idle',3601],[3,'wifi-idle',10.5],
     [1,'usb-off',true],[1,'audio-en',false],[1,'a-shut',0],[2,'disp-bright',101],
     [3,'wall-bright',-1],[3,'disp-rot',1],[4,'disp-rot',2],[3,'usb-off','false'],
     [3,'beadIndex',2],[3,'i-cnt',2],[3,'tokens',true],[4,'stats',10],[2,'afeed-theme',12],

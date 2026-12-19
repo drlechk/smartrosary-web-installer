@@ -23,7 +23,8 @@
   },
   "rectangular": {
     "wall-bright": 50,
-    "usb-off": true
+    "usb-off": true,
+    "wifi-idle": 60
   },
   "models": {
     "esp32-01": { "disp-rot": 1 },
