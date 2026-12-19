@@ -46,6 +46,8 @@ test('published JSON and NVS v2 profiles match the five firmware targets',()=>{
   for(const id of models) {
     const actual=decode(buildPreferences(config,id,Builder));
     assert.deepEqual(actual,preferences(config,id));
+    assert.equal(actual['wall-bright'],70,id);
+    assert.equal(actual['disp-bright'],50,id);
     assert.equal(Object.hasOwn(actual,'audio-en'),id.includes('s3'));
     assert.equal(actual['wifi-idle'],id.includes('1-8') ? 60 : undefined);
     assert.equal(Object.hasOwn(actual,'usb-off'),id.includes('1-8'));

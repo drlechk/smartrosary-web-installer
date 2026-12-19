@@ -2,7 +2,7 @@
   "schema": 1,
   "common": {
     "disp-bright": 50,
-    "wall-bright": 40,
+    "wall-bright": 70,
     "a-shut": -1,
     "m-preset-en": false,
     "m-autosave-en": false,
@@ -22,7 +22,6 @@
     "afeed-theme": 2
   },
   "rectangular": {
-    "wall-bright": 50,
     "usb-off": true,
     "wifi-idle": 60
   },
