@@ -50,7 +50,7 @@ window.SmartRosaryLocales.it = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Scegli la lingua audio e confronta i campioni vocali.",
   guideWalls: "Abbiamo scelto alcune immagini per te. Con × rimuovi un’immagine dalla selezione. Le altre scorrono per occupare lo spazio libero. Con + aggiungi un’immagine dalla galleria.",
   sdMore: "Hai bisogno di più spazio?",
-  sdExpand: "Con una scheda microSD puoi aggiungere altri sfondi, voci e temi sonori. Puoi configurarla anche in seguito.",
+  sdExpand: "Con una scheda microSDHC (8–32 GB, FAT32) puoi aggiungere altri sfondi, voci e temi sonori. Puoi configurarla anche in seguito.",
   sdManual: "Configurare una scheda microSD passo per passo",
   guideReview: "Verifica le scelte e collega il rosario con il cavo dati USB. La cancellazione richiede una conferma separata.",
   nextStep: "Avanti",

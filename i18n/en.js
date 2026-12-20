@@ -50,7 +50,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Choose the audio language and compare voice samples.",
   guideWalls: "We’ve picked some pictures for you. Use × to remove a picture from the selection. The remaining pictures move up. Use + to add another from the gallery.",
   sdMore: "Need more space?",
-  sdExpand: "Add a microSD card for more wallpapers, voices and sound themes. You can set it up later.",
+  sdExpand: "Add a microSDHC (8–32 GB, FAT32) card for more wallpapers, voices and sound themes. You can set it up later.",
   sdManual: "Set up a microSD card step by step",
   guideReview: "Check your choices and connect the Rosary with the USB data cable. Erasing requires separate confirmation.",
   nextStep: "Next",

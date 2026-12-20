@@ -50,7 +50,7 @@ window.SmartRosaryLocales.es = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Elige el idioma del audio y compara las muestras de voz.",
   guideWalls: "Hemos elegido algunas imágenes para ti. Con × quitas una imagen de la selección. Las demás se desplazan para ocupar su lugar. Con + añades otra de la galería.",
   sdMore: "¿Necesitas más espacio?",
-  sdExpand: "Añade una tarjeta microSD para guardar más fondos, voces y temas de sonido. También puedes configurarla más tarde.",
+  sdExpand: "Añade una tarjeta microSDHC (8–32 GB, FAT32) para guardar más fondos, voces y temas de sonido. También puedes configurarla más tarde.",
   sdManual: "Configurar una tarjeta microSD paso a paso",
   guideReview: "Revisa los ajustes y conecta el rosario con el cable USB de datos. El borrado se confirma por separado.",
   nextStep: "Siguiente",

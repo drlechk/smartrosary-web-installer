@@ -50,7 +50,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Wybierz język nagrań i porównaj próbki głosów.",
   guideWalls: "Wybraliśmy już dla Ciebie kilka obrazów. Znakiem × usuniesz obraz z zestawu. Pozostałe obrazy przesuną się na wolne miejsca. Znakiem + dodasz obraz z galerii.",
   sdMore: "Potrzebujesz więcej miejsca?",
-  sdExpand: "Na karcie microSD zmieścisz więcej tapet, głosów i motywów dźwiękowych. Możesz ją też skonfigurować później.",
+  sdExpand: "Na karcie microSDHC (8–32 GB, FAT32) zmieścisz więcej tapet, głosów i motywów dźwiękowych. Możesz ją też skonfigurować później.",
   sdManual: "Jak skonfigurować kartę microSD",
   guideReview: "Sprawdź ustawienia i podłącz różaniec kablem USB do transmisji danych. Usunięcie danych wymaga osobnego potwierdzenia.",
   nextStep: "Dalej",
