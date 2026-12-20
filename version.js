@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.01";
+window.SMARTROSARY_VERSION = "v2.02";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Intention packages now use line breaks for the selected display and orientation. With firmware 2.01 on the rectangular AMOLED, install 20 mystery wallpapers on a ready microSD card and switch them automatically for each decade.",
-  "de": "Die Zeilenumbrüche der Anliegen-Pakete passen sich dem gewählten Display und seiner Ausrichtung an. Mit Firmware 2.01 kannst du auf dem rechteckigen AMOLED 20 Bilder auf einer eingerichteten microSD-Karte installieren. Das Bild wechselt automatisch mit jedem Gesätz.",
-  "pl": "Teksty intencji mają teraz podział wierszy dostosowany do wybranego wyświetlacza i jego orientacji. Na prostokątnym AMOLED z oprogramowaniem 2.01 można zainstalować 20 tapet tajemnic na skonfigurowanej karcie microSD. Tło zmienia się automatycznie przy każdej dziesiątce.",
-  "fr": "Les retours à la ligne des intentions sont adaptés à l’écran choisi et à son orientation. Sur le modèle AMOLED rectangulaire avec le micrologiciel 2.01, installez 20 images des mystères sur une carte microSD configurée. Le fond change à chaque dizaine.",
-  "es": "Los saltos de línea de las intenciones se adaptan a la pantalla y a la orientación elegidas. Con el firmware 2.01 en el AMOLED rectangular, instala 20 fondos de los misterios en una tarjeta microSD configurada. El fondo cambia con cada decena.",
-  "pt": "As quebras de linha das intenções adaptam-se ao ecrã e à orientação escolhidos. No AMOLED retangular com firmware 2.01, instala 20 imagens dos mistérios num cartão microSD configurado. O fundo muda a cada dezena.",
-  "it": "Le interruzioni di riga delle intenzioni si adattano allo schermo e all’orientamento scelti. Sul modello AMOLED rettangolare con firmware 2.01, installa le 20 immagini dei misteri su una scheda microSD configurata. Lo sfondo cambia a ogni decina."
+  "en": "New previous and next controls for sound themes. Rectangular models have larger SD controls, file counts by type and corrected landscape wallpaper transfers.",
+  "de": "Neue Tasten für das vorige und nächste Klangthema. Rechteckige Geräte erhalten größere SD-Tasten, Dateizähler nach Typ und eine korrigierte Bildübertragung im Querformat.",
+  "pl": "Nowe przyciski wyboru poprzedniego i następnego motywu dźwiękowego. Modele prostokątne mają większe przyciski karty SD i liczniki plików według typu. Poprawiono przesyłanie tapet w układzie poziomym.",
+  "fr": "Nouvelles commandes pour parcourir les thèmes sonores. Sur les modèles rectangulaires, les boutons SD sont plus grands, les fichiers sont comptés par type et le transfert des fonds en paysage est corrigé.",
+  "es": "Nuevos botones para elegir el tema de sonido anterior o siguiente. Los modelos rectangulares tienen botones SD más grandes, recuento por tipo de archivo y una corrección en el envío de fondos en horizontal.",
+  "pt": "Novos botões para percorrer os temas sonoros. Os modelos retangulares têm botões SD maiores, contagem por tipo de ficheiro e uma correção na transferência de fundos na horizontal.",
+  "it": "Nuovi pulsanti per scegliere il tema sonoro precedente o successivo. Sui modelli rettangolari i pulsanti SD sono più grandi, i file sono contati per tipo e il trasferimento degli sfondi in orizzontale è stato corretto."
 };

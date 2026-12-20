@@ -50,7 +50,7 @@ window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Wähle die Sprache und vergleiche die Stimmen anhand der Hörproben.",
   guideWalls: "Wir haben schon einige Bilder für dich ausgewählt. Mit × entfernst du ein Bild aus der Auswahl. Die übrigen Bilder rücken nach. Über + fügst du ein Bild aus der Galerie hinzu.",
   sdMore: "Mehr Platz für deine Gebete?",
-  sdExpand: "Mit einer microSDHC-Karte hast du Platz für weitere Hintergrundbilder, Stimmen und Hinweistöne. Unterstützt werden bis zu 32 GB mit FAT32. Du kannst die Karte auch später einrichten.",
+  sdExpand: "Mit einer microSDHC-Karte hast du Platz für weitere Hintergrundbilder, Stimmen und Hinweistöne. Unterstützt werden bis zu 32 GB mit FAT32. Du kannst die Karte auch später einrichten. Halte den Rosary hochkant mit dem Display zu dir und USB-C rechts. Der microSD-Schacht ist die längere Öffnung unten an der linken Seite, unter dem kurzen Lautsprecherschlitz.",
   sdManual: "microSD-Karte Schritt für Schritt einrichten",
   guideReview: "Prüfe deine Auswahl. Schließe den Rosary mit dem USB-Datenkabel an. Das Löschen musst du noch einmal bestätigen.",
   nextStep: "Weiter",

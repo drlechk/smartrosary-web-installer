@@ -50,7 +50,7 @@ window.SmartRosaryLocales.fr = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Choisissez la langue audio et comparez les extraits des voix.",
   guideWalls: "Nous avons présélectionné des images pour vous. Retirez une image de la sélection avec ×. Les autres se décalent. Utilisez + pour ajouter une image de la galerie.",
   sdMore: "Besoin de plus de place ?",
-  sdExpand: "Une carte microSDHC permet d’ajouter des fonds d’écran, des voix et des thèmes sonores. Utilisez une carte de 32 Go maximum au format FAT32. Vous pouvez la configurer plus tard.",
+  sdExpand: "Une carte microSDHC permet d’ajouter des fonds d’écran, des voix et des thèmes sonores. Utilisez une carte de 32 Go maximum au format FAT32. Vous pouvez la configurer plus tard. Tenez le rosaire à la verticale, écran face à vous et port USB-C à droite. La fente microSD est la plus longue des deux ouvertures du bord gauche, sous celle du haut-parleur.",
   sdManual: "Configurer une carte microSD pas à pas",
   guideReview: "Vérifiez vos choix et branchez le chapelet avec le câble de données USB. L’effacement devra être confirmé séparément.",
   nextStep: "Suivant",

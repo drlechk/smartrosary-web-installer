@@ -280,6 +280,15 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.02
+
+Audio devices use previous and next keys in the sound theme picker. The 1.8-inch
+models show SD usage and file counts with larger controls. With USB-C facing
+right and the screen facing you, the longer lower slot on the left takes the
+microSD card. The landscape build now accepts 448 × 368 (.srl) pictures.
+If you uploaded portrait files in an older landscape build, keep the card and
+install the landscape pictures. A full erase is unnecessary.
+
 ### Firmware 2.01
 
 USB and Bluetooth install the matching intention layout from the pinned catalog.

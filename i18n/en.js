@@ -50,7 +50,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Choose the audio language and compare voice samples.",
   guideWalls: "We’ve picked some pictures for you. Use × to remove a picture from the selection. The remaining pictures move up. Use + to add another from the gallery.",
   sdMore: "Need more space?",
-  sdExpand: "A microSDHC card gives you more room for wallpapers, voices and sound themes. Use a card up to 32 GB formatted as FAT32. You can set it up later.",
+  sdExpand: "A microSDHC card gives you more room for wallpapers, voices and sound themes. Use a card up to 32 GB formatted as FAT32. You can set it up later. Hold the Rosary upright, screen facing you and USB-C on the right. The microSD slot is the longer opening on the lower left edge, below the short speaker slit.",
   sdManual: "Set up a microSD card step by step",
   guideReview: "Check your choices and connect the Rosary with the USB data cable. Erasing requires separate confirmation.",
   nextStep: "Next",

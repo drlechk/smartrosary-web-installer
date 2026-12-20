@@ -50,7 +50,7 @@ window.SmartRosaryLocales.es = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Elige el idioma del audio y compara las muestras de voz.",
   guideWalls: "Hemos elegido algunas imágenes para ti. Con × quitas una imagen de la selección. Las demás se desplazan para ocupar su lugar. Con + añades otra de la galería.",
   sdMore: "¿Necesitas más espacio?",
-  sdExpand: "Con una tarjeta microSDHC puedes guardar más fondos, voces y temas de sonido. Utiliza una tarjeta de hasta 32 GB con formato FAT32. Puedes configurarla más tarde.",
+  sdExpand: "Con una tarjeta microSDHC puedes guardar más fondos, voces y temas de sonido. Utiliza una tarjeta de hasta 32 GB con formato FAT32. Puedes configurarla más tarde. Sujeta el rosario en vertical con la pantalla hacia ti y el puerto USB-C a la derecha. La ranura microSD es la abertura más larga, en la parte inferior del lado izquierdo, debajo de la ranura del altavoz.",
   sdManual: "Configurar una tarjeta microSD paso a paso",
   guideReview: "Revisa los ajustes y conecta el rosario con el cable USB de datos. El borrado se confirma por separado.",
   nextStep: "Siguiente",

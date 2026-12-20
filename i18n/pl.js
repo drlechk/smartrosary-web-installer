@@ -50,7 +50,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   guideVoice: "Wybierz język nagrań i porównaj próbki głosów.",
   guideWalls: "Wybraliśmy już dla Ciebie kilka obrazów. Znakiem × usuniesz obraz z zestawu. Pozostałe obrazy przesuną się na wolne miejsca. Znakiem + dodasz obraz z galerii.",
   sdMore: "Potrzebujesz więcej miejsca?",
-  sdExpand: "Na karcie microSDHC zmieścisz więcej tapet, głosów i motywów dźwiękowych. Użyj karty o pojemności do 32 GB z systemem plików FAT32. Możesz ją też skonfigurować później.",
+  sdExpand: "Na karcie microSDHC zmieścisz więcej tapet, głosów i motywów dźwiękowych. Użyj karty o pojemności do 32 GB z systemem plików FAT32. Możesz ją też skonfigurować później. Trzymaj różaniec pionowo, ekranem do siebie, z gniazdem USB-C po prawej. Kartę microSD wsuwa się w dłuższą szczelinę w dolnej części lewej krawędzi, pod krótszym otworem głośnika.",
   sdManual: "Jak skonfigurować kartę microSD",
   guideReview: "Sprawdź ustawienia i podłącz różaniec kablem USB do transmisji danych. Usunięcie danych wymaga osobnego potwierdzenia.",
   nextStep: "Dalej",

@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.02",
+    "releaseCommit": "f1f6853",
+    "changes": [
+      {
+        "hash": "f1f6853",
+        "text": "New previous and next controls for sound themes. Rectangular models have larger SD controls, file counts by type and corrected landscape wallpaper transfers."
+      }
+    ]
+  },
+  {
     "version": "v2.01",
     "releaseCommit": "c961a55",
     "changes": [
