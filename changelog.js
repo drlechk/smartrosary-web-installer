@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.0",
+    "releaseCommit": "80bfc2f",
+    "changes": [
+      {
+        "hash": "80bfc2f",
+        "text": "Explore the new prayer picker, grouped settings and touch calibration. Preview sound themes on audio models. Rectangular devices now support Wi-Fi and microSD."
+      }
+    ]
+  },
+  {
     "version": "v1.84",
     "releaseCommit": "861bf30",
     "changes": [

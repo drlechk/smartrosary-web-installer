@@ -1,5 +1,5 @@
-window.SMARTROSARY_VERSION = "v1.84";
-window.SMARTROSARY_LANG_VERSION = "v1.47";
+window.SMARTROSARY_VERSION = "v2.0";
+window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
   "messages": {
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "„Anliegen (Auto)“ wählt das Gebetsanliegen nach Zeitplan. Bei beiden rechteckigen AMOLED-Modellen kannst du im Dashboard einstellen, ob der Rosenkranz beim Abziehen des USB-Kabels ausgeht. Die Akkuabschaltung wurde angepasst.",
-  "en": "Intention (Auto) selects a prayer intention from your schedule. On both rectangular AMOLED models, choose in the dashboard whether disconnecting USB powers off the rosary. Battery-only shutdown has been adjusted.",
-  "pl": "„Intencja (Auto)” wybiera intencję zgodnie z harmonogramem. W obu prostokątnych modelach AMOLED możesz ustawić w panelu, czy różaniec ma się wyłączyć po odłączeniu kabla USB. Zmieniono sposób wyłączania przy zasilaniu z akumulatora.",
-  "fr": "« Intention (Auto) » choisit une intention selon le calendrier. Pour les deux modèles AMOLED rectangulaires, le tableau de bord permet de choisir si le rosaire s’éteint au débranchement du câble USB. L’arrêt sur batterie a été ajusté.",
-  "it": "«Intenzione (Auto)» sceglie l’intenzione secondo il calendario. Per entrambi i modelli AMOLED rettangolari puoi scegliere nel pannello se spegnere il rosario quando scolleghi il cavo USB. È stato aggiornato lo spegnimento a batteria.",
-  "es": "«Intención (Auto)» elige la intención según el calendario. En ambos modelos AMOLED rectangulares puedes elegir en el panel si el rosario se apaga al desconectar el cable USB. Se ha ajustado el apagado con batería.",
-  "pt": "«Intenção (Auto)» escolhe a intenção de acordo com o calendário. Nos dois modelos AMOLED retangulares, podes escolher no painel se o rosário se desliga ao retirar o cabo USB. O desligamento com bateria foi ajustado."
+  "de": "Neue Gebetsauswahl, übersichtliche Einstellungen und Touch-Kalibrierung. Auf Audio-Modellen kannst du Klangthemen vorhören. Die rechteckigen Modelle unterstützen jetzt WLAN und microSD.",
+  "en": "Explore the new prayer picker, grouped settings and touch calibration. Preview sound themes on audio models. Rectangular devices now support Wi-Fi and microSD.",
+  "pl": "Nowy wybór modlitw, uporządkowane ustawienia i kalibracja dotyku. W modelach z dźwiękiem możesz odsłuchać motywy. Modele prostokątne obsługują Wi-Fi i karty microSD.",
+  "fr": "Nouveau choix des prières, réglages regroupés et étalonnage tactile. Écoutez les thèmes sur les modèles audio. Les modèles rectangulaires prennent en charge le Wi-Fi et les cartes microSD.",
+  "es": "Nuevo selector de oraciones, ajustes agrupados y calibración táctil. Escucha los temas en los modelos con audio. Los modelos rectangulares admiten Wi-Fi y microSD.",
+  "pt": "Nova seleção de orações, definições agrupadas e calibração tátil. Ouve os temas nos modelos com áudio. Os modelos retangulares suportam Wi-Fi e microSD.",
+  "it": "Nuova selezione delle preghiere, impostazioni raggruppate e calibrazione del tocco. Ascolta i temi sui modelli audio. I modelli rettangolari supportano Wi-Fi e microSD."
 };

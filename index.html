@@ -437,22 +437,22 @@
       window.GlobalUI = GlobalUI;
       document.addEventListener('DOMContentLoaded', () => GlobalUI.reset());
     </script>
-    <script src="i18n/pl.js?setup=7"></script>
-    <script src="i18n/en.js?setup=7"></script>
-    <script src="i18n/de.js?setup=7"></script>
-    <script src="i18n/es.js?setup=7"></script>
-    <script src="i18n/fr.js?setup=7"></script>
-    <script src="i18n/it.js?setup=7"></script>
-    <script src="i18n/pt.js?setup=7"></script>
+    <script src="i18n/pl.js?setup=10"></script>
+    <script src="i18n/en.js?setup=10"></script>
+    <script src="i18n/de.js?setup=10"></script>
+    <script src="i18n/es.js?setup=10"></script>
+    <script src="i18n/fr.js?setup=10"></script>
+    <script src="i18n/it.js?setup=10"></script>
+    <script src="i18n/pt.js?setup=10"></script>
     <script src="intentions-nvs.js?usb=3"></script>
-    <script src="intentions-catalog.js?setup=7"></script>
+    <script src="intentions-catalog.js?setup=10"></script>
     <script src="audio-catalog.js"></script>
-    <script src="sound-picker.js?setup=7"></script>
+    <script src="sound-picker.js?setup=10"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=3"></script>
-    <link rel="stylesheet" href="design/rosary-frame.css?setup=7">
-    <link rel="stylesheet" href="design/base.css?setup=7">
+    <link rel="stylesheet" href="design/rosary-frame.css?setup=10">
+    <link rel="stylesheet" href="design/base.css?setup=10">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=9"></script>
+  <script defer src="design/site.js?setup=10"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -798,6 +798,22 @@
           </dl>
           <p id="portCheck"></p>
         </aside>
+        <aside id="sdExpand" aria-labelledby="sdMore" hidden>
+          <svg viewBox="0 0 170 124" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="7" y="6" width="91" height="112" rx="20" fill="currentColor" fill-opacity=".08"/>
+            <rect x="16" y="17" width="73" height="90" rx="13" stroke-width="2"/>
+            <path d="M53 44v34M42 55h22" stroke-width="5"/>
+            <rect x="26" y="27" width="53" height="70" rx="10" stroke-dasharray=".1 7" stroke-width="4"/>
+            <path d="M131 36h27q5 0 5 5v43q0 5-5 5h-31q-4 0-4-4V65l5-5v-6h-5V44Z" fill="currentColor" stroke="none"/>
+            <path d="M134 42v9m7-9v9m7-9v9m7-9v9" stroke="#f3c778" stroke-width="4"/>
+            <path d="M117 63H91m8-8-8 8 8 8"/>
+          </svg>
+          <div>
+            <h3 id="sdMore" data-copy="sdMore"></h3>
+            <p data-copy="sdExpand"></p>
+            <a id="sdManual" data-copy="sdManual" target="_blank" rel="noopener noreferrer"></a>
+          </div>
+        </aside>
         <div class="footer">USB Installer powered by <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</div>
       </div>
 
@@ -814,7 +830,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v1.84-OTA.zip" download>Firmware 1.84 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v2.0-OTA.zip" download>Firmware 2.0 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
@@ -2224,6 +2240,6 @@
     </script>
     <script src="design/gallery.js"></script>
     <script src="wallpaper-fs.js"></script>
-    <script src="wallpaper-packages.js?setup=7"></script>
+    <script src="wallpaper-packages.js?setup=10"></script>
   </body>
 </html>

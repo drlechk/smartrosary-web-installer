@@ -574,3 +574,14 @@ main[data-setup=tones] #usbBox tr.setup-current td:first-child,
 main[data-setup=tones] #usbBox tr.setup-current td > :not([data-tones]),
 main[data-setup=audio] #usbBox [data-tones] {display:none!important}
 main[data-setup=tones] #usbBox :is(table,tbody,tr.setup-current,td:last-child) {display:block;width:100%;box-sizing:border-box}
+
+#sdExpand:not([hidden]) {
+  display:flex;gap:clamp(16px,3vw,30px);align-items:center;text-align:left;
+  border-top:1px solid var(--sr-line);padding:24px 0 10px;margin:22px auto 0;
+}
+#sdExpand svg {flex:none;width:clamp(104px,16vw,154px);color:var(--sr-blue)}
+#sdExpand h3 {margin:0;font-size:1.13rem}
+#sdExpand p {line-height:1.55;margin:.4em 0 .65em}
+#sdExpand a {color:var(--sr-blue);font-weight:650;text-underline-offset:.2em}
+#sdExpand a::after {content:" ↗"}
+@media(max-width:540px){#sdExpand:not([hidden]){flex-direction:column;text-align:center}}

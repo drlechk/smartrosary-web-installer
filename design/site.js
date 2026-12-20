@@ -132,6 +132,15 @@
       get("modelChoices").hidden = page !== "hardware";
       get("setupLaptop").toggleAttribute("hidden", page !== "computer");
       get("setupReview").hidden = page !== "review";
+      const showStorage = page === "review" && !round() && !phone;
+      get("sdExpand").hidden = !showStorage;
+      if (showStorage) {
+        const manual = new URL("https://drlechk.github.io/smartrosary-howto/howto/guide.html");
+        manual.searchParams.set("lang", document.documentElement.lang);
+        manual.searchParams.set("device", model.value);
+        manual.hash = "sdGuide";
+        get("sdManual").href = manual.href;
+      }
       const rows = {
         language: "language",
         intentions: "intentions",

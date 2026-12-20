@@ -280,6 +280,14 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.0
+
+The installer supplies four USB profiles and language pack 1.54. The OTA
+archive includes the classic ESP32 as a fifth target. Use the exact matching
+image. Existing devices can keep their partition map and content. Back up
+before updating. The final guided step links rectangular users to the
+microSD instructions. Installing the card is optional and separate from USB setup.
+
 ### Firmware 1.84
 
 Choose Intention (Auto) to use the scheduled prayer. On rectangular AMOLED devices the dashboard offers a USB disconnect power-off setting, enabled by default. The battery-only shutdown configuration has also changed. Use a firmware-only update to preserve your settings, audio and wallpapers.
