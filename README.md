@@ -280,6 +280,13 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.01
+
+USB and Bluetooth install the matching intention layout from the pinned catalog.
+The two 1.8-inch AMOLED variants support the optional 20-image mystery pack.
+Use Companion 1.0.49 or File Manager with an initialized microSD card.
+The firmware installer leaves the card unchanged.
+
 ### Firmware 2.0
 
 The installer supplies four USB profiles and language pack 1.54. The OTA

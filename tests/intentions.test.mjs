@@ -225,3 +225,14 @@ test('runtime language catalog prefers new remote presets and falls back on inva
   assert.equal((await api.load()).items[0].language,'pl');
   assert.deepEqual(calls,[api.url,api.url,api.fallback]);
 });
+
+test('after identification use only the correct layout and reject altered wording',()=>{
+ const source={items:[item('x',[{title:'T',desc:'jeden dwa trzy'}])]};
+ const layouts=source.items[0].layouts={portrait:['jeden\ndwa trzy'],landscape:['jeden dwa\ntrzy']};
+ for(const id of ['portrait','landscape','older']){
+   const {data}=catalogApi.buildSelection(source,['x'],id);
+   assert.equal(nvs.parseIntentions(data).descs[0],layouts[id]?.[0]??'jeden dwa trzy');
+ }
+ layouts.portrait=['oops'];
+ assert.throws(()=>catalogApi.buildSelection(source,['x'],'portrait'),/intentionsCatalogError/);
+});

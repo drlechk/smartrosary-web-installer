@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.01",
+    "releaseCommit": "c961a55",
+    "changes": [
+      {
+        "hash": "c961a55",
+        "text": "Intention packages now use line breaks for the selected display and orientation. With firmware 2.01 on the rectangular AMOLED, install 20 mystery wallpapers on a ready microSD card and switch them automatically for each decade."
+      }
+    ]
+  },
+  {
     "version": "v2.0",
     "releaseCommit": "80bfc2f",
     "changes": [

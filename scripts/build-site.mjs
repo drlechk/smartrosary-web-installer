@@ -134,7 +134,18 @@ try {
     assert.equal(bytes.length, 20480);
     assert.deepEqual(plain(intentionsContext.IntentionsNVS.parseIntentions(bytes)), model);
     fs.writeFileSync(path.join(site, 'intentions', item.filename), bytes);
-    return { id: item.id, label: item.label, type: item.type, path: `intentions/${item.filename}`,
+    const profiles = {};
+    for(const hardware of models) {
+      assert.ok(item.layouts?.[hardware], hardware);
+      const bundle=intentionsContext.IntentionsCatalog.buildSelection(catalog,[item.id],hardware);
+      const parsed=plain(intentionsContext.IntentionsNVS.parseIntentions(bundle.data));
+      assert.deepEqual(parsed,{...model,descs:item.layouts[hardware]});
+      const relative='intentions/'+hardware+'/'+item.filename;
+      fs.mkdirSync(path.dirname(path.join(site,relative)),{recursive:true});
+      fs.writeFileSync(path.join(site,relative),bundle.data);
+      profiles[hardware]=relative;
+    }
+    return { id: item.id, label: item.label, type: item.type, profiles, path: `intentions/${item.filename}`,
       filename: item.filename, count: item.count, size: bytes.length };
   });
   writeJson(path.join(site, 'intentions/manifest.json'), {

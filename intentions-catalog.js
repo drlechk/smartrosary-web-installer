@@ -35,14 +35,23 @@
     return catalog;
   }
 
-  function buildSelection(catalog, selectedIds) {
+  function buildSelection(catalog, selectedIds, hardwareId) {
     validateCatalog(catalog);
     const ids = new Set(selectedIds);
     if (!ids.size) return null;
     const items = catalog.items.filter(item => ids.has(item.id));
     if (items.length !== ids.size) throw new Error('intentionsCatalogError');
     // Preserve catalog order and each package's ordered entries.
-    const entries = items.flatMap(item => item.entries);
+    const entries = items.flatMap(item => {
+      const descs = item.layouts?.[hardwareId];
+      if (!descs) return item.entries;
+      if (!Array.isArray(descs) || descs.length !== item.entries.length) throw new Error('intentionsCatalogError');
+      const plain = value => value.replaceAll('-\n','').replaceAll('\n',' ');
+      return item.entries.map((entry,i) => {
+        if(typeof descs[i] !== 'string' || plain(descs[i]) !== plain(entry.desc)) throw new Error('intentionsCatalogError');
+        return {...entry,desc:descs[i]};
+      });
+    });
     if (entries.length > 32) throw new Error('intentionsTooMany');
     const titles = entries.map(entry => entry.title);
     const model = {

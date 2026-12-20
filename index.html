@@ -445,7 +445,7 @@
     <script src="i18n/it.js?setup=10"></script>
     <script src="i18n/pt.js?setup=10"></script>
     <script src="intentions-nvs.js?usb=3"></script>
-    <script src="intentions-catalog.js?setup=10"></script>
+    <script src="intentions-catalog.js?setup=11"></script>
     <script src="audio-catalog.js"></script>
     <script src="sound-picker.js?setup=10"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=3"></script>
@@ -830,7 +830,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v2.0-OTA.zip" download>Firmware 2.0 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v2.01-OTA.zip" download>Firmware 2.01 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
@@ -1328,7 +1328,8 @@
 
       function selectedIntentionsBundle(selectId) {
         const ids = selectedIntentionsIds(selectId);
-        return ids.length ? IntentionsCatalog.buildSelection(intentionsCatalog, ids) : null;
+        const hardwareId = selectId === 'intentions' ? document.getElementById('firmwareHardware').value : connectedHardwareId;
+        return ids.length ? IntentionsCatalog.buildSelection(intentionsCatalog, ids, hardwareId) : null;
       }
 
       function updateIntentionsSummaries() {
@@ -2070,14 +2071,16 @@
 
       async function startIntentionsBluetooth(btn){
         await loadIntentionsCatalog();
-        const bundle = selectedIntentionsBundle('intentionsFileSelect');
-        if (!bundle) throw new Error(t('intentionsChoose'));
-        const { data, model, filename } = bundle;
+        if (!selectedIntentionsBundle('intentionsFileSelect')) throw new Error(t('intentionsChoose'));
 
         // Connect first, then show progress
         const transfer = await connectBLE(SERVICE_UUID,INFO_INTENT_ENTRY_UUID, {
           fallbackCharUuid: INTENTS_CHAR_UUID,
         });
+        // The connected board can differ from the last USB selection.
+        const bundle = selectedIntentionsBundle('intentionsFileSelect');
+        if (!bundle) throw new Error(t('intentionsChoose'));
+        const { data, model, filename } = bundle;
         if (transfer.usedFallback) {
           const ok = window.confirm ? window.confirm(t('legacyIntentionsOverwriteWarning')) : false;
           if (!ok) return;

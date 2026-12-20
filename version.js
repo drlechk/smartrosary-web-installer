@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.0";
+window.SMARTROSARY_VERSION = "v2.01";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Neue Gebetsauswahl, übersichtliche Einstellungen und Touch-Kalibrierung. Auf Audio-Modellen kannst du Klangthemen vorhören. Die rechteckigen Modelle unterstützen jetzt WLAN und microSD.",
-  "en": "Explore the new prayer picker, grouped settings and touch calibration. Preview sound themes on audio models. Rectangular devices now support Wi-Fi and microSD.",
-  "pl": "Nowy wybór modlitw, uporządkowane ustawienia i kalibracja dotyku. W modelach z dźwiękiem możesz odsłuchać motywy. Modele prostokątne obsługują Wi-Fi i karty microSD.",
-  "fr": "Nouveau choix des prières, réglages regroupés et étalonnage tactile. Écoutez les thèmes sur les modèles audio. Les modèles rectangulaires prennent en charge le Wi-Fi et les cartes microSD.",
-  "es": "Nuevo selector de oraciones, ajustes agrupados y calibración táctil. Escucha los temas en los modelos con audio. Los modelos rectangulares admiten Wi-Fi y microSD.",
-  "pt": "Nova seleção de orações, definições agrupadas e calibração tátil. Ouve os temas nos modelos com áudio. Os modelos retangulares suportam Wi-Fi e microSD.",
-  "it": "Nuova selezione delle preghiere, impostazioni raggruppate e calibrazione del tocco. Ascolta i temi sui modelli audio. I modelli rettangolari supportano Wi-Fi e microSD."
+  "en": "Intention packages now use line breaks for the selected display and orientation. With firmware 2.01 on the rectangular AMOLED, install 20 mystery wallpapers on a ready microSD card and switch them automatically for each decade.",
+  "de": "Die Zeilenumbrüche der Anliegen-Pakete passen sich dem gewählten Display und seiner Ausrichtung an. Mit Firmware 2.01 kannst du auf dem rechteckigen AMOLED 20 Bilder auf einer eingerichteten microSD-Karte installieren. Das Bild wechselt automatisch mit jedem Gesätz.",
+  "pl": "Teksty intencji mają teraz podział wierszy dostosowany do wybranego wyświetlacza i jego orientacji. Na prostokątnym AMOLED z oprogramowaniem 2.01 można zainstalować 20 tapet tajemnic na skonfigurowanej karcie microSD. Tło zmienia się automatycznie przy każdej dziesiątce.",
+  "fr": "Les retours à la ligne des intentions sont adaptés à l’écran choisi et à son orientation. Sur le modèle AMOLED rectangulaire avec le micrologiciel 2.01, installez 20 images des mystères sur une carte microSD configurée. Le fond change à chaque dizaine.",
+  "es": "Los saltos de línea de las intenciones se adaptan a la pantalla y a la orientación elegidas. Con el firmware 2.01 en el AMOLED rectangular, instala 20 fondos de los misterios en una tarjeta microSD configurada. El fondo cambia con cada decena.",
+  "pt": "As quebras de linha das intenções adaptam-se ao ecrã e à orientação escolhidos. No AMOLED retangular com firmware 2.01, instala 20 imagens dos mistérios num cartão microSD configurado. O fundo muda a cada dezena.",
+  "it": "Le interruzioni di riga delle intenzioni si adattano allo schermo e all’orientamento scelti. Sul modello AMOLED rettangolare con firmware 2.01, installa le 20 immagini dei misteri su una scheda microSD configurata. Lo sfondo cambia a ogni decina."
 };
