@@ -201,3 +201,12 @@ test('guided setup uses the USB targets and translated labels in every locale', 
     assert.notEqual(strings.guided,strings.expert);
   }
 });
+
+test('the optional storage tip specifies the card type, capacity and filesystem in every installer language',()=>{
+  for(const lang of ['de','en','es','fr','it','pl','pt']) {
+    const window = {};
+    new Script(readFileSync('dist/i18n/'+lang+'.js','utf8')).runInNewContext({window});
+    const {sdExpand} = window.SmartRosaryLocales[lang]('2.0','1.54');
+    assert.match(sdExpand,/microSDHC.*32 G[Bo].*FAT32/u,lang);
+  }
+});
