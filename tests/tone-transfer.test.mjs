@@ -54,3 +54,10 @@ test('the serial adapter exposes only the three required channels',async()=>{
     await assert.rejects(svc.getCharacteristic('voice'));
   }finally{await dev.gatt.disconnect();}
 });
+
+test('Bluetooth voice and separate sound selection have distinct controls', async()=>{
+  const text=await (await import('node:fs/promises')).readFile('index.html','utf8');
+  assert.doesNotMatch(text.slice(text.indexOf('id="otaAudioBox"'),text.indexOf('id="separateSounds"')),/data-tones/);
+  const card=text.slice(text.indexOf('id="separateSounds"'),text.indexOf('id="otaIntsBox"'));
+  assert.match(card,/toneChoose[\s\S]*uploadBtn" id="toneSend" disabled[\s\S]*toneDialog[\s\S]*toneApply/);
+});

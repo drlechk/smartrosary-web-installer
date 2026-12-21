@@ -603,3 +603,7 @@ main[data-new-device] #separateSounds, #separateSounds[hidden], #toneProgress[hi
 #toneStatus:empty {display:none}
 #toneDialog .tone-actions {display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
 #toneDialog .tone-actions button {margin:0}
+
+#separateSounds :is(#toneProgress:not([hidden]), #toneStatus:not(:empty)) {display:block;margin:.6em auto;width:100%}
+#separateSounds #toneChoose {display:block;margin:.75em auto}
+#toneSelection:empty {display:none}

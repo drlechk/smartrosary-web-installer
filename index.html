@@ -553,7 +553,7 @@
       <div class="uploadBox" id="otaAudioBox">
         <h2 id="audioTitle">Upload audio via Bluetooth</h2>
         <p class="hint version-hint" id="audioVersionHint" aria-live="polite"></p>
-        <p class="hint" id="audioBleHint">Audio is installed only on the ESP32-S3 AMOLED rosary.</p>
+        <p class="hint" id="audioBleHint">On an S3 AMOLED, the voice package replaces the internal voice and restores the default sound themes. Then choose your own themes under “Status and notification sounds”. The SD card stays unchanged.</p>
         <p class="hint">
           <span data-audio-preview-hint>Audio voices can be previewed before installing.</span>
           <a href="https://drlechk.github.io/smartrosary-audio/" target="_blank" rel="noopener" data-audio-preview-link>Open audio preview</a>
@@ -562,7 +562,6 @@
           <label for="audioBackendBle" data-audio-backend-label>Audio set:</label>
           <select id="audioBackendBle"><option value="omnivoice" selected>OmniVoice</option><option value="chatterbox">Chatterbox</option></select>
           <select id="audioFileSelect" aria-label="Audio language and voice"></select>
-                <details data-tones hidden><summary></summary><p class="hint"></p><div></div><output aria-live="polite"></output><button type="button"></button></details>
         </div>
         <div style="text-align: center; margin-top: 1em;">
           <button id="uploadAudioBtn" class="uploadBtn">Connect & Upload</button>
@@ -572,16 +571,19 @@
       <section id="separateSounds" class="uploadBox" aria-labelledby="toneTitle">
         <h2 id="toneTitle" data-tone-label="toneTitle"></h2>
         <p class="hint" data-tone-label="toneInfo"></p>
-        <button type="button" class="uploadBtn" id="toneChoose"></button>
+        <button type="button" id="toneChoose" aria-haspopup="dialog"></button>
+        <p id="toneSelection" class="hint" aria-live="polite"></p>
+        <progress hidden id="toneProgress" max="100" aria-labelledby="toneTitle"></progress>
+        <output id="toneStatus" aria-live="polite"></output>
+        <button type="button" class="uploadBtn" id="toneSend" disabled></button>
         <dialog id="toneDialog" aria-labelledby="toneHeading" aria-describedby="toneHelp">
           <h2 id="toneHeading" data-tone-label="toneTitle"></h2>
           <p class="hint" id="toneHelp" data-tone-label="toneInfo"></p>
           <div id="toneOptions"></div>
-          <progress hidden id="toneProgress" max="100" aria-labelledby="toneHeading"></progress>
-          <output id="toneStatus" aria-live="polite"></output>
+          <output id="toneCount" aria-live="polite"></output>
           <div class="tone-actions">
             <button type="button" id="toneClose" data-tone-label="toneClose"></button>
-            <button type="button" class="uploadBtn" id="toneSend" disabled></button>
+            <button type="button" class="uploadBtn" id="toneApply">OK</button>
           </div>
         </dialog>
       </section>
@@ -850,7 +852,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v2.05-OTA.zip" download>Firmware 2.05 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v2.06-OTA.zip" download>Firmware 2.06 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
@@ -2142,7 +2144,7 @@
           alert(msg);
           return;
         }
-        const path = window.soundPicker ? window.soundPicker.path(audio) : audio.path;
+        const path = audio.path;
         if (!path) {
           window.GlobalUI?.error(t('errorAudioMissing'));
           return;

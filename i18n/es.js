@@ -125,7 +125,7 @@ window.SmartRosaryLocales.es = (FW_VERSION, LANG_VERSION) => ({
   audioBackendLabel: "Conjunto de audio:",
   audioLanguageLabel: "Idioma del audio:",
   audioUsbHint: "El audio solo se instala en el rosario ESP32-S3 AMOLED. Otras placas ignoran esta selección.",
-  audioBleHint: "La subida de audio solo esta disponible para el rosario ESP32-S3 AMOLED.",
+  audioBleHint: "En el S3 AMOLED, el paquete de voz sustituye la voz interna y restablece los sonidos predeterminados. Después puedes elegir otros en «Sonidos de estado y avisos». La tarjeta SD no se modifica.",
   audioPreviewHint: "Las voces de audio se pueden escuchar antes de instalarlas.",
   audioPreviewLink: "Abrir vista previa de audio",
   audioManifestLoading: "Cargando paquetes de audio…",

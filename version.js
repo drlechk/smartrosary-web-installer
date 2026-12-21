@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.05";
+window.SMARTROSARY_VERSION = "v2.06";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "A thin scrollbar on the right shows when you can read more of an intention. Swipe up to continue reading.",
-  "de": "Bei langen Anliegen erscheint rechts ein feiner Scrollbalken. Wische nach oben, um weiterzulesen.",
-  "pl": "Przy długich intencjach z prawej strony pojawia się cienki pasek przewijania. Przesuń palcem w górę, aby czytać dalej.",
-  "fr": "Une fine barre de défilement apparaît à droite des intentions longues. Balayez vers le haut pour poursuivre la lecture.",
-  "es": "En las intenciones largas aparece una barra fina a la derecha. Desliza hacia arriba para seguir leyendo.",
-  "pt": "Nas intenções longas aparece uma barra fina à direita. Deslize para cima para continuar a ler.",
-  "it": "Per le intenzioni lunghe appare una barra sottile a destra. Scorri verso l’alto per proseguire."
+  "en": "In Prayers, Intention opens the full text directly. Tap Pray to start. On audio models, the Dashboard can read and replace internal voices and sounds. The rectangular S3 also supports direct file management.",
+  "de": "Im Gebetsmenü öffnet „Anliegen“ direkt den Text. Tippe auf „Beten“, um zu beginnen. Bei Audiomodellen zeigt das Dashboard die interne Stimme und Töne und kann sie ersetzen. Beim rechteckigen S3 kannst du auch die Dateien direkt verwalten.",
+  "pl": "W menu modlitw „Intencja” otwiera od razu tekst. Naciśnij „Módl się”, aby rozpocząć. W modelach z dźwiękiem panel pokazuje i zmienia głos oraz dźwięki. Na prostokątnym S3 można też zarządzać plikami.",
+  "fr": "Dans les prières, ouvrez directement le texte de l’intention. Touchez « Prier » pour commencer. Le tableau de bord affiche et remplace la voix et les sons des modèles audio. Il gère aussi les fichiers du S3 rectangulaire.",
+  "es": "En Oraciones, Intención abre el texto directamente. Pulsa Rezar para empezar. El panel permite consultar y cambiar la voz y los tonos internos en modelos de audio y gestionar los archivos del S3 rectangular.",
+  "pt": "Nas orações, a intenção abre logo o texto. Toque em Rezar para começar. O painel permite consultar e mudar a voz e os sons internos nos modelos com áudio e gerir os ficheiros do S3 retangular.",
+  "it": "Nel menu delle preghiere, Intenzione apre direttamente il testo. Tocca Prega per iniziare. Il pannello mostra e cambia la voce e i suoni interni sui modelli audio e gestisce i file sul modello S3 rettangolare."
 };

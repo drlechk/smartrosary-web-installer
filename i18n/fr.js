@@ -125,7 +125,7 @@ window.SmartRosaryLocales.fr = (FW_VERSION, LANG_VERSION) => ({
   audioBackendLabel: "Jeu audio :",
   audioLanguageLabel: "Langue audio :",
   audioUsbHint: "L’audio est installé uniquement sur le chapelet ESP32-S3 AMOLED. Les autres cartes ignorent cette sélection.",
-  audioBleHint: "Le televersement audio est disponible uniquement pour le chapelet ESP32-S3 AMOLED.",
+  audioBleHint: "Sur le S3 AMOLED, le pack vocal remplace la voix interne et rétablit les sons par défaut. Choisissez ensuite vos thèmes dans « Sons d’état et de notification ». La carte SD reste intacte.",
   audioPreviewHint: "Les voix audio peuvent être écoutées avant l’installation.",
   audioPreviewLink: "Ouvrir l’aperçu audio",
   audioManifestLoading: "Chargement des paquets audio…",

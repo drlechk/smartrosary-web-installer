@@ -280,6 +280,13 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.06
+
+Open Intention in Prayers to read the full text before praying. On S3 audio
+devices, use the Dashboard file browser to check installed voices and sounds.
+For a separate sound transfer, select one to three sounds, press OK and then
+Connect & Upload. A Bluetooth voice pack restores the included default tones.
+
 ### Firmware 2.05
 
 A thin scrollbar on the intention reader shows when the text extends beyond the

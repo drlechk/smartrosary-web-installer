@@ -125,7 +125,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   audioBackendLabel: "Audio set:",
   audioLanguageLabel: "Audio language:",
   audioUsbHint: "Audio is installed only on the ESP32-S3 AMOLED rosary. Other boards ignore this selection.",
-  audioBleHint: "Audio upload is available only for the ESP32-S3 AMOLED rosary.",
+  audioBleHint: "On an S3 AMOLED, the voice package replaces the internal voice and restores the default sound themes. Then choose your own themes under “Status and notification sounds”. The SD card stays unchanged.",
   audioPreviewHint: "Audio voices can be previewed before installing.",
   audioPreviewLink: "Open audio preview",
   audioManifestLoading: "Loading audio packages…",

@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.06",
+    "releaseCommit": "a085f41",
+    "changes": [
+      {
+        "hash": "a085f41",
+        "text": "In Prayers, Intention opens the full text directly. Tap Pray to start. On audio models, the Dashboard can read and replace internal voices and sounds. The rectangular S3 also supports direct file management."
+      }
+    ]
+  },
+  {
     "version": "v2.05",
     "releaseCommit": "25adfd7",
     "changes": [

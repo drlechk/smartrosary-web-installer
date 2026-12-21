@@ -65,7 +65,7 @@ export async function openUsbDevice(uuid, port = null, timeout = 6000) {
     const task = queue.then(() => new Promise((resolve, reject) => {
       if (!device.gatt.connected) return reject(lost());
       const seq = ++sequence;
-      const timer = setTimeout(() => shutdown(new Error('USB_TIMEOUT')), op === 'X' ? 600 : timeout);
+      const timer = setTimeout(() => shutdown(new Error('USB_TIMEOUT')), op === 'X' ? 600 : id === 5 || (id === 14 && data?.startsWith('7102')) ? Math.max(timeout,45000) : timeout);
       pending = { id, seq, finish(err, value) {
         clearTimeout(timer);
         pending = null;

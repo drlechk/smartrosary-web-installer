@@ -125,7 +125,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   audioBackendLabel: "Zestaw audio:",
   audioLanguageLabel: "Język audio:",
   audioUsbHint: "Audio jest instalowane tylko na różańcu ESP32-S3 AMOLED. Inne płytki ignorują ten wybór.",
-  audioBleHint: "Wgrywanie audio jest dostępne tylko dla różańca ESP32-S3 AMOLED.",
+  audioBleHint: "W modelu S3 AMOLED pakiet głosowy zastępuje głos w pamięci wewnętrznej i przywraca domyślne dźwięki. Własne motywy wybierz później w sekcji „Dźwięki stanu i powiadomień”. Karta SD pozostaje bez zmian.",
   audioPreviewHint: "Głosy audio można odsłuchać przed instalacją.",
   audioPreviewLink: "Otwórz podgląd audio",
   audioManifestLoading: "Ładowanie pakietów audio…",

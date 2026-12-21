@@ -210,3 +210,15 @@ test('the optional storage tip specifies the card type, capacity and filesystem 
     assert.match(sdExpand,/microSDHC.*32 G[Bo].*FAT32/u,lang);
   }
 });
+
+test('Bluetooth voice packages never inherit a hidden USB tone selection', () => {
+  const page = readFileSync('index.html','utf8');
+  const audio = page.slice(page.indexOf('id="otaAudioBox"'),page.indexOf('id="separateSounds"'));
+  assert.match(audio,/id="audioFileSelect"/);
+  assert.doesNotMatch(audio,/data-tones|toneOptions/);
+  assert.equal(page.match(/<details data-tones/g)?.length,1);
+  assert.equal(page.match(/id="toneOptions"/g)?.length,1);
+  const send = page.slice(page.indexOf('async function startAudioBluetooth'),page.indexOf('function crc32',page.indexOf('async function startAudioBluetooth')));
+  assert.match(send,/const path = audio.path/);
+  assert.doesNotMatch(send,/soundPicker/);
+});

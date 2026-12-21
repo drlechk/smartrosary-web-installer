@@ -130,10 +130,12 @@ const toneTransfer = (() => {
     const grid=card.closest('.action-grid');
     const usb=()=>grid.dataset.transport==='USB';
     let busy=false;
-    const selected=new Set();
+    let selected=new Set();
+    let saved=[];
     function labels() {
       for (const el of document.querySelectorAll('[data-tone-label]')) el.textContent=t(el.dataset.toneLabel);
-      launch.textContent=t('toneChoose')+' · '+grid.dataset.transport;
+      launch.textContent=t('toneChoose');
+      sync();
       card.hidden=usb() && !S3_AMOLED_HARDWARE_IDS.has(get('firmwareHardware').value);
     }
     new MutationObserver(labels).observe(grid,{attributes:true,attributeFilter:['data-transport']});
@@ -148,19 +150,27 @@ const toneTransfer = (() => {
     }
     function sync() {
       for (const c of list.querySelectorAll('input')) c.disabled=busy || (!c.checked && selected.size>=3);
-      send.disabled=busy || !selected.size;
+      send.disabled=busy || !saved.length;
+      launch.disabled=busy;
+      get('toneSelection').textContent=saved.map(x=>x.names[currentLang]||x.names.en).join(' · ');
+      get('toneCount').textContent=selected.size+'/3';
+      get('toneApply').disabled=busy || !list.childElementCount;
       close.disabled=busy;
-      send.textContent=t('toneSend')+' ('+selected.size+'/3)';
+      send.textContent=t('connectUpload');
     }
     function pause() { list.querySelectorAll('audio').forEach(el=>el.pause()); }
     close.onclick=()=>dialog.close();
+    get('toneApply').onclick=()=>{
+      saved=Array.from(selected);
+      sync();dialog.close();status('');
+    };
     dialog.oncancel=e=>{ if (busy) e.preventDefault(); };
-    dialog.onclose=pause;
+    dialog.onclose=()=>{pause();send.textContent=t('connectUpload');};
     launch.onclick=async()=>{
       if (busy || dialog.open) return;
-      selected.clear();
+      selected=new Set();
       list.replaceChildren();
-      sync();status('statusPreparing');dialog.showModal();
+      sync();status('');get('toneCount').textContent=t('statusPreparing');dialog.showModal();
       try {
         const catalog=await loadAudioManifest();
         if (!dialog.open) return;
@@ -169,6 +179,7 @@ const toneTransfer = (() => {
           const input=document.createElement('input'), name=document.createElement('span');
           const audio=document.createElement('audio');
           input.type='checkbox';
+          if(saved.some(x=>x.id===theme.id)){input.checked=true;selected.add(theme);}
           name.textContent=theme.names[currentLang] || theme.names.en;
           input.onchange=()=>{
             if (input.checked && selected.size<3) selected.add(theme);
@@ -181,13 +192,13 @@ const toneTransfer = (() => {
           label.append(input,name);row.append(label,audio);list.append(row);
         }
         status('');sync();
-      } catch { status('toneFailed'); }
+      } catch { get('toneCount').textContent=t('toneFailed'); }
     };
     send.onclick=async()=>{
-      if (busy || !selected.size) return;
+      if (busy || !saved.length || dialog.open) return;
       busy=true;sync();pause();status('statusConnecting');
       try {
-        await run(usb(),Array.from(selected),status);
+        await run(usb(),saved,status);
         status('toneDone');
       } catch (e) {
         status(t(e.message)?e.message:e.name==='NotFoundError'?'':'toneFailed');
