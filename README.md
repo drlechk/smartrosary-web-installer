@@ -280,6 +280,17 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.08
+
+The larger calibration controls place Cancel between Start and Reset.
+Reset still requires confirmation. On the rectangular S3, Card info and
+Backup have separate rows. The progress bar follows writing and verification.
+Card info counts all completed backup files. The restore list shows the
+twelve most recent entries.
+
+The partition layout and language pack 1.54 are unchanged. Updating from
+2.07 only requires the firmware image for your board and orientation.
+
 ### Firmware 2.07
 
 On a rectangular S3, open Settings → SD card → Backup. Confirm a save

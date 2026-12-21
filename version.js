@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.07";
+window.SMARTROSARY_VERSION = "v2.08";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "On rectangular S3 devices, save settings, intentions, history and personal images to microSD. Confirm on the device and keep the unencrypted card safe. S3 diagnostics estimate charge cycles from this update onward. C3 improves the switch to battery power after USB removal.",
-  "de": "Auf dem rechteckigen S3 kannst du Einstellungen, Anliegen, Verlauf und eigene Bilder auf microSD sichern. Bestätige am Gerät und bewahre die Karte sicher auf. Die Sicherung ist unverschlüsselt. Die S3-Diagnose schätzt ab diesem Update die Ladezyklen. Beim C3 wurde die Umschaltung auf Akku nach dem Abziehen von USB überarbeitet.",
-  "pl": "Na prostokątnym S3 możesz zapisać ustawienia, intencje, historię i własne zdjęcia na karcie microSD. Potwierdź na urządzeniu. Kopia nie jest szyfrowana, więc chroń kartę. Od tej aktualizacji diagnostyka S3 szacuje liczbę cykli ładowania. W C3 poprawiono przełączanie na akumulator po odłączeniu USB.",
-  "fr": "Sur le S3 rectangulaire, sauvegardez les réglages, les intentions, l’historique et vos images sur microSD. Confirmez sur l’appareil et protégez la carte car la sauvegarde est en clair. Le S3 estime les cycles de charge à partir de cette mise à jour. Le C3 gère mieux le passage sur batterie au retrait du câble USB.",
-  "es": "En el S3 rectangular, guarda los ajustes, las intenciones, el historial y tus fotos en la microSD. Confirma en el dispositivo y protege la tarjeta porque la copia no está cifrada. El S3 estima los ciclos de carga desde esta actualización. En el C3 se ha mejorado el cambio a batería al desconectar el USB.",
-  "pt": "No S3 retangular, guarde as definições, as intenções, o histórico e as suas imagens no cartão microSD. Confirme no dispositivo e proteja o cartão, pois a cópia não é cifrada. O S3 estima os ciclos de carga a partir desta atualização. No C3 melhorou a passagem para a bateria ao desligar o cabo USB.",
-  "it": "Sul modello S3 rettangolare salva impostazioni, intenzioni, cronologia e foto personali sulla microSD. Conferma sul dispositivo e custodisci la scheda perché il backup non è cifrato. Da questo aggiornamento il modello S3 stima i cicli di ricarica. Sul C3 è migliorato il passaggio alla batteria quando si scollega il cavo USB."
+  "en": "Touch calibration now has larger buttons with Cancel between Start and Reset. On the rectangular S3, Card info and Backup are separate rows. See backup progress and the number of saved backups on the microSD card.",
+  "de": "Die Touch-Kalibrierung hat größere Tasten. „Abbrechen“ liegt zwischen „Start“ und „Zurücksetzen“. Auf dem rechteckigen S3 stehen „Karteninfo“ und „Backup“ untereinander. Beim Sichern siehst du den Fortschritt und in der Karteninfo die Anzahl der Sicherungen.",
+  "pl": "Przyciski kalibracji dotyku są większe. Przycisk „Anuluj” oddziela rozpoczęcie od zerowania. Na prostokątnym S3 informacje o karcie i kopie zapasowe mają osobne wiersze. Widać też postęp zapisu i liczbę kopii na karcie microSD.",
+  "fr": "Les boutons du calibrage tactile sont plus grands. « Annuler » sépare le démarrage de la réinitialisation. Sur le S3 rectangulaire, les informations de la carte et les sauvegardes ont chacune leur ligne. Vous pouvez suivre la progression et voir le nombre de sauvegardes.",
+  "es": "Los botones de calibración táctil son más grandes. «Cancelar» queda entre el inicio y el restablecimiento. En el S3 rectangular, la información de la tarjeta y las copias ocupan filas separadas. Verás el progreso y el número de copias guardadas.",
+  "pt": "Os botões da calibração do toque são maiores. «Cancelar» fica entre o início e a reposição. No S3 retangular, as informações do cartão e as cópias de segurança ocupam linhas distintas. Podes acompanhar o progresso e ver o número de cópias.",
+  "it": "I pulsanti della calibrazione tattile sono più grandi. «Annulla» separa l’avvio dal ripristino. Sul modello S3 rettangolare, le informazioni della scheda e i backup occupano righe separate. Puoi seguire l’avanzamento e vedere il numero di backup salvati."
 };

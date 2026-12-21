@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.08",
+    "releaseCommit": "b727ef2",
+    "changes": [
+      {
+        "hash": "b727ef2",
+        "text": "Touch calibration now has larger buttons with Cancel between Start and Reset. On the rectangular S3, Card info and Backup are separate rows. See backup progress and the number of saved backups on the microSD card."
+      }
+    ]
+  },
+  {
     "version": "v2.07",
     "releaseCommit": "1cb3de8",
     "changes": [
