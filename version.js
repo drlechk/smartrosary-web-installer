@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.06";
+window.SMARTROSARY_VERSION = "v2.07";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "In Prayers, Intention opens the full text directly. Tap Pray to start. On audio models, the Dashboard can read and replace internal voices and sounds. The rectangular S3 also supports direct file management.",
-  "de": "Im Gebetsmenü öffnet „Anliegen“ direkt den Text. Tippe auf „Beten“, um zu beginnen. Bei Audiomodellen zeigt das Dashboard die interne Stimme und Töne und kann sie ersetzen. Beim rechteckigen S3 kannst du auch die Dateien direkt verwalten.",
-  "pl": "W menu modlitw „Intencja” otwiera od razu tekst. Naciśnij „Módl się”, aby rozpocząć. W modelach z dźwiękiem panel pokazuje i zmienia głos oraz dźwięki. Na prostokątnym S3 można też zarządzać plikami.",
-  "fr": "Dans les prières, ouvrez directement le texte de l’intention. Touchez « Prier » pour commencer. Le tableau de bord affiche et remplace la voix et les sons des modèles audio. Il gère aussi les fichiers du S3 rectangulaire.",
-  "es": "En Oraciones, Intención abre el texto directamente. Pulsa Rezar para empezar. El panel permite consultar y cambiar la voz y los tonos internos en modelos de audio y gestionar los archivos del S3 rectangular.",
-  "pt": "Nas orações, a intenção abre logo o texto. Toque em Rezar para começar. O painel permite consultar e mudar a voz e os sons internos nos modelos com áudio e gerir os ficheiros do S3 retangular.",
-  "it": "Nel menu delle preghiere, Intenzione apre direttamente il testo. Tocca Prega per iniziare. Il pannello mostra e cambia la voce e i suoni interni sui modelli audio e gestisce i file sul modello S3 rettangolare."
+  "en": "On rectangular S3 devices, save settings, intentions, history and personal images to microSD. Confirm on the device and keep the unencrypted card safe. S3 diagnostics estimate charge cycles from this update onward. C3 improves the switch to battery power after USB removal.",
+  "de": "Auf dem rechteckigen S3 kannst du Einstellungen, Anliegen, Verlauf und eigene Bilder auf microSD sichern. Bestätige am Gerät und bewahre die Karte sicher auf. Die Sicherung ist unverschlüsselt. Die S3-Diagnose schätzt ab diesem Update die Ladezyklen. Beim C3 wurde die Umschaltung auf Akku nach dem Abziehen von USB überarbeitet.",
+  "pl": "Na prostokątnym S3 możesz zapisać ustawienia, intencje, historię i własne zdjęcia na karcie microSD. Potwierdź na urządzeniu. Kopia nie jest szyfrowana, więc chroń kartę. Od tej aktualizacji diagnostyka S3 szacuje liczbę cykli ładowania. W C3 poprawiono przełączanie na akumulator po odłączeniu USB.",
+  "fr": "Sur le S3 rectangulaire, sauvegardez les réglages, les intentions, l’historique et vos images sur microSD. Confirmez sur l’appareil et protégez la carte car la sauvegarde est en clair. Le S3 estime les cycles de charge à partir de cette mise à jour. Le C3 gère mieux le passage sur batterie au retrait du câble USB.",
+  "es": "En el S3 rectangular, guarda los ajustes, las intenciones, el historial y tus fotos en la microSD. Confirma en el dispositivo y protege la tarjeta porque la copia no está cifrada. El S3 estima los ciclos de carga desde esta actualización. En el C3 se ha mejorado el cambio a batería al desconectar el USB.",
+  "pt": "No S3 retangular, guarde as definições, as intenções, o histórico e as suas imagens no cartão microSD. Confirme no dispositivo e proteja o cartão, pois a cópia não é cifrada. O S3 estima os ciclos de carga a partir desta atualização. No C3 melhorou a passagem para a bateria ao desligar o cabo USB.",
+  "it": "Sul modello S3 rettangolare salva impostazioni, intenzioni, cronologia e foto personali sulla microSD. Conferma sul dispositivo e custodisci la scheda perché il backup non è cifrato. Da questo aggiornamento il modello S3 stima i cicli di ricarica. Sul C3 è migliorato il passaggio alla batteria quando si scollega il cavo USB."
 };

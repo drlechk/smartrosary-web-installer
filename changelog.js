@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.07",
+    "releaseCommit": "1cb3de8",
+    "changes": [
+      {
+        "hash": "1cb3de8",
+        "text": "On rectangular S3 devices, save settings, intentions, history and personal images to microSD. Confirm on the device and keep the unencrypted card safe. S3 diagnostics estimate charge cycles from this update onward. C3 improves the switch to battery power after USB removal."
+      }
+    ]
+  },
+  {
     "version": "v2.06",
     "releaseCommit": "a085f41",
     "changes": [

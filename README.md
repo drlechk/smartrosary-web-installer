@@ -280,6 +280,20 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.07
+
+On a rectangular S3, open Settings → SD card → Backup. Confirm a save
+or restore on the device. Protect the card because the archives are
+unencrypted. They include preferences, statistics, history, intentions,
+schedules and personal internal pictures. Gallery templates, audio and
+files already on the card are excluded. Restore on the same display
+orientation. Keep a second copy off the card.
+
+S3 diagnostics estimate charge cycles from observed charging since the
+update. The C3 rechecks USB power when switching to battery operation.
+All five images retain the existing partition map and language pack 1.54.
+Use the firmware for your board and orientation. No full erase is needed.
+
 ### Firmware 2.06
 
 Open Intention in Prayers to read the full text before praying. On S3 audio
