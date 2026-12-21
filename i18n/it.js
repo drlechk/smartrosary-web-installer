@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.it = (FW_VERSION, LANG_VERSION) => ({
+  toneTitle: "Suoni di stato e avvisi",
+  toneInfo: "Sostituisci i temi sonori interni di S3 AMOLED dal firmware 2.04. Scegli da uno a tre temi. La voce e la scheda SD rimangono invariate.",
+  toneChoose: "Scegli suoni",
+  toneSend: "Trasferisci suoni",
+  toneClose: "Chiudi",
+  toneConsent: "Autorizza la connessione sul rosario.",
+  toneDone: "Suoni installati. Seleziona un tema sul rosario.",
+  toneVersion: "Serve un S3 AMOLED con firmware 2.04 o successivo.",
+  toneInvalid: "Impossibile verificare il file audio.",
+  toneFull: "Spazio insufficiente. Scegli meno suoni.",
+  toneFailed: "Trasferimento non confermato. Controlla la connessione e i suoni installati prima di riprovare.",
   wallpaperPackage: "Pacchetto sfondi",
   paintedPackage: "Dipinti (predefinito)",
   graphicPackage: "Illustrazioni",

@@ -437,22 +437,23 @@
       window.GlobalUI = GlobalUI;
       document.addEventListener('DOMContentLoaded', () => GlobalUI.reset());
     </script>
-    <script src="i18n/pl.js?setup=10"></script>
-    <script src="i18n/en.js?setup=10"></script>
-    <script src="i18n/de.js?setup=10"></script>
-    <script src="i18n/es.js?setup=10"></script>
-    <script src="i18n/fr.js?setup=10"></script>
-    <script src="i18n/it.js?setup=10"></script>
-    <script src="i18n/pt.js?setup=10"></script>
+    <script src="i18n/pl.js?setup=11"></script>
+    <script src="i18n/en.js?setup=11"></script>
+    <script src="i18n/de.js?setup=11"></script>
+    <script src="i18n/es.js?setup=11"></script>
+    <script src="i18n/fr.js?setup=11"></script>
+    <script src="i18n/it.js?setup=11"></script>
+    <script src="i18n/pt.js?setup=11"></script>
     <script src="intentions-nvs.js?usb=4"></script>
     <script src="intentions-catalog.js?setup=11"></script>
     <script src="audio-catalog.js"></script>
-    <script src="sound-picker.js?setup=10"></script>
+    <script defer src="tone-transfer.js"></script>
+    <script src="sound-picker.js?setup=11"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=3"></script>
     <link rel="stylesheet" href="design/rosary-frame.css?setup=10">
     <link rel="stylesheet" href="design/base.css?setup=10">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=10"></script>
+  <script defer src="design/site.js?setup=11"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -567,6 +568,23 @@
           <button id="uploadAudioBtn" class="uploadBtn">Connect & Upload</button>
         </div>
       </div>
+
+      <section id="separateSounds" class="uploadBox" aria-labelledby="toneTitle">
+        <h2 id="toneTitle" data-tone-label="toneTitle"></h2>
+        <p class="hint" data-tone-label="toneInfo"></p>
+        <button type="button" class="uploadBtn" id="toneChoose"></button>
+        <dialog id="toneDialog" aria-labelledby="toneHeading" aria-describedby="toneHelp">
+          <h2 id="toneHeading" data-tone-label="toneTitle"></h2>
+          <p class="hint" id="toneHelp" data-tone-label="toneInfo"></p>
+          <div id="toneOptions"></div>
+          <progress hidden id="toneProgress" max="100" aria-labelledby="toneHeading"></progress>
+          <output id="toneStatus" aria-live="polite"></output>
+          <div class="tone-actions">
+            <button type="button" id="toneClose" data-tone-label="toneClose"></button>
+            <button type="button" class="uploadBtn" id="toneSend" disabled></button>
+          </div>
+        </dialog>
+      </section>
 
       <!-- Bluetooth: Intentions -->
       <div class="uploadBox" id="otaIntsBox">
@@ -832,7 +850,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v2.03-OTA.zip" download>Firmware 2.03 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v2.04-OTA.zip" download>Firmware 2.04 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
@@ -2247,6 +2265,6 @@
     </script>
     <script src="design/gallery.js"></script>
     <script src="wallpaper-fs.js"></script>
-    <script src="wallpaper-packages.js?setup=10"></script>
+    <script src="wallpaper-packages.js?setup=11"></script>
   </body>
 </html>

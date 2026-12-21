@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.04",
+    "releaseCommit": "ea00275",
+    "changes": [
+      {
+        "hash": "ea00275",
+        "text": "Update one to three internal sound themes separately via USB or Bluetooth on S3 AMOLED. The voice and SD card stay unchanged."
+      }
+    ]
+  },
+  {
     "version": "v2.03",
     "releaseCommit": "236f3a9",
     "changes": [

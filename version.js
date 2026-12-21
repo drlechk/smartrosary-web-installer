@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.03";
+window.SMARTROSARY_VERSION = "v2.04";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,10 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Use the dashboard via USB on supported boards. C3 stays on Bluetooth. Follow SD setup progress on rectangular models. Prayer transitions load pictures before sliding.",
-  "de": "Verbinde das Dashboard auf unterstützten Geräten per USB. Der C3 bleibt bei Bluetooth. Rechteckige Modelle zeigen den Fortschritt der SD-Einrichtung. Gebetsbilder werden vor dem Wechsel geladen.",
-  "pl": "Połącz obsługiwany różaniec z panelem przez USB. C3 nadal korzysta z Bluetooth. Modele prostokątne pokazują postęp przygotowania karty SD. Obraz wczytuje się przed zmianą ekranu.",
-  "fr": "Reliez les appareils compatibles au tableau de bord par USB. Le C3 garde le Bluetooth. Les modèles rectangulaires affichent la progression de la configuration SD. Les images se chargent avant la transition.",
-  "es": "Conecta los modelos compatibles al panel por USB. El C3 usa Bluetooth. Los modelos rectangulares muestran el progreso de configuración de la SD. Las imágenes se cargan antes de la transición.",
-  "pt": "Ligue os modelos compatíveis ao painel por USB. O C3 usa Bluetooth. Os modelos retangulares mostram o progresso da configuração do cartão SD. As imagens são carregadas antes da transição."
+  "en": "Update one to three internal sound themes separately via USB or Bluetooth on S3 AMOLED. The voice and SD card stay unchanged.",
+  "de": "Auf dem S3 AMOLED kannst du ein bis drei Klangthemen separat per USB oder Bluetooth übertragen. Stimme und SD-Karte bleiben unverändert.",
+  "pl": "Na S3 AMOLED można osobno przesłać od jednego do trzech motywów dźwiękowych przez USB lub Bluetooth. Głos i karta SD pozostają bez zmian.",
+  "fr": "Sur S3 AMOLED, transférez séparément un à trois thèmes sonores par USB ou Bluetooth. La voix et la carte SD restent inchangées.",
+  "es": "En el S3 AMOLED puedes transferir de uno a tres temas de sonido por separado mediante USB o Bluetooth. Se conservan la voz y la tarjeta SD.",
+  "pt": "No S3 AMOLED, transfira um a três temas sonoros separadamente por USB ou Bluetooth. A voz e o cartão SD mantêm-se inalterados.",
+  "it": "Su S3 AMOLED trasferisci da uno a tre temi sonori separatamente tramite USB o Bluetooth. Voce e scheda SD rimangono invariate."
 };

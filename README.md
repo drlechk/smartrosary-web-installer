@@ -280,6 +280,17 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.04
+
+On an existing S3 AMOLED (1.75, 1.8 portrait or landscape), open the dedicated
+status and notification sounds card under Bluetooth or USB. Preview and select
+one to three themes. Upload the complete selection and approve on the device.
+Only internal themes are replaced. There is no voice transfer, raw USB flashing
+or SD change. A later full voice installation includes its own tone selection.
+Wait for confirmation before disconnecting. If power fails during the file
+write, check the themes and repeat the upload. The older ESP32 and ESP32-C3
+share the version number and have no audio update action.
+
 ### Firmware 2.03
 
 Use the USB dashboard on ESP32-S3. The C3 uses Bluetooth. The rectangular

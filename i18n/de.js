@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
+  toneTitle: "Status- und Hinweistöne",
+  toneInfo: "Ersetze die internen Klangthemen deines S3 AMOLED ab Firmware 2.04. Wähle ein bis drei Themen. Stimme und SD-Karte bleiben unverändert.",
+  toneChoose: "Töne auswählen",
+  toneSend: "Töne übertragen",
+  toneClose: "Schließen",
+  toneConsent: "Erlaube die Verbindung auf deinem Rosary.",
+  toneDone: "Töne installiert. Wähle dein Klangthema am Rosary aus.",
+  toneVersion: "Du brauchst einen S3 AMOLED mit Firmware 2.04 oder neuer.",
+  toneInvalid: "Die Tondatei konnte nicht geprüft werden.",
+  toneFull: "Zu wenig Platz. Wähle weniger Töne.",
+  toneFailed: "Übertragung nicht bestätigt. Prüfe Verbindung und installierte Töne vor einem neuen Versuch.",
   wallpaperPackage: "Hintergrundpaket",
   paintedPackage: "Malerisch (Standard)",
   graphicPackage: "Grafisch",

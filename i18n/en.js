@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
+  toneTitle: "Status and notification sounds",
+  toneInfo: "Replace the internal sound themes on an AMOLED S3 with firmware 2.04 or later. Choose one to three. The voice and SD card stay unchanged.",
+  toneChoose: "Choose sounds",
+  toneSend: "Upload sounds",
+  toneClose: "Close",
+  toneConsent: "Confirm the connection on your rosary.",
+  toneDone: "Sounds installed. Select a theme on your rosary.",
+  toneVersion: "Requires an AMOLED S3 with firmware 2.04 or later.",
+  toneInvalid: "Sound file could not be verified.",
+  toneFull: "Not enough space. Choose fewer sounds.",
+  toneFailed: "Upload not confirmed. Check the connection and the installed sounds before retrying.",
   wallpaperPackage: "Wallpaper package",
   paintedPackage: "Painted (default)",
   graphicPackage: "Graphic",

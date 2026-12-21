@@ -1,6 +1,17 @@
 window.SmartRosaryLocales = window.SmartRosaryLocales || {};
 
 window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
+  toneTitle: "Dźwięki stanu i powiadomień",
+  toneInfo: "Zastąp wewnętrzne motywy dźwiękowe na S3 AMOLED z oprogramowaniem od 2.04. Wybierz od jednego do trzech. Głos i karta SD pozostaną bez zmian.",
+  toneChoose: "Wybierz dźwięki",
+  toneSend: "Prześlij dźwięki",
+  toneClose: "Zamknij",
+  toneConsent: "Zezwól na połączenie na różańcu.",
+  toneDone: "Zainstalowano dźwięki. Wybierz motyw na różańcu.",
+  toneVersion: "Wymagany S3 AMOLED z oprogramowaniem 2.04 lub nowszym.",
+  toneInvalid: "Nie udało się zweryfikować dźwięku.",
+  toneFull: "Za mało miejsca. Wybierz mniej dźwięków.",
+  toneFailed: "Brak potwierdzenia. Przed kolejną próbą sprawdź połączenie i zainstalowane dźwięki.",
   wallpaperPackage: "Pakiet tapet",
   paintedPackage: "Malarskie (domyślne)",
   graphicPackage: "Graficzne",
