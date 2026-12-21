@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.03",
+    "releaseCommit": "236f3a9",
+    "changes": [
+      {
+        "hash": "236f3a9",
+        "text": "Use the dashboard via USB on supported boards. C3 stays on Bluetooth. Follow SD setup progress on rectangular models. Prayer transitions load pictures before sliding."
+      }
+    ]
+  },
+  {
     "version": "v2.02",
     "releaseCommit": "f1f6853",
     "changes": [

@@ -443,5 +443,95 @@
 
   // Share the NVS v2 page writer with the factory settings generator.
   global.SmartRosaryNvsBuilder = NvsBuilder;
-  global.IntentionsNVS = { parseIntentions, buildIntentionsBin };
+  // Device pages can be recycled, with old copies of the same key marked
+  // erased in the bitmap. Scan only live entries and join chunks by index,
+  // independent of physical page order. Never merge an ambiguous image.
+  function readInstalled(bytes) {
+    const check = valid => { if (!valid) throw Error('intentionsUnreadable'); };
+    check(bytes.length === 0x5000);
+    const crc = data => crc32.run(data, 0xffffffff) >>> 0;
+    const chunks = new Map(), indices = new Map(), namespaces = new Set();
+    let namespace, count;
+    for (let off=0; off<bytes.length; off+=PAGE_SIZE) {
+      const page = bytes.subarray(off,off+PAGE_SIZE);
+      if (allFF(page)) continue;
+      const view = new DataView(page.buffer,page.byteOffset,PAGE_SIZE);
+      check([CONSTS.STATE_ACTIVE,CONSTS.STATE_FULL].includes(view.getUint32(0,true)) &&
+        page[8]===CONSTS.VERSION2 && view.getUint32(28,true)===crc(page.subarray(4,28)));
+      const state = i => (page[32+(i>>2)] >> (2*(i%4))) & 3;
+      for(let i=0;i<MAX_ENTRIES;){
+        if(state(i)!==2){ check(state(i)!==1); i++; continue; }
+        const start=ENTRY_OFFSET+i*ENTRY_SIZE;
+        const entry=page.subarray(start,start+ENTRY_SIZE);
+        const [ns,type,span,chunk]=entry;
+        check(span>0 && i+span<=MAX_ENTRIES);
+        for(let j=i;j<i+span;j++)check(state(j)===2);
+        i+=span;
+        const key=readAsciiKey(entry);
+        check(view.getUint32(start+4,true)===crc(Uint8Array.of(...entry.slice(0,4),...entry.slice(8))));
+        const value=view.getUint32(start+24,true);
+        if(ns===0){
+          check(key==='intentions' && type===TYPES.U8 && !namespace && span===1);
+          namespace=entry[24];
+          continue;
+        }
+        namespaces.add(ns);
+        if(type===TYPES.I32){
+          check(key==='numIntentions' && count===undefined && span===1 && value<=32);
+          count=value;
+          continue;
+        }
+        check(/^(iS|i[TD]\d{1,2})$/.test(key));
+        if(type===TYPES.BLOB_DATA){
+          const n=view.getUint16(start+24,true);
+          const data=page.slice(start+32,start+32+n);
+          check(span===1+Math.ceil(n/32) && data.length===n && crc(data)===view.getUint32(start+28,true));
+          check(!chunks.has(key+':'+chunk));
+          chunks.set(key+':'+chunk,data);
+        } else {
+          check(type===TYPES.BLOB_IDX && span===1 && !indices.has(key) && value<=bytes.length);
+          indices.set(key,{size:value,parts:entry[28],first:entry[29]});
+        }
+      }
+    }
+    for(const id of namespaces)check(namespace===id);
+    check(count!==undefined || (indices.size===0 && chunks.size===0));
+    const text=key=>{
+      const idx=indices.get(key);
+      if(!idx){check(![...chunks.keys()].some(k=>k.startsWith(key+':')));return '';}
+      const data=new Uint8Array(idx.size);
+      let offset=0;
+      for(let n=0;n<idx.parts;n++){
+        const part=chunks.get(key+':'+(idx.first+n));
+        check(part && offset+part.length<=data.length);
+        data.set(part,offset); offset+=part.length;
+      }
+      check(offset===data.length);
+      return new TextDecoder('utf-8',{fatal:true}).decode(data);
+    };
+    return Array.from({length:count??0},(_,i)=>{
+      const title=text('iT'+i), desc=text('iD'+i);
+      check(title.trim() || desc.trim());
+      return {title,desc};
+    });
+  }
+
+  function mergeInstalled(existing,incoming) {
+    const slots=readInstalled(existing);
+    const selected=readInstalled(incoming);
+    if(!selected.length)throw Error('intentionsUnreadable');
+    const normalize=s=>s.normalize('NFC').trim().replace(/\s+/gu,' ');
+    const key=e=>JSON.stringify([normalize(e.title),normalize(e.desc)]);
+    const known=new Set(slots.map(key));
+    for(const entry of selected){
+      if(known.has(key(entry)))continue;
+      slots.push(entry);
+      known.add(key(entry));
+    }
+    if(slots.length>32)throw Error('intentionsTooMany');
+    const titles=slots.map(e=>e.title);
+    return buildIntentionsBin({numIntentions:slots.length,titles,descs:slots.map(e=>e.desc),iS:titles.join('\n')});
+  }
+
+  global.IntentionsNVS = { parseIntentions, buildIntentionsBin, mergeInstalled };
 })(window);

@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.02";
+window.SMARTROSARY_VERSION = "v2.03";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,10 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "New previous and next controls for sound themes. Rectangular models have larger SD controls, file counts by type and corrected landscape wallpaper transfers.",
-  "de": "Neue Tasten für das vorige und nächste Klangthema. Rechteckige Geräte erhalten größere SD-Tasten, Dateizähler nach Typ und eine korrigierte Bildübertragung im Querformat.",
-  "pl": "Nowe przyciski wyboru poprzedniego i następnego motywu dźwiękowego. Modele prostokątne mają większe przyciski karty SD i liczniki plików według typu. Poprawiono przesyłanie tapet w układzie poziomym.",
-  "fr": "Nouvelles commandes pour parcourir les thèmes sonores. Sur les modèles rectangulaires, les boutons SD sont plus grands, les fichiers sont comptés par type et le transfert des fonds en paysage est corrigé.",
-  "es": "Nuevos botones para elegir el tema de sonido anterior o siguiente. Los modelos rectangulares tienen botones SD más grandes, recuento por tipo de archivo y una corrección en el envío de fondos en horizontal.",
-  "pt": "Novos botões para percorrer os temas sonoros. Os modelos retangulares têm botões SD maiores, contagem por tipo de ficheiro e uma correção na transferência de fundos na horizontal.",
-  "it": "Nuovi pulsanti per scegliere il tema sonoro precedente o successivo. Sui modelli rettangolari i pulsanti SD sono più grandi, i file sono contati per tipo e il trasferimento degli sfondi in orizzontale è stato corretto."
+  "en": "Use the dashboard via USB on supported boards. C3 stays on Bluetooth. Follow SD setup progress on rectangular models. Prayer transitions load pictures before sliding.",
+  "de": "Verbinde das Dashboard auf unterstützten Geräten per USB. Der C3 bleibt bei Bluetooth. Rechteckige Modelle zeigen den Fortschritt der SD-Einrichtung. Gebetsbilder werden vor dem Wechsel geladen.",
+  "pl": "Połącz obsługiwany różaniec z panelem przez USB. C3 nadal korzysta z Bluetooth. Modele prostokątne pokazują postęp przygotowania karty SD. Obraz wczytuje się przed zmianą ekranu.",
+  "fr": "Reliez les appareils compatibles au tableau de bord par USB. Le C3 garde le Bluetooth. Les modèles rectangulaires affichent la progression de la configuration SD. Les images se chargent avant la transition.",
+  "es": "Conecta los modelos compatibles al panel por USB. El C3 usa Bluetooth. Los modelos rectangulares muestran el progreso de configuración de la SD. Las imágenes se cargan antes de la transición.",
+  "pt": "Ligue os modelos compatíveis ao painel por USB. O C3 usa Bluetooth. Os modelos retangulares mostram o progresso da configuração do cartão SD. As imagens são carregadas antes da transição."
 };

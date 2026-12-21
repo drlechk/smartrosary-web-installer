@@ -84,6 +84,7 @@ window.SmartRosaryLocales.fr = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Annuler",
   usbFirst: "Mémoire vide ou démo d’usine Waveshare détectée. L’installation complète avec effacement est sélectionnée pour la première utilisation.",
   usbCancelled: "Opération annulée. Aucune donnée écrite.",
+  intentionsPreserve: "Ajout des intentions impossible. Vérifiez la connexion et l’espace disponible (32 intentions, 20 Kio). Aucune donnée écrite.",
   usbUnsafe: "Partitions incompatibles ou données illisibles. Aucune écriture effectuée.",
   usbScope: "Décochez les éléments à conserver. Pour un appareil neuf, choisissez « Installation complète ».",
   otaRetry: "Si le transfert du micrologiciel par Bluetooth échoue, réessayez simplement. La version actuelle reste active jusqu’au transfert complet et à la vérification de la nouvelle version.",

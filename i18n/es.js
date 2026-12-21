@@ -84,6 +84,7 @@ window.SmartRosaryLocales.es = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Cancelar",
   usbFirst: "Se ha detectado memoria vacía o una demo de fábrica de Waveshare. Se ha seleccionado la instalación completa con borrado para el primer uso.",
   usbCancelled: "Se ha cancelado la operación sin escribir datos.",
+  intentionsPreserve: "No se pudieron añadir las intenciones. Comprueba la conexión y el espacio disponible (32 intenciones, 20 KiB). No se ha escrito nada.",
   usbUnsafe: "Particiones incompatibles o datos ilegibles. No se ha escrito nada.",
   usbScope: "Desmarca lo que quieras conservar. En un dispositivo nuevo, elige «Instalación completa».",
   otaRetry: "Si falla la carga del firmware por Bluetooth, vuelve a intentarlo. La versión actual sigue activa hasta que la nueva se haya transferido y verificado por completo.",

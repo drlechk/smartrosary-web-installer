@@ -84,6 +84,7 @@ window.SmartRosaryLocales.pl = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Anuluj",
   usbFirst: "Wykryto pustą pamięć lub fabryczną wersję demonstracyjną Waveshare. Do pierwszej instalacji wybrano pełną instalację z kasowaniem pamięci.",
   usbCancelled: "Anulowano. Niczego nie zapisano.",
+  intentionsPreserve: "Nie udało się bezpiecznie dodać intencji. Sprawdź połączenie i wolne miejsce (32 intencje, 20 KiB). Nic nie zapisano.",
   usbUnsafe: "Niezgodny układ partycji lub nieczytelne dane aktualizacji. Nic nie zapisano.",
   usbScope: "Odznacz elementy, które chcesz zachować. Na nowym urządzeniu wybierz „Pełna instalacja”.",
   otaRetry: "Jeśli przesyłanie oprogramowania przez Bluetooth się nie powiedzie, spróbuj ponownie. Obecna wersja pozostaje aktywna do czasu przesłania i sprawdzenia całej nowej wersji.",

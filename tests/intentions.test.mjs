@@ -236,3 +236,43 @@ test('after identification use only the correct layout and reject altered wordin
  layouts.portrait=['oops'];
  assert.throws(()=>catalogApi.buildSelection(source,['x'],'portrait'),/intentionsCatalogError/);
 });
+
+test('USB reinstallation keeps positions, skips identical texts and appends only new entries', () => {
+  const installed = catalogApi.buildSelection(catalog, ['package']).data;
+  const mixed = catalogApi.buildSelection(catalog,['single','package']).data;
+  const next = nvs.mergeInstalled(installed,mixed);
+  const updated = nvs.parseIntentions(nvs.mergeInstalled(next,mixed));
+  assert.deepEqual(plain(updated.titles),['January','February','Życie']);
+  assert.deepEqual(plain(updated.descs),['Peace','Hope','Módlmy się za rodzinę.\nMiłość 🕊️']);
+  const blank=new Uint8Array(20480).fill(255);
+  assert.deepEqual(nvs.parseIntentions(nvs.mergeInstalled(blank,installed)),nvs.parseIntentions(installed));
+  const corrupt = installed.slice();
+  corrupt[70]^=1;
+  assert.throws(()=>nvs.mergeInstalled(corrupt,mixed));
+  const titles = Array.from({length:32},(_,i)=>'Personal '+i);
+  const full = nvs.buildIntentionsBin({numIntentions:32,titles,descs:titles,iS:titles.join('\n')});
+  assert.throws(()=>nvs.mergeInstalled(full,mixed));
+  assert.deepEqual(plain(nvs.parseIntentions(full).titles),titles);
+});
+
+test('USB reads the installed intentions partition and verifies it before merging on C3 and S3',async()=>{
+  const {keepScheduledIntentions}=await import('../vendor/esp-web-tools/smartrosary-usb.js');
+  const previous = catalogApi.buildSelection(catalog,['package']).data;
+  const addition = catalogApi.buildSelection(catalog,['single']).data;
+  globalThis.IntentionsNVS=nvs;
+  try {
+    for(const [chip,address,md5] of [['ESP32-C3',0x2f0000,'813d1dd8ae40c45ab7060a4c3d976e2e'],['ESP32-S3',0x7f0000,'efb4c3be33fe833c4621b7b75faae412']]){
+      const loader={chip:{CHIP_NAME:chip},IS_STUB:true,flashMd5sum:async a=>a===0x8000?md5:'checksum',
+        async readFlash(a,n){assert.deepEqual([a,n],[address,20480]);return previous;},
+        transport:{async *read(){yield new Uint8Array(16);}},toHex:()=> 'checksum'};
+      const files=[{address,data:String.fromCharCode(...addition)}];
+      await keepScheduledIntentions(loader,files);
+      const result=nvs.parseIntentions(Uint8Array.from(files[0].data,c=>c.charCodeAt(0)));
+      assert.deepEqual(plain(result.titles),['January','February','Życie']);
+      const before=files[0].data;
+      loader.toHex=()=> 'incomplete';
+      await assert.rejects(keepScheduledIntentions(loader,files));
+      assert.equal(files[0].data,before);
+    }
+  }finally{delete globalThis.IntentionsNVS;}
+});

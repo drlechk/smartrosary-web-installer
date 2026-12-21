@@ -26,12 +26,32 @@ function sequenceCrc(seq) {
   return ~crc >>> 0;
 }
 
-async function selectedSlot(loader) {
-  const bytes = await loader.readFlash(0xe000, 0x2000);
-  requireValid(bytes.byteLength === 0x2000);
+async function readVerified(loader,address,length) {
+  const bytes = await loader.readFlash(address,length);
+  requireValid(bytes.byteLength === length);
   // This pinned esptool-js returns the bytes before consuming the stub's final MD5 frame.
   const { value: digest } = await loader.transport.read(loader.FLASH_READ_TIMEOUT).next();
-  requireValid(digest?.length === 16 && loader.toHex(digest) === await loader.flashMd5sum(0xe000, 0x2000));
+  requireValid(digest?.length === 16 && loader.toHex(digest) === await loader.flashMd5sum(address,length));
+  return bytes;
+}
+
+export async function keepScheduledIntentions(loader, files) {
+  const layout = layouts[loader.chip.CHIP_NAME];
+  requireValid(layout);
+  const address = layout.chip === 5 ? 0x2f0000 : 0x7f0000;
+  const file = files.find(item=>item.address===address);
+  if (!file) return;
+  requireValid(loader.IS_STUB && file.data.length===0x5000 &&
+    await loader.flashMd5sum(0x8000,0xc00)===layout.table);
+  const original = await readVerified(loader,address,0x5000);
+  const selected = Uint8Array.from(file.data,c=>c.charCodeAt(0));
+  const merged = globalThis.IntentionsNVS.mergeInstalled(original,selected);
+  requireValid(merged.length===file.data.length);
+  file.data=String.fromCharCode(...merged);
+}
+
+async function selectedSlot(loader) {
+  const bytes = await readVerified(loader,0xe000,0x2000);
   const view = new DataView(bytes.buffer, bytes.byteOffset, bytes.byteLength);
   let latest = 0;
   for (const base of [0, 4096]) {

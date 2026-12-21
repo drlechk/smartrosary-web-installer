@@ -84,6 +84,7 @@ window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Abbrechen",
   usbFirst: "Leerer Speicher oder Waveshare-Werksdemo erkannt. Für die Erstinstallation wurde die Komplettinstallation mit Löschen ausgewählt.",
   usbCancelled: "Abgebrochen. Es wurde nichts geschrieben.",
+  intentionsPreserve: "Die vorhandenen Anliegen konnten nicht sicher ergänzt werden. Prüfe die Verbindung und den freien Platz (32 Anliegen, 20 KiB). Es wurde nichts geschrieben.",
   usbUnsafe: "Partitionslayout nicht kompatibel oder Update-Daten nicht lesbar. Es wurde nichts geschrieben.",
   usbScope: "Entferne die Häkchen bei Bereichen, die du behalten möchtest. Für ein neues Gerät wähle „Komplettinstallation“.",
   otaRetry: "Falls der Firmware-Upload per Bluetooth fehlschlägt, versuche es einfach noch einmal. Die bisherige Firmware bleibt aktiv, bis die neue Version vollständig übertragen und geprüft wurde.",

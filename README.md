@@ -280,6 +280,20 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.03
+
+Use the USB dashboard on ESP32-S3. The C3 uses Bluetooth. The rectangular
+devices show progress and errors while preparing the SD card.
+
+When updating intentions without a full erase, USB checks and merges the
+existing list before writing. Existing slots keep their order and the device
+keeps their start dates, mysteries, parts and automatic scheduling. Identical
+prayers are skipped. Changed wording is appended to preserve personal edits.
+If the data cannot be verified or the result exceeds 32 entries or 20 KiB,
+nothing is written. Current Bluetooth firmware appends entries. Older firmware
+may offer a separate, explicitly confirmed replacement. A full erase resets
+everything, including the schedule. Back up the device before flashing.
+
 ### Firmware 2.02
 
 Audio devices use previous and next keys in the sound theme picker. The 1.8-inch

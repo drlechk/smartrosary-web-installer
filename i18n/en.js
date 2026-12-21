@@ -84,6 +84,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Cancel",
   usbFirst: "Empty flash or a Waveshare factory demo detected. Full installation with erase is selected for first use.",
   usbCancelled: "Cancelled. Nothing was written.",
+  intentionsPreserve: "Could not safely add intentions. Check the connection and available space (32 intentions, 20 KiB). Nothing was written.",
   usbUnsafe: "Incompatible partition layout or unreadable update data. Nothing was written.",
   usbScope: "Uncheck anything you want to keep. For a new device, choose “Full installation”.",
   otaRetry: "If the Bluetooth firmware upload fails, simply try again. The current firmware stays active until the new version has been fully uploaded and verified.",

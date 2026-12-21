@@ -444,7 +444,7 @@
     <script src="i18n/fr.js?setup=10"></script>
     <script src="i18n/it.js?setup=10"></script>
     <script src="i18n/pt.js?setup=10"></script>
-    <script src="intentions-nvs.js?usb=3"></script>
+    <script src="intentions-nvs.js?usb=4"></script>
     <script src="intentions-catalog.js?setup=11"></script>
     <script src="audio-catalog.js"></script>
     <script src="sound-picker.js?setup=10"></script>
@@ -832,7 +832,7 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v2.02-OTA.zip" download>Firmware 2.02 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
+        <p><a href="firmware/SmartRosary-v2.03-OTA.zip" download>Firmware 2.03 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>
@@ -1613,6 +1613,7 @@
               .map(option => option.nextElementSibling.textContent).join(' · ');
             const manifest = {
               smartrosary_partial: partial,
+              smartrosary_intentions: intent && !eraseAll ? t('intentionsPreserve') : undefined,
               smartrosary_invalid: t('usbUnsafe'),
               smartrosary_device: selHardware.value,
               smartrosary_cancelled: t('usbCancelled'),
@@ -2207,7 +2208,8 @@
           if (summary.requireConsent === true) {
             throw new Error('On-device consent is required for intentions.');
           }
-          return Math.max(0, Math.min(Number(summary.count) || 0, 32));
+          if (!Number.isInteger(summary.count) || summary.count < 0 || summary.count > 32) throw Error('Invalid count');
+          return summary.count;
         } catch (error) {
           console.warn('[BLE OTA] Could not read current intentions count.', error);
           throw new Error('Could not read the installed intentions count; no installed intentions were changed.');
