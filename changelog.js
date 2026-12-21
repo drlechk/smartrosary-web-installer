@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.05",
+    "releaseCommit": "25adfd7",
+    "changes": [
+      {
+        "hash": "25adfd7",
+        "text": "A thin scrollbar on the right shows when you can read more of an intention. Swipe up to continue reading."
+      }
+    ]
+  },
+  {
     "version": "v2.04",
     "releaseCommit": "ea00275",
     "changes": [

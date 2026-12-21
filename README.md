@@ -280,6 +280,11 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.05
+
+A thin scrollbar on the intention reader shows when the text extends beyond the
+screen. Swipe up to continue reading. A firmware-only update is sufficient.
+
 ### Firmware 2.04
 
 On an existing S3 AMOLED (1.75, 1.8 portrait or landscape), open the dedicated
