@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.09",
+    "releaseCommit": "a1a8f69",
+    "changes": [
+      {
+        "hash": "a1a8f69",
+        "text": "Choose an image for each intention in the Dashboard or Companion schedule. If the image is missing or set to Automatic, the Rosary uses the mystery image and then the usual background. Long intention lists show a scrollbar."
+      }
+    ]
+  },
+  {
     "version": "v2.08",
     "releaseCommit": "b727ef2",
     "changes": [

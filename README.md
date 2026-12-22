@@ -280,6 +280,16 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.09
+
+Enable prayer wallpaper switching and tap the thumbnail in the intention
+schedule in Dashboard or Companion 1.0.52. Use an installed picture or, on
+supported models, a microSD image. Automatic uses the mystery picture first
+and then the usual background. A scrollbar appears when the list overflows.
+
+Upgrading from 2.08 requires just the matching firmware image. The partition
+layout, factory content and language pack 1.54 stay unchanged.
+
 ### Firmware 2.08
 
 The larger calibration controls place Cancel between Start and Reset.

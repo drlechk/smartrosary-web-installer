@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.08";
+window.SMARTROSARY_VERSION = "v2.09";
 window.SMARTROSARY_LANG_VERSION = "v1.54";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Touch calibration now has larger buttons with Cancel between Start and Reset. On the rectangular S3, Card info and Backup are separate rows. See backup progress and the number of saved backups on the microSD card.",
-  "de": "Die Touch-Kalibrierung hat größere Tasten. „Abbrechen“ liegt zwischen „Start“ und „Zurücksetzen“. Auf dem rechteckigen S3 stehen „Karteninfo“ und „Backup“ untereinander. Beim Sichern siehst du den Fortschritt und in der Karteninfo die Anzahl der Sicherungen.",
-  "pl": "Przyciski kalibracji dotyku są większe. Przycisk „Anuluj” oddziela rozpoczęcie od zerowania. Na prostokątnym S3 informacje o karcie i kopie zapasowe mają osobne wiersze. Widać też postęp zapisu i liczbę kopii na karcie microSD.",
-  "fr": "Les boutons du calibrage tactile sont plus grands. « Annuler » sépare le démarrage de la réinitialisation. Sur le S3 rectangulaire, les informations de la carte et les sauvegardes ont chacune leur ligne. Vous pouvez suivre la progression et voir le nombre de sauvegardes.",
-  "es": "Los botones de calibración táctil son más grandes. «Cancelar» queda entre el inicio y el restablecimiento. En el S3 rectangular, la información de la tarjeta y las copias ocupan filas separadas. Verás el progreso y el número de copias guardadas.",
-  "pt": "Os botões da calibração do toque são maiores. «Cancelar» fica entre o início e a reposição. No S3 retangular, as informações do cartão e as cópias de segurança ocupam linhas distintas. Podes acompanhar o progresso e ver o número de cópias.",
-  "it": "I pulsanti della calibrazione tattile sono più grandi. «Annulla» separa l’avvio dal ripristino. Sul modello S3 rettangolare, le informazioni della scheda e i backup occupano righe separate. Puoi seguire l’avanzamento e vedere il numero di backup salvati."
+  "en": "Choose an image for each intention in the Dashboard or Companion schedule. If the image is missing or set to Automatic, the Rosary uses the mystery image and then the usual background. Long intention lists show a scrollbar.",
+  "de": "Wähle im Zeitplan des Dashboards oder der Companion-App ein Bild für jedes Anliegen. Bei „Automatisch“ oder fehlendem Bild verwendet der Rosary das Bild des Geheimnisses und danach den gewohnten Hintergrund. Lange Listen zeigen einen Scrollbalken.",
+  "pl": "W harmonogramie panelu lub aplikacji Companion wybierz obraz dla każdej intencji. W trybie automatycznym lub gdy brakuje obrazu, różaniec używa obrazu tajemnicy, a następnie zwykłego tła. Długie listy mają pasek przewijania.",
+  "fr": "Choisissez une image par intention dans le calendrier du tableau de bord ou de Companion. En mode automatique ou si l’image manque, le chapelet utilise celle du mystère, puis le fond habituel. Une barre de défilement apparaît sur les longues listes.",
+  "es": "Elige una imagen para cada intención en el calendario del panel o de Companion. En modo automático o si falta la imagen, el rosario usa la del misterio y después el fondo habitual. Las listas largas muestran una barra de desplazamiento.",
+  "pt": "Escolhe uma imagem para cada intenção no calendário do painel ou da aplicação Companion. No modo automático ou se faltar a imagem, o rosário usa a imagem do mistério e depois o fundo habitual. As listas longas apresentam uma barra de deslocamento.",
+  "it": "Scegli un’immagine per ogni intenzione nel calendario del pannello o di Companion. In modalità automatica o se manca l’immagine, il rosario usa quella del mistero, poi lo sfondo abituale. Gli elenchi lunghi mostrano una barra di scorrimento."
 };
