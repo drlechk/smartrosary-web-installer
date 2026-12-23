@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.11";
+window.SMARTROSARY_VERSION = "v2.12";
 window.SMARTROSARY_LANG_VERSION = "v1.55";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "On compatible ESP32 and S3 models, install this version first using an existing update method. Then the Dashboard can send firmware, languages, intentions and supported audio over Wi-Fi. Approve Bluetooth access and keep it connected. Download the package before joining the Rosary network. The C3 keeps Bluetooth and USB.",
-  "de": "Installiere diese Version auf kompatiblen ESP32- und S3-Geräten zuerst über einen bisherigen Updateweg. Danach kannst du Firmware, Sprachen, Anliegen und unterstützte Audiodateien im Dashboard über WLAN übertragen. Bestätige Bluetooth am Rosary und lass es verbunden. Lade das Paket vor dem WLAN-Wechsel. Beim C3 bleiben Bluetooth und USB verfügbar.",
-  "pl": "Na zgodnym ESP32 lub S3 zainstaluj najpierw tę wersję dotychczasową metodą. Następnie w panelu możesz przesyłać oprogramowanie, języki, intencje i obsługiwane pliki audio przez Wi-Fi. Zatwierdź Bluetooth i nie rozłączaj go. Pobierz pakiet przed połączeniem z siecią różańca. C3 nadal korzysta z Bluetooth i USB.",
-  "fr": "Sur les ESP32 et S3 compatibles, installez cette version par la méthode habituelle. Le tableau de bord pourra ensuite transférer le micrologiciel, les langues, les intentions et les fichiers audio compatibles par Wi-Fi. Autorisez le Bluetooth et maintenez la connexion. Téléchargez le paquet avant de rejoindre le réseau du chapelet. Le C3 conserve le Bluetooth et l’USB.",
-  "es": "En los ESP32 y S3 compatibles, instala primero esta versión por el método habitual. Después podrás enviar firmware, idiomas, intenciones y audio compatible por Wi-Fi desde el panel. Autoriza Bluetooth y mantén la conexión. Descarga el paquete antes de conectarte a la red del rosario. El C3 mantiene Bluetooth y USB.",
-  "pt": "Nos ESP32 e S3 compatíveis, instale primeiro esta versão pelo método habitual. Depois pode enviar firmware, idiomas, intenções e áudio compatível por Wi-Fi no painel. Autorize o Bluetooth e mantenha a ligação. Transfira o pacote antes de entrar na rede do rosário. O C3 mantém o Bluetooth e o USB.",
-  "it": "Sui modelli ESP32 e S3 compatibili installa prima questa versione con il metodo abituale. Poi potrai trasferire firmware, lingue, intenzioni e audio compatibile tramite Wi-Fi dal pannello. Autorizza il Bluetooth e mantieni la connessione. Scarica il pacchetto prima di collegarti alla rete del rosario. Il C3 continua a usare Bluetooth e USB."
+  "en": "Menus, thumbnails and prayer intentions now have a solid black background on every device. Colored cards and your prayer wallpapers stay the same. No reset or language update is needed when upgrading from 2.11.",
+  "de": "Menüs, Vorschaubilder und Gebetsanliegen haben auf allen Geräten einen tiefschwarzen Hintergrund. Farbige Karten und deine Gebetshintergründe bleiben erhalten. Beim Wechsel von 2.11 brauchst du weder einen Reset noch ein Sprachupdate.",
+  "pl": "Menu, miniatury i intencje modlitewne mają teraz na wszystkich urządzeniach czarne tło. Kolorowe kafelki i tapety modlitw pozostają bez zmian. Aktualizacja z wersji 2.11 nie wymaga resetowania urządzenia ani aktualizacji języka.",
+  "fr": "Les menus, les miniatures et les intentions de prière ont désormais un fond noir sur tous les appareils. Les cartes colorées et les fonds de prière restent inchangés. Depuis la version 2.11, aucune réinitialisation ni mise à jour des langues n’est nécessaire.",
+  "es": "Los menús, las miniaturas y las intenciones de oración tienen ahora un fondo negro en todos los dispositivos. Se conservan las tarjetas de colores y los fondos de oración. Al actualizar desde la versión 2.11 no es necesario restablecer el dispositivo ni actualizar los idiomas.",
+  "pt": "Os menus, as miniaturas e as intenções de oração têm agora um fundo preto em todos os dispositivos. Os cartões coloridos e os fundos de oração mantêm-se. A atualização a partir da versão 2.11 não exige uma reposição de fábrica nem uma atualização dos idiomas.",
+  "it": "I menu, le miniature e le intenzioni di preghiera hanno ora uno sfondo nero su tutti i dispositivi. Le schede colorate e gli sfondi di preghiera restano invariati. Per aggiornare dalla versione 2.11 non occorre ripristinare il dispositivo né aggiornare le lingue."
 };

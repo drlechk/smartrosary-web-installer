@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.12",
+    "releaseCommit": "31f2f57",
+    "changes": [
+      {
+        "hash": "31f2f57",
+        "text": "Menus, thumbnails and prayer intentions now have a solid black background on every device. Colored cards and your prayer wallpapers stay the same. No reset or language update is needed when upgrading from 2.11."
+      }
+    ]
+  },
+  {
     "version": "v2.11",
     "releaseCommit": "c3e3563",
     "changes": [

@@ -280,6 +280,14 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.12
+
+[Download the five OTA images](firmware/SmartRosary-v2.12-OTA.zip).
+Menus, thumbnails and prayer intentions use a black backdrop on all devices.
+Colored cards and prayer wallpapers keep their colors. Back up the device
+and select the exact board and orientation. Updating from 2.11 requires
+no erase, partition changes or new language files.
+
 ### Firmware 2.11
 
 Use an existing update method to install 2.11. Compatible ESP32 and S3
