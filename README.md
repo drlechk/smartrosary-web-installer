@@ -280,6 +280,16 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.13
+
+[Download the five OTA images](firmware/SmartRosary-v2.13-OTA.zip).
+Open Settings → Date & time format and tap the preferred clock (24 h or
+12 h) and date order (31.12. or 12/31). Date & time now only sets the
+clock and calendar. The update preserves existing choices and works with
+older language packs. Language 1.56 supplies all eight translated titles.
+Back up the device and choose the matching board and orientation.
+Updating from 2.12 requires no erase or partition changes.
+
 ### Firmware 2.12
 
 [Download the five OTA images](firmware/SmartRosary-v2.12-OTA.zip).

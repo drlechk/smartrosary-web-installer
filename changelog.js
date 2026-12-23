@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.13",
+    "releaseCommit": "657f4a0",
+    "changes": [
+      {
+        "hash": "657f4a0",
+        "text": "In Settings → Date & time format, use large buttons to choose a 12- or 24-hour clock and the order of day and month. The rollers under Date & time only set the date and time. Existing choices are preserved. No reset or language update is required."
+      }
+    ]
+  },
+  {
     "version": "v2.12",
     "releaseCommit": "31f2f57",
     "changes": [

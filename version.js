@@ -1,5 +1,5 @@
-window.SMARTROSARY_VERSION = "v2.12";
-window.SMARTROSARY_LANG_VERSION = "v1.55";
+window.SMARTROSARY_VERSION = "v2.13";
+window.SMARTROSARY_LANG_VERSION = "v1.56";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
   "messages": {
@@ -12,11 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Menus, thumbnails and prayer intentions now have a solid black background on every device. Colored cards and your prayer wallpapers stay the same. No reset or language update is needed when upgrading from 2.11.",
-  "de": "Menüs, Vorschaubilder und Gebetsanliegen haben auf allen Geräten einen tiefschwarzen Hintergrund. Farbige Karten und deine Gebetshintergründe bleiben erhalten. Beim Wechsel von 2.11 brauchst du weder einen Reset noch ein Sprachupdate.",
-  "pl": "Menu, miniatury i intencje modlitewne mają teraz na wszystkich urządzeniach czarne tło. Kolorowe kafelki i tapety modlitw pozostają bez zmian. Aktualizacja z wersji 2.11 nie wymaga resetowania urządzenia ani aktualizacji języka.",
-  "fr": "Les menus, les miniatures et les intentions de prière ont désormais un fond noir sur tous les appareils. Les cartes colorées et les fonds de prière restent inchangés. Depuis la version 2.11, aucune réinitialisation ni mise à jour des langues n’est nécessaire.",
-  "es": "Los menús, las miniaturas y las intenciones de oración tienen ahora un fondo negro en todos los dispositivos. Se conservan las tarjetas de colores y los fondos de oración. Al actualizar desde la versión 2.11 no es necesario restablecer el dispositivo ni actualizar los idiomas.",
-  "pt": "Os menus, as miniaturas e as intenções de oração têm agora um fundo preto em todos os dispositivos. Os cartões coloridos e os fundos de oração mantêm-se. A atualização a partir da versão 2.11 não exige uma reposição de fábrica nem uma atualização dos idiomas.",
-  "it": "I menu, le miniature e le intenzioni di preghiera hanno ora uno sfondo nero su tutti i dispositivi. Le schede colorate e gli sfondi di preghiera restano invariati. Per aggiornare dalla versione 2.11 non occorre ripristinare il dispositivo né aggiornare le lingue."
+  "de": "Unter Einstellungen → Datums- & Zeitformat wählst du mit großen Tasten 12 oder 24 Stunden und die Reihenfolge von Tag und Monat. Die Rollen unter Datum & Uhrzeit dienen nur noch zum Einstellen des Datums und der Uhrzeit. Deine Auswahl bleibt erhalten. Ein Reset oder Sprachupdate ist nicht nötig.",
+  "en": "In Settings → Date & time format, use large buttons to choose a 12- or 24-hour clock and the order of day and month. The rollers under Date & time only set the date and time. Existing choices are preserved. No reset or language update is required.",
+  "fr": "Dans Réglages → Formats date et heure, de grands boutons permettent de choisir 12 ou 24 h et l’ordre du jour et du mois. Les rouleaux règlent uniquement la date et l’heure. Les choix sont conservés sans réinitialisation ni mise à jour des langues.",
+  "es": "En Ajustes → Formato de fecha y hora, elige 12 o 24 h y el orden del día y del mes con botones grandes. Los selectores solo ajustan la fecha y la hora. Se conservan tus preferencias sin restablecer el dispositivo ni actualizar los idiomas.",
+  "pt": "Em Definições → Formato de data e hora, usa os botões grandes para escolher 12 ou 24 h e a ordem do dia e do mês. Os seletores apenas acertam a data e a hora. As preferências mantêm-se sem repor o dispositivo nem atualizar os idiomas.",
+  "it": "In Impostazioni → Formato data e ora, scegli 12 o 24 h e l’ordine di giorno e mese con i pulsanti grandi. I selettori regolano solo data e ora. Le preferenze restano memorizzate senza ripristino o aggiornamento delle lingue.",
+  "pl": "Wybierz Ustawienia → Format daty i czasu. Duże przyciski pozwalają wybrać zegar 12- lub 24-godzinny i kolejność dnia i miesiąca. Rolki służą tylko do ustawiania daty i godziny. Ustawienia zostają zachowane bez resetowania i aktualizacji języków.",
+  "la": "In Optiones → Forma diei et horae magnis tesseris elige 12 vel 24 horas et ordinem diei et mensis. Rotulis diem et horam tantum disponis. Electiones servantur. Nec instrumentum restituere nec linguam renovare necesse est."
 };
