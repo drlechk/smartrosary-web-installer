@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -34,11 +34,17 @@ jobs:
         with:
           python-version: '3.12'
 
-      - name: Ensure ffmpeg and ffprobe are available
-        timeout-minutes: 5
+      - name: Install audio tools from the Ubuntu archive
+        timeout-minutes: 4
         run: |
           if ! command -v ffmpeg || ! command -v ffprobe; then
-            opts=(-o Acquire::Retries=2 -o Acquire::http::Timeout=15 -o Acquire::https::Timeout=15)
+            # Limit this job to Ubuntu packages, independent of runner mirrors and third-party feeds.
+            list="$RUNNER_TEMP/ubuntu.list"
+            for suite in noble noble-updates noble-security; do
+              echo "deb [signed-by=/usr/share/keyrings/ubuntu-archive-keyring.gpg] https://archive.ubuntu.com/ubuntu $suite main universe" >> "$list"
+            done
+            opts=(-o Dir::Etc::sourcelist="$list" -o Dir::Etc::sourceparts=-
+                  -o Acquire::Retries=2 -o Acquire::https::Timeout=15 -o Acquire::ForceIPv4=true)
             sudo apt-get "${opts[@]}" update
             sudo apt-get "${opts[@]}" install -y --no-install-recommends ffmpeg
           fi
