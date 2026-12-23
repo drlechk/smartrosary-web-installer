@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.11",
+    "releaseCommit": "c3e3563",
+    "changes": [
+      {
+        "hash": "c3e3563",
+        "text": "On compatible ESP32 and S3 models, install this version first using an existing update method. Then the Dashboard can send firmware, languages, intentions and supported audio over Wi-Fi. Approve Bluetooth access and keep it connected. Download the package before joining the Rosary network. The C3 keeps Bluetooth and USB."
+      }
+    ]
+  },
+  {
     "version": "v2.10",
     "releaseCommit": "5c56832",
     "changes": [

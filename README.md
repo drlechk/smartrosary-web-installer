@@ -280,6 +280,14 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.11
+
+Use an existing update method to install 2.11. Compatible ESP32 and S3
+devices then offer Dashboard Wi-Fi uploads after Bluetooth approval.
+Download the selected package before joining the temporary network.
+Keep Bluetooth connected. The C3 retains Bluetooth and USB. Language
+pack 1.55, the partition map and the factory wallpaper sets are unchanged.
+
 ### Firmware 2.10
 
 The history axis marks hours, days or months. Use the up arrow to return.
