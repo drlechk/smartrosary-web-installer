@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.10",
+    "releaseCommit": "5c56832",
+    "changes": [
+      {
+        "hash": "5c56832",
+        "text": "The time axis marks every six hours, weekdays, days 1, 7, 14, 21 and 28, or every other month. Swipe sideways to change periods. The up arrow takes you back. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion."
+      }
+    ]
+  },
+  {
     "version": "v2.09",
     "releaseCommit": "a1a8f69",
     "changes": [

@@ -1,5 +1,5 @@
-window.SMARTROSARY_VERSION = "v2.09";
-window.SMARTROSARY_LANG_VERSION = "v1.54";
+window.SMARTROSARY_VERSION = "v2.10";
+window.SMARTROSARY_LANG_VERSION = "v1.55";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
   "messages": {
@@ -12,11 +12,11 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "Choose an image for each intention in the Dashboard or Companion schedule. If the image is missing or set to Automatic, the Rosary uses the mystery image and then the usual background. Long intention lists show a scrollbar.",
-  "de": "Wähle im Zeitplan des Dashboards oder der Companion-App ein Bild für jedes Anliegen. Bei „Automatisch“ oder fehlendem Bild verwendet der Rosary das Bild des Geheimnisses und danach den gewohnten Hintergrund. Lange Listen zeigen einen Scrollbalken.",
-  "pl": "W harmonogramie panelu lub aplikacji Companion wybierz obraz dla każdej intencji. W trybie automatycznym lub gdy brakuje obrazu, różaniec używa obrazu tajemnicy, a następnie zwykłego tła. Długie listy mają pasek przewijania.",
-  "fr": "Choisissez une image par intention dans le calendrier du tableau de bord ou de Companion. En mode automatique ou si l’image manque, le chapelet utilise celle du mystère, puis le fond habituel. Une barre de défilement apparaît sur les longues listes.",
-  "es": "Elige una imagen para cada intención en el calendario del panel o de Companion. En modo automático o si falta la imagen, el rosario usa la del misterio y después el fondo habitual. Las listas largas muestran una barra de desplazamiento.",
-  "pt": "Escolhe uma imagem para cada intenção no calendário do painel ou da aplicação Companion. No modo automático ou se faltar a imagem, o rosário usa a imagem do mistério e depois o fundo habitual. As listas longas apresentam uma barra de deslocamento.",
-  "it": "Scegli un’immagine per ogni intenzione nel calendario del pannello o di Companion. In modalità automatica o se manca l’immagine, il rosario usa quella del mistero, poi lo sfondo abituale. Gli elenchi lunghi mostrano una barra di scorrimento."
+  "en": "The time axis marks every six hours, weekdays, days 1, 7, 14, 21 and 28, or every other month. Swipe sideways to change periods. The up arrow takes you back. Tap the labels below the rollers to choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY. The Rosary saves both choices. You can also change them in Dashboard and Companion.",
+  "de": "Die Zeitachse zeigt alle sechs Stunden, die Wochentage, die Monatstage 1, 7, 14, 21 und 28 oder jeden zweiten Monat. Wische seitwärts zum Blättern. Der Pfeil nach oben führt zurück. Tippe unter den Rollen auf die Beschriftungen. Wähle 12 oder 24 Stunden und TT.MM.JJJJ oder MM/TT/JJJJ. Der Rosary speichert beides. Die Formate kannst du auch im Dashboard und in Companion ändern.",
+  "pl": "Oś czasu pokazuje godziny co sześć godzin, dni tygodnia, dni miesiąca 1, 7, 14, 21 i 28 lub co drugi miesiąc. Przesuń w bok, aby zmienić okres. Strzałka w górę pozwala wrócić. Dotknij podpisów pod rolkami, aby wybrać zegar 12- lub 24-godzinny i datę DD.MM.RRRR lub MM/DD/RRRR. Różaniec zapisuje oba ustawienia. Możesz je też zmienić w panelu i w aplikacji Companion.",
+  "fr": "L’axe indique les heures par pas de six, les jours de la semaine, les jours 1, 7, 14, 21 et 28 ou un mois sur deux. Balayez de côté pour changer de période. La flèche vers le haut permet de revenir. Touchez les libellés sous les rouleaux pour choisir le format 12 ou 24 h et JJ.MM.AAAA ou MM/JJ/AAAA. Le chapelet mémorise ces choix. Vous pouvez aussi les modifier dans le tableau de bord et dans Companion.",
+  "es": "El eje marca las horas de seis en seis, los días de la semana, los días 1, 7, 14, 21 y 28 o un mes de cada dos. Desliza hacia los lados para cambiar de período. La flecha hacia arriba permite volver. Toca los rótulos bajo los selectores para elegir 12 o 24 horas y DD.MM.AAAA o MM/DD/AAAA. El rosario guarda ambos ajustes. También puedes cambiarlos en el panel y en Companion.",
+  "pt": "O eixo marca as horas de seis em seis, os dias da semana, os dias 1, 7, 14, 21 e 28 ou os meses alternados. Desliza para os lados para mudar de período. A seta para cima permite voltar. Toca nas legendas sob os seletores para escolher 12 ou 24 horas e DD.MM.AAAA ou MM/DD/AAAA. O rosário guarda as duas opções. Também podes alterá-las no painel e no Companion.",
+  "it": "L’asse mostra le ore a intervalli di sei, i giorni della settimana, i giorni 1, 7, 14, 21 e 28 o i mesi alterni. Scorri di lato per cambiare periodo. La freccia in alto ti riporta indietro. Tocca le etichette sotto i selettori per scegliere 12 o 24 ore e GG.MM.AAAA o MM/GG/AAAA. Il rosario salva entrambe le scelte. Puoi cambiarle anche nel pannello e in Companion."
 };

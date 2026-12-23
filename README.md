@@ -280,6 +280,13 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.10
+
+The history axis marks hours, days or months. Use the up arrow to return.
+Choose 12 or 24 hours and DD.MM.YYYY or MM/DD/YYYY on the device, in
+Dashboard or in Companion 1.0.53. Language pack 1.55 adds the new labels.
+Older partitions use built-in translations. The partition layout is unchanged.
+
 ### Firmware 2.09
 
 Enable prayer wallpaper switching and tap the thumbnail in the intention
