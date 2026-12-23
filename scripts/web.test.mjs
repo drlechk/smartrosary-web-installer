@@ -222,3 +222,11 @@ test('Bluetooth voice packages never inherit a hidden USB tone selection', () =>
   assert.match(send,/const path = audio.path/);
   assert.doesNotMatch(send,/soundPicker/);
 });
+
+test('the published entry point declares its own canonical URL', () => {
+  const head = readFileSync('dist/index.html', 'utf8').split('</head>')[0];
+  assert.deepEqual(head.match(/<link rel="canonical"[^>]*>/g), [
+    '<link rel="canonical" href="https://drlechk.github.io/smartrosary-web-installer/">'
+  ]);
+  assert.doesNotMatch(head, /noindex/i);
+});
