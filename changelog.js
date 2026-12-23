@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.14",
+    "releaseCommit": "dde393d",
+    "changes": [
+      {
+        "hash": "dde393d",
+        "text": "From firmware 2.14, set an end date in the scheduler or editor to enable the filter automatically. Turn it off in Settings or the editor to see all intentions again. No entries are deleted. An intention expires at 00:00 UTC on this date. Leave it blank to keep it visible."
+      }
+    ]
+  },
+  {
     "version": "v2.13",
     "releaseCommit": "657f4a0",
     "changes": [

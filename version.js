@@ -1,5 +1,5 @@
-window.SMARTROSARY_VERSION = "v2.13";
-window.SMARTROSARY_LANG_VERSION = "v1.56";
+window.SMARTROSARY_VERSION = "v2.14";
+window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
   "messages": {
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Unter Einstellungen → Datums- & Zeitformat wählst du mit großen Tasten 12 oder 24 Stunden und die Reihenfolge von Tag und Monat. Die Rollen unter Datum & Uhrzeit dienen nur noch zum Einstellen des Datums und der Uhrzeit. Deine Auswahl bleibt erhalten. Ein Reset oder Sprachupdate ist nicht nötig.",
-  "en": "In Settings → Date & time format, use large buttons to choose a 12- or 24-hour clock and the order of day and month. The rollers under Date & time only set the date and time. Existing choices are preserved. No reset or language update is required.",
-  "fr": "Dans Réglages → Formats date et heure, de grands boutons permettent de choisir 12 ou 24 h et l’ordre du jour et du mois. Les rouleaux règlent uniquement la date et l’heure. Les choix sont conservés sans réinitialisation ni mise à jour des langues.",
-  "es": "En Ajustes → Formato de fecha y hora, elige 12 o 24 h y el orden del día y del mes con botones grandes. Los selectores solo ajustan la fecha y la hora. Se conservan tus preferencias sin restablecer el dispositivo ni actualizar los idiomas.",
-  "pt": "Em Definições → Formato de data e hora, usa os botões grandes para escolher 12 ou 24 h e a ordem do dia e do mês. Os seletores apenas acertam a data e a hora. As preferências mantêm-se sem repor o dispositivo nem atualizar os idiomas.",
-  "it": "In Impostazioni → Formato data e ora, scegli 12 o 24 h e l’ordine di giorno e mese con i pulsanti grandi. I selettori regolano solo data e ora. Le preferenze restano memorizzate senza ripristino o aggiornamento delle lingue.",
-  "pl": "Wybierz Ustawienia → Format daty i czasu. Duże przyciski pozwalają wybrać zegar 12- lub 24-godzinny i kolejność dnia i miesiąca. Rolki służą tylko do ustawiania daty i godziny. Ustawienia zostają zachowane bez resetowania i aktualizacji języków.",
-  "la": "In Optiones → Forma diei et horae magnis tesseris elige 12 vel 24 horas et ordinem diei et mensis. Rotulis diem et horam tantum disponis. Electiones servantur. Nec instrumentum restituere nec linguam renovare necesse est."
+  "de": "Ab Firmware 2.14 kannst du im Anliegen-Planer oder im Editor ein Enddatum setzen. Damit schaltest du den Filter automatisch ein. Schalte ihn in den Einstellungen oder im Editor aus, um alle Anliegen wieder anzuzeigen. Gespeicherte Einträge bleiben erhalten. Ab diesem Tag (00:00 UTC) gilt das Anliegen als abgelaufen. Ohne Enddatum bleibt es sichtbar.",
+  "en": "From firmware 2.14, set an end date in the scheduler or editor to enable the filter automatically. Turn it off in Settings or the editor to see all intentions again. No entries are deleted. An intention expires at 00:00 UTC on this date. Leave it blank to keep it visible.",
+  "es": "Desde la versión 2.14, al fijar una fecha de fin en el planificador o el editor se activa el filtro. Desactívalo en Ajustes o en el editor para ver todas las intenciones. No se borra ninguna. La intención vence ese día a las 00:00 UTC. Sin fecha de fin seguirá visible.",
+  "fr": "À partir de la version 2.14, saisir une date de fin dans le calendrier ou l’éditeur active le filtre. Désactivez-le dans les réglages ou l’éditeur pour revoir toutes les intentions. Aucune n’est supprimée. L’intention expire ce jour à 00:00 UTC. Sans date de fin, elle reste visible.",
+  "it": "Dalla versione 2.14, impostando una data di fine nel calendario o nell’editor si attiva il filtro. Disattivalo nelle impostazioni o nell’editor per rivedere tutte le intenzioni. Nessuna viene eliminata. L’intenzione scade alle 00:00 UTC di questa data. Senza una data di fine rimane visibile.",
+  "pl": "Od wersji 2.14 ustawienie daty końcowej w harmonogramie lub edytorze automatycznie włącza filtr. Wyłącz go w ustawieniach lub w edytorze, aby znów zobaczyć wszystkie intencje. Żadna nie zostanie usunięta. Intencja wygasa tego dnia o 00:00 UTC. Bez daty końcowej pozostaje widoczna.",
+  "pt": "A partir da versão 2.14, definir uma data de fim no agendador ou no editor ativa o filtro. Desative-o nas definições ou no editor para voltar a ver todas as intenções. Nenhuma é eliminada. A intenção expira nesse dia às 00:00 UTC. Sem data de fim, permanece visível.",
+  "la": "A versione 2.14, si diem finalem in calendario vel in editore statuis, intentiones exactae statim celantur. Hanc optionem in configuratione vel in editore averte ut omnes iterum videas. Nulla deletur. Intentio eo die hora 00:00 UTC exspirat. Sine fine semper apparet."
 };
