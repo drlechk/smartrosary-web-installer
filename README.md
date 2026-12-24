@@ -280,6 +280,13 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.16
+
+On rectangular AMOLED devices the SD mystery pack now shows an opening picture for each group until the first decade begins. Install the same style again to add the four pictures. Existing 20-picture packs still work.
+
+[Download the five OTA images](firmware/SmartRosary-v2.16-OTA.zip).
+Use the exact model and orientation. The partition layout and language pack remain unchanged.
+
 ### Firmware 2.15
 
 New end dates are inclusive through 23:59:59 UTC. The filter only affects

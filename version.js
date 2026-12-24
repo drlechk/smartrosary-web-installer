@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.15";
+window.SMARTROSARY_VERSION = "v2.16";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Neue Enddaten gelten bis einschließlich 23:59:59 UTC. Nur die Auswahlliste auf dem Rosenkranz blendet abgelaufene Anliegen bei aktiviertem Filter aus. In Companion 1.0.56, Dashboard und Editor bleiben sie markiert und bearbeitbar. Gespeicherte Zeitpunkte bleiben erhalten.",
-  "en": "New end dates include 23:59:59 UTC. With filtering enabled, only the rosary selection list hides expired intentions. Companion 1.0.56, Dashboard and the editor keep them labeled and editable. Existing timestamps are preserved.",
-  "pl": "Nowe daty końcowe obejmują cały dzień do 23:59:59 UTC. Filtr ukrywa wygasłe intencje tylko na liście wyboru różańca. W Companion 1.0.56, panelu i edytorze pozostają oznaczone i można je edytować. Zapisane terminy pozostają bez zmian.",
-  "fr": "Les nouvelles dates de fin incluent 23:59:59 UTC. Le filtre masque les intentions expirées uniquement dans la liste du chapelet. Elles restent signalées et modifiables dans Companion 1.0.56, le tableau de bord et l’éditeur. Les dates enregistrées sont conservées.",
-  "es": "Las nuevas fechas de fin incluyen las 23:59:59 UTC. El filtro oculta las intenciones vencidas solo en la lista del rosario. Siguen marcadas y editables en Companion 1.0.56, el panel y el editor. Se conservan las fechas guardadas.",
-  "pt": "As novas datas de fim incluem as 23:59:59 UTC. O filtro oculta intenções expiradas apenas na lista do rosário. Continuam assinaladas e editáveis no Companion 1.0.56, no painel e no editor. As datas guardadas são mantidas.",
-  "it": "Le nuove date di fine includono le 23:59:59 UTC. Il filtro nasconde le intenzioni scadute solo nell’elenco del rosario. Restano contrassegnate e modificabili in Companion 1.0.56, nella dashboard e nell’editor. Le date salvate sono conservate.",
-  "la": "Novi dies finales horam 23:59:59 UTC includunt. Colum intentiones exactas tantum in indice rosarii celat. In Companion 1.0.56, in tabula et in editore notatae manent et mutari possunt. Tempora servata manent."
+  "de": "Auf dem rechteckigen AMOLED zeigt das SD-Paket jetzt für jede Geheimnisgruppe ein Startbild bis zum ersten Gesätz. Installiere deinen Stil erneut, um die vier Bilder zu ergänzen. Die bisherigen 20 Bilder bleiben nutzbar.",
+  "en": "On rectangular AMOLED devices the SD mystery pack now shows an opening picture for each group until the first decade begins. Install the same style again to add the four pictures. Existing 20-picture packs still work.",
+  "pl": "Na prostokątnym ekranie AMOLED pakiet z karty SD pokazuje obraz początkowy każdej części różańca aż do pierwszej dziesiątki. Zainstaluj ponownie wybrany styl, aby dodać cztery obrazy. Pakiety z 20 obrazami nadal działają.",
+  "fr": "Sur le modèle AMOLED rectangulaire, le pack de la carte SD affiche une image par série jusqu’à la première dizaine. Réinstallez le même style pour ajouter ces quatre images. Les packs de 20 images restent compatibles.",
+  "es": "En el AMOLED rectangular, el paquete de la tarjeta SD muestra una imagen inicial para cada grupo hasta la primera decena. Vuelve a instalar el mismo estilo para añadir las cuatro imágenes. Los paquetes de 20 imágenes siguen funcionando.",
+  "pt": "No AMOLED retangular, o pacote do cartão SD mostra uma imagem inicial por grupo até à primeira dezena. Volta a instalar o mesmo estilo para adicionar as quatro imagens. Os pacotes de 20 imagens continuam a funcionar.",
+  "it": "Sul modello AMOLED rettangolare il pacchetto sulla scheda SD mostra una prima immagine per ciascun gruppo fino alla prima decina. Reinstalla lo stesso stile per aggiungere le quattro immagini. I pacchetti da 20 immagini restano compatibili.",
+  "la": "In exemplari AMOLED oblongo fasciculus in charta SD imaginem initialem cuiusque seriei usque ad primam decadem ostendit. Ut quattuor imagines addas, idem genus iterum institue. Fasciculi viginti imaginum adhuc valent."
 };

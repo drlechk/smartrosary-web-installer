@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.16",
+    "releaseCommit": "d1b0005",
+    "changes": [
+      {
+        "hash": "d1b0005",
+        "text": "On rectangular AMOLED devices the SD mystery pack now shows an opening picture for each group until the first decade begins. Install the same style again to add the four pictures. Existing 20-picture packs still work."
+      }
+    ]
+  },
+  {
     "version": "v2.15",
     "releaseCommit": "e8dc813",
     "changes": [
