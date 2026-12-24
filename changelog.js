@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.15",
+    "releaseCommit": "e8dc813",
+    "changes": [
+      {
+        "hash": "e8dc813",
+        "text": "New end dates include 23:59:59 UTC. With filtering enabled, only the rosary selection list hides expired intentions. Companion 1.0.56, Dashboard and the editor keep them labeled and editable. Existing timestamps are preserved."
+      }
+    ]
+  },
+  {
     "version": "v2.14",
     "releaseCommit": "dde393d",
     "changes": [

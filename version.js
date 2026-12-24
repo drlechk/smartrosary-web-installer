@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.14";
+window.SMARTROSARY_VERSION = "v2.15";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Ab Firmware 2.14 kannst du im Anliegen-Planer oder im Editor ein Enddatum setzen. Damit schaltest du den Filter automatisch ein. Schalte ihn in den Einstellungen oder im Editor aus, um alle Anliegen wieder anzuzeigen. Gespeicherte Einträge bleiben erhalten. Ab diesem Tag (00:00 UTC) gilt das Anliegen als abgelaufen. Ohne Enddatum bleibt es sichtbar.",
-  "en": "From firmware 2.14, set an end date in the scheduler or editor to enable the filter automatically. Turn it off in Settings or the editor to see all intentions again. No entries are deleted. An intention expires at 00:00 UTC on this date. Leave it blank to keep it visible.",
-  "es": "Desde la versión 2.14, al fijar una fecha de fin en el planificador o el editor se activa el filtro. Desactívalo en Ajustes o en el editor para ver todas las intenciones. No se borra ninguna. La intención vence ese día a las 00:00 UTC. Sin fecha de fin seguirá visible.",
-  "fr": "À partir de la version 2.14, saisir une date de fin dans le calendrier ou l’éditeur active le filtre. Désactivez-le dans les réglages ou l’éditeur pour revoir toutes les intentions. Aucune n’est supprimée. L’intention expire ce jour à 00:00 UTC. Sans date de fin, elle reste visible.",
-  "it": "Dalla versione 2.14, impostando una data di fine nel calendario o nell’editor si attiva il filtro. Disattivalo nelle impostazioni o nell’editor per rivedere tutte le intenzioni. Nessuna viene eliminata. L’intenzione scade alle 00:00 UTC di questa data. Senza una data di fine rimane visibile.",
-  "pl": "Od wersji 2.14 ustawienie daty końcowej w harmonogramie lub edytorze automatycznie włącza filtr. Wyłącz go w ustawieniach lub w edytorze, aby znów zobaczyć wszystkie intencje. Żadna nie zostanie usunięta. Intencja wygasa tego dnia o 00:00 UTC. Bez daty końcowej pozostaje widoczna.",
-  "pt": "A partir da versão 2.14, definir uma data de fim no agendador ou no editor ativa o filtro. Desative-o nas definições ou no editor para voltar a ver todas as intenções. Nenhuma é eliminada. A intenção expira nesse dia às 00:00 UTC. Sem data de fim, permanece visível.",
-  "la": "A versione 2.14, si diem finalem in calendario vel in editore statuis, intentiones exactae statim celantur. Hanc optionem in configuratione vel in editore averte ut omnes iterum videas. Nulla deletur. Intentio eo die hora 00:00 UTC exspirat. Sine fine semper apparet."
+  "de": "Neue Enddaten gelten bis einschließlich 23:59:59 UTC. Nur die Auswahlliste auf dem Rosenkranz blendet abgelaufene Anliegen bei aktiviertem Filter aus. In Companion 1.0.56, Dashboard und Editor bleiben sie markiert und bearbeitbar. Gespeicherte Zeitpunkte bleiben erhalten.",
+  "en": "New end dates include 23:59:59 UTC. With filtering enabled, only the rosary selection list hides expired intentions. Companion 1.0.56, Dashboard and the editor keep them labeled and editable. Existing timestamps are preserved.",
+  "pl": "Nowe daty końcowe obejmują cały dzień do 23:59:59 UTC. Filtr ukrywa wygasłe intencje tylko na liście wyboru różańca. W Companion 1.0.56, panelu i edytorze pozostają oznaczone i można je edytować. Zapisane terminy pozostają bez zmian.",
+  "fr": "Les nouvelles dates de fin incluent 23:59:59 UTC. Le filtre masque les intentions expirées uniquement dans la liste du chapelet. Elles restent signalées et modifiables dans Companion 1.0.56, le tableau de bord et l’éditeur. Les dates enregistrées sont conservées.",
+  "es": "Las nuevas fechas de fin incluyen las 23:59:59 UTC. El filtro oculta las intenciones vencidas solo en la lista del rosario. Siguen marcadas y editables en Companion 1.0.56, el panel y el editor. Se conservan las fechas guardadas.",
+  "pt": "As novas datas de fim incluem as 23:59:59 UTC. O filtro oculta intenções expiradas apenas na lista do rosário. Continuam assinaladas e editáveis no Companion 1.0.56, no painel e no editor. As datas guardadas são mantidas.",
+  "it": "Le nuove date di fine includono le 23:59:59 UTC. Il filtro nasconde le intenzioni scadute solo nell’elenco del rosario. Restano contrassegnate e modificabili in Companion 1.0.56, nella dashboard e nell’editor. Le date salvate sono conservate.",
+  "la": "Novi dies finales horam 23:59:59 UTC includunt. Colum intentiones exactas tantum in indice rosarii celat. In Companion 1.0.56, in tabula et in editore notatae manent et mutari possunt. Tempora servata manent."
 };

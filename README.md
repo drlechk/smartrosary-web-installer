@@ -280,6 +280,15 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.15
+
+New end dates are inclusive through 23:59:59 UTC. The filter only affects
+selection on the rosary. Expired records remain labeled and editable in
+Companion 1.0.56, Dashboard and the editor. Older timestamps stay unchanged.
+Use a firmware-only update for your model. Language 1.57 is unchanged.
+
+[Download the five OTA images](firmware/SmartRosary-v2.15-OTA.zip).
+
 ### Firmware 2.14
 
 Add an optional end date from Companion 1.0.55, Dashboard or the intentions
