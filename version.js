@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.16";
+window.SMARTROSARY_VERSION = "v2.17";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Auf dem rechteckigen AMOLED zeigt das SD-Paket jetzt für jede Geheimnisgruppe ein Startbild bis zum ersten Gesätz. Installiere deinen Stil erneut, um die vier Bilder zu ergänzen. Die bisherigen 20 Bilder bleiben nutzbar.",
-  "en": "On rectangular AMOLED devices the SD mystery pack now shows an opening picture for each group until the first decade begins. Install the same style again to add the four pictures. Existing 20-picture packs still work.",
-  "pl": "Na prostokątnym ekranie AMOLED pakiet z karty SD pokazuje obraz początkowy każdej części różańca aż do pierwszej dziesiątki. Zainstaluj ponownie wybrany styl, aby dodać cztery obrazy. Pakiety z 20 obrazami nadal działają.",
-  "fr": "Sur le modèle AMOLED rectangulaire, le pack de la carte SD affiche une image par série jusqu’à la première dizaine. Réinstallez le même style pour ajouter ces quatre images. Les packs de 20 images restent compatibles.",
-  "es": "En el AMOLED rectangular, el paquete de la tarjeta SD muestra una imagen inicial para cada grupo hasta la primera decena. Vuelve a instalar el mismo estilo para añadir las cuatro imágenes. Los paquetes de 20 imágenes siguen funcionando.",
-  "pt": "No AMOLED retangular, o pacote do cartão SD mostra uma imagem inicial por grupo até à primeira dezena. Volta a instalar o mesmo estilo para adicionar as quatro imagens. Os pacotes de 20 imagens continuam a funcionar.",
-  "it": "Sul modello AMOLED rettangolare il pacchetto sulla scheda SD mostra una prima immagine per ciascun gruppo fino alla prima decina. Reinstalla lo stesso stile per aggiungere le quattro immagini. I pacchetti da 20 immagini restano compatibili.",
-  "la": "In exemplari AMOLED oblongo fasciculus in charta SD imaginem initialem cuiusque seriei usque ad primam decadem ostendit. Ut quattuor imagines addas, idem genus iterum institue. Fasciculi viginti imaginum adhuc valent."
+  "de": "Auf dem ESP32-C3 schaltest du die Vibration direkt in den Einstellungen oder auf der Kachel im Hauptmenü ein und aus.",
+  "en": "On ESP32-C3, switch vibration on or off directly in Settings or on the main menu tile.",
+  "pl": "Na ESP32-C3 włączysz lub wyłączysz wibracje bezpośrednio w ustawieniach lub kafelkiem w menu głównym.",
+  "fr": "Sur ESP32-C3, activez ou désactivez les vibrations dans les réglages ou sur la tuile du menu principal.",
+  "es": "En el ESP32-C3, activa o desactiva la vibración en Ajustes o en la casilla del menú principal.",
+  "pt": "No ESP32-C3, liga ou desliga a vibração nas definições ou no botão do menu principal.",
+  "it": "Su ESP32-C3 attiva o disattiva la vibrazione nelle impostazioni o dal riquadro del menu principale.",
+  "la": "In ESP32-C3 vibrationem in optionibus vel in indice principali accende aut exstingue."
 };

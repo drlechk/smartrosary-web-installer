@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.17",
+    "releaseCommit": "146b6d5",
+    "changes": [
+      {
+        "hash": "146b6d5",
+        "text": "On ESP32-C3, switch vibration on or off directly in Settings or on the main menu tile."
+      }
+    ]
+  },
+  {
     "version": "v2.16",
     "releaseCommit": "d1b0005",
     "changes": [
