@@ -95,7 +95,11 @@ function installationTabs() {
       });
     }
     // Use the ordinary choice so all transport and erase safeguards stay in force.
-    if (new URLSearchParams(location.search).get('setup') === 'existing') {
+    const setup = new URLSearchParams(location.search).get('setup');
+    if (setup === 'android') {
+      main.querySelector<HTMLButtonElement>('[data-install="full"]')?.click();
+      document.getElementById('androidSetup')?.click();
+    } else if (setup === 'existing') {
       main.querySelector<HTMLButtonElement>('[data-install="partial"]')?.click();
     }
   }
@@ -158,6 +162,12 @@ function setupGuide(){
       video.target='_blank';
       video.rel='noopener noreferrer';
       first.append(video);
+      if (guide.closest('[data-new-device]')) {
+        const android = document.createElement('a');
+        android.href = '?setup=android&lang='+encodeURIComponent(lang);
+        android.textContent = document.getElementById('androidSetup')!.querySelector('strong')!.textContent;
+        first.append(' · ',android);
+      }
       guide.querySelector('ol')!.prepend(first);
     }
     const update=guide.querySelector('p')!;

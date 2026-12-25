@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.18",
+    "releaseCommit": "d8c2172",
+    "changes": [
+      {
+        "hash": "d8c2172",
+        "text": "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise."
+      }
+    ]
+  },
+  {
     "version": "v2.17",
     "releaseCommit": "146b6d5",
     "changes": [

@@ -81,6 +81,12 @@
     const sample = get("voiceSamples").querySelector("audio");
     const failure = get("voiceSamples").querySelector("p");
     const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1;
+    let android = false;
+    if (phone) {
+      get("guided").querySelector("strong").dataset.copy = "computerTitle";
+      get("guided").querySelector("span").dataset.copy = "computerText";
+      get("expert").hidden = true;
+    }
     let page;
     const hasAudio = () => model.value !== "esp32-c3-01";
     const route = () => steps.filter((step) => step !== "audio" && step !== "tones" || hasAudio());
@@ -125,6 +131,13 @@
       get("roundHint").hidden = !round();
       for (const note of main.querySelectorAll('[data-copy="halfTurn"]')) note.hidden = round();
       choices.hidden = page !== "choice";
+      get("routeTitle").textContent = t(android ? "androidTitle" : "routeTitle");
+      get("routeOptions").hidden = get("routeNote").hidden = android;
+      get("androidGuide").hidden = !android;
+      get("useAndroid").hidden = page !== "computer";
+      const lang = document.documentElement.lang.split("-")[0] ?? "en";
+      const localized = /^(de|en|pl|fr|es|pt)$/.test(lang) ? lang : "en";
+      get("androidDownload").href = "https://drlechk.github.io/smartrosary/app-" + localized + ".html";
       const guided = !!page && page !== "choice";
       get("setupHeader").hidden = !guided;
       get("setupActions").hidden = !guided || phone;
@@ -181,7 +194,8 @@
         }
       }
     }
-    function show(step) {
+    function show(step, viaApp = false) {
+      android = viaApp;
       page = step;
       if (page) main.dataset.setup = page;
       else delete main.dataset.setup;
@@ -203,6 +217,8 @@
       render();
     }
     get("guided").onclick = () => show("computer");
+    get("androidSetup").onclick = get("useAndroid").onclick = () => show("choice", true);
+    get("androidBack").onclick = () => show("choice");
     get("expert").onclick = () => show(void 0);
     for (const button of main.querySelectorAll("[data-model]")) {
       button.onclick = () => {
@@ -232,7 +248,7 @@
     };
     translate();
     return {
-      open: () => show(phone ? "computer" : "choice"),
+      open: () => show("choice"),
       clear: () => {
         page = void 0;
         delete main.dataset.setup;
@@ -663,7 +679,11 @@
           focus?.focus({ preventScroll: true });
         });
       }
-      if (new URLSearchParams(location.search).get("setup") === "existing") {
+      const setup = new URLSearchParams(location.search).get("setup");
+      if (setup === "android") {
+        main.querySelector('[data-install="full"]')?.click();
+        document.getElementById("androidSetup")?.click();
+      } else if (setup === "existing") {
         main.querySelector('[data-install="partial"]')?.click();
       }
     }
@@ -727,6 +747,12 @@
         video.target = "_blank";
         video.rel = "noopener noreferrer";
         first.append(video);
+        if (guide.closest("[data-new-device]")) {
+          const android = document.createElement("a");
+          android.href = "?setup=android&lang=" + encodeURIComponent(lang);
+          android.textContent = document.getElementById("androidSetup").querySelector("strong").textContent;
+          first.append(" \xB7 ", android);
+        }
         guide.querySelector("ol").prepend(first);
       }
       const update = guide.querySelector("p");

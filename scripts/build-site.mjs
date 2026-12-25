@@ -1,3 +1,4 @@
+import { androidUsb } from './android-usb.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
@@ -155,6 +156,7 @@ try {
   run(process.env.PYTHON || "python3", [path.join(root, "scripts/wallpaper-packages.py"), site]);
   run(process.env.PYTHON || 'python3', [path.join(root, 'scripts/build-audio.py'),
     '--source', sources['smartrosary-audio'], '--output', site]);
+  writeJson(path.join(site, 'usb-install.json'), androidUsb(site, firmwareManifest, defaults, intentionsContext.SmartRosaryNvsBuilder, items));
   writeJson(path.join(site, 'content-sources.json'), provenance);
   fs.writeFileSync(path.join(site, '.nojekyll'), '');
   // Keep the previous complete site available if any content build fails.

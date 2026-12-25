@@ -462,7 +462,18 @@ main[data-setup]:not([data-setup=hardware],[data-setup=review]) .usb-visual,
 main[data-setup=computer] #usbBox .controls-container,
 main[data-setup=hardware] #usbBox :is(table,figcaption),
 main[data-setup] #usbBox .controls-table tr:not(.setup-current),
-main[data-setup] #usbBox [hidden],#setupRoutes[hidden] {display:none!important}
+main[data-setup] #usbBox [hidden],#setupRoutes[hidden],html[data-site] #setupRoutes [hidden] {display:none!important}
+#androidSetup {grid-column:1/-1}
+#androidGuide {max-width:660px;margin:auto;text-align:left;line-height:1.55}
+#androidGuide ol {padding-inline-start:1.5em}
+#androidGuide li {padding-left:.4em;margin:.75em 0}
+#androidGuide li::marker {color:var(--sr-blue);font-weight:bold}
+#androidGuide li:last-child {font-weight:700}
+.android-actions {display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:24px}
+html[data-site] #androidDownload {background:var(--sr-blue);color:var(--sr-on);text-decoration:none;padding:12px 18px;border-radius:12px;font-weight:700}
+html[data-site] #setupRoutes #androidBack {display:block;min-height:0;width:auto;padding:12px 18px}
+#useAndroid {margin-top:12px}
+main[data-new-device] .sr-browser-hint {display:none}
 main[data-setup]:not([data-setup=choice]) .sr-tabs:has(~ .action-grid #setupActions:not([hidden])) {display:none}
 /* Allow the same scroll target even on the shortest step. */
 main[data-setup] .action-grid:has(#setupActions:not([hidden])) {

@@ -5,6 +5,16 @@
 <a href="https://buymeacoffee.com/drlechk"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy me a coffee" width="180"></a>
 
 
+## Android Companion package index
+
+The build exports `dist/usb-install.json` for the separate Android new-device
+wizard. Only rectangular 1.8 V2 portrait and landscape packages are indexed.
+The index contains SHA-256 digests, byte lengths and compressed preferences
+from the same factory defaults as this installer. Refresh the APK fallback
+at `android/app/src/main/assets/usb-install.json` after rebuilding the
+installer. Deploy the index and its referenced files together. The browser
+installer still offers its full model selection.
+
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
 Links from Smart Rosary pass the interface language in `?lang=`. Transfer progress runs along the header edge. The current device and status are shown below the installation options.
@@ -40,10 +50,14 @@ PMK Düsseldorf is available separately in the preset catalog.
 
 ## Guided setup
 
-After **New device**, choose **Guided installation** or **I know my way around**.
+After **New device**, choose the computer guide, direct form or **Install via USB on Android**.
+The Android instructions also open with \`?setup=android\`. Use Companion 1.0.59+
+with a USB host phone, data cable and the rectangular 1.8 V2. Download before
+connecting. Initial setup erases internal data after confirmation. Use Connections
+for existing devices. The Android instructions never request a browser port.
 The guide uses the same full USB manifest and final erase confirmation as the
 direct form. It starts with a computer and data cable check. On phones and
-tablets the new-device route stops there. Choose the 1.8 V2 portrait firmware
+tablets only the computer route stops there. Choose the 1.8 V2 portrait firmware
 (default) or landscape. **I have a different Rosary** reveals the two round
 test models, which are not publicly distributed. The C3 skips audio.
 Choose menu language, optional intentions, voice and wallpapers, then review
@@ -183,8 +197,7 @@ available space and replaces only the tone files. The transferred image
 replaces the full audio partition, including previous custom selections.
 Firmware-only updates preserve the audio image. The partition table is unchanged.
 
-On phones, choosing New device directs the user to a computer and USB data
-cable. Back returns to the device choice. The firmware changelog starts closed.
+On phones, New device offers the computer instructions and the Android app guide. Back returns to the device choice. The firmware changelog starts closed.
 
 ## Build from content submodules
 
@@ -279,6 +292,13 @@ The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlef
 After connecting to the ESP bootloader and before downloading the selected parts, the installer checks for erased flash or a known Waveshare 1.8 V2 demo. It checks the partition table, bootloader and all eight MiB of the factory app against the [manufacturer images](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/firmware). A demo identifies software, not ownership or previous usage. A blank device must read as erased throughout the model's expected flash range. A matching device switches to full installation with erase, subject to a separate confirmation that all data will be lost. Cancelling stops the operation without writing. Unknown layouts never trigger automatic erase. For other factory versions choose a full installation manually.
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
+
+### Firmware 2.18
+
+On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.
+
+[Download the five OTA images](firmware/SmartRosary-v2.18-OTA.zip).
+Use the exact model and orientation. The partition layout and language pack remain unchanged.
 
 ### Firmware 2.17
 

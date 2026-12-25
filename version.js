@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.17";
+window.SMARTROSARY_VERSION = "v2.18";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Auf dem ESP32-C3 schaltest du die Vibration direkt in den Einstellungen oder auf der Kachel im Hauptmenü ein und aus.",
-  "en": "On ESP32-C3, switch vibration on or off directly in Settings or on the main menu tile.",
-  "pl": "Na ESP32-C3 włączysz lub wyłączysz wibracje bezpośrednio w ustawieniach lub kafelkiem w menu głównym.",
-  "fr": "Sur ESP32-C3, activez ou désactivez les vibrations dans les réglages ou sur la tuile du menu principal.",
-  "es": "En el ESP32-C3, activa o desactiva la vibración en Ajustes o en la casilla del menú principal.",
-  "pt": "No ESP32-C3, liga ou desliga a vibração nas definições ou no botão do menu principal.",
-  "it": "Su ESP32-C3 attiva o disattiva la vibrazione nelle impostazioni o dal riquadro del menu principale.",
-  "la": "In ESP32-C3 vibrationem in optionibus vel in indice principali accende aut exstingue."
+  "de": "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte weiß, sonst grau.",
+  "en": "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
+  "pl": "Na prostokątnym modelu 1,8″ ikona USB obok Wi-Fi jest złota przy połączeniu danych, a szara bez połączenia lub przy samym ładowaniu. Ikona microSD jest biała, gdy karta jest gotowa, a w pozostałych przypadkach szara.",
+  "es": "En el modelo rectangular de 1,8″, el icono USB junto a Wi-Fi se muestra dorado con una conexión de datos y gris sin conexión o si solo se carga. El icono microSD es blanco cuando la tarjeta está lista y gris en caso contrario.",
+  "pt": "No modelo retangular de 1,8″, o ícone USB junto ao Wi-Fi fica dourado com uma ligação de dados e cinzento sem ligação ou apenas em carga. O ícone microSD fica branco quando o cartão está pronto e cinzento nos restantes casos.",
+  "it": "Sul modello rettangolare da 1,8″, l’icona USB accanto al Wi-Fi è dorata con una connessione dati e grigia senza connessione o durante la sola ricarica. L’icona microSD è bianca quando la scheda è pronta e grigia altrimenti.",
+  "fr": "Sur le modèle rectangulaire de 1,8″, l’icône USB à côté du Wi-Fi est dorée pendant une connexion de données et grise sans connexion ou en charge seule. L’icône microSD est blanche quand la carte est prête et grise sinon.",
+  "la": "In exemplari rectangulo 1,8″ signum USB iuxta Wi-Fi aureum est cum nexus ad data transferenda adest. Sine nexu vel dum sola pila oneratur, cinereum manet. Signum microSD album est si charta parata est, alioquin cinereum."
 };

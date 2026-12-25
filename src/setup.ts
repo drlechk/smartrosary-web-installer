@@ -27,6 +27,12 @@ export function setupWizard(main:HTMLElement) {
   const failure = get('voiceSamples').querySelector('p')!;
   const phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
     || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let android = false;
+  if (phone) {
+    get('guided').querySelector('strong')!.dataset.copy = 'computerTitle';
+    get('guided').querySelector('span')!.dataset.copy = 'computerText';
+    get('expert').hidden = true;
+  }
   let page:Step|'choice'|undefined;
   const hasAudio = () => model.value !== 'esp32-c3-01';
   const route = () => steps.filter(step => (step !== 'audio' && step !== 'tones') || hasAudio());
@@ -73,6 +79,13 @@ export function setupWizard(main:HTMLElement) {
     get('roundHint').hidden = !round();
     for (const note of main.querySelectorAll<HTMLElement>('[data-copy="halfTurn"]')) note.hidden = round();
     choices.hidden = page !== 'choice';
+    get('routeTitle').textContent = t(android ? 'androidTitle' : 'routeTitle');
+    get('routeOptions').hidden = get('routeNote').hidden = android;
+    get('androidGuide').hidden = !android;
+    get('useAndroid').hidden = page !== 'computer';
+    const lang = document.documentElement.lang.split('-')[0] ?? 'en';
+    const localized = /^(de|en|pl|fr|es|pt)$/.test(lang) ? lang : 'en';
+    get<HTMLAnchorElement>('androidDownload').href = 'https://drlechk.github.io/smartrosary/app-'+localized+'.html';
     const guided = !!page && page !== 'choice';
     get('setupHeader').hidden = !guided;
     get('setupActions').hidden = !guided || phone;
@@ -124,7 +137,8 @@ export function setupWizard(main:HTMLElement) {
     }
   }
 
-  function show(step:typeof page) {
+  function show(step:typeof page, viaApp=false) {
+    android = viaApp;
     page = step;
     if (page) main.dataset.setup = page;
     else delete main.dataset.setup;
@@ -147,6 +161,8 @@ export function setupWizard(main:HTMLElement) {
     render();
   }
   get('guided').onclick = () => show('computer');
+  get('androidSetup').onclick = get('useAndroid').onclick = () => show('choice',true);
+  get('androidBack').onclick = () => show('choice');
   get('expert').onclick = () => show(undefined);
   for(const button of main.querySelectorAll<HTMLButtonElement>('[data-model]')){
     button.onclick = () => {
@@ -174,7 +190,7 @@ export function setupWizard(main:HTMLElement) {
   };
   translate();
   return {
-    open: () => show(phone ? 'computer' : 'choice'),
+    open: () => show('choice'),
     clear: () => {page = undefined; delete main.dataset.setup; render();}
   };
 }

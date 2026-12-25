@@ -198,6 +198,9 @@ test('guided setup uses the USB targets and translated labels in every locale', 
     const strings=window.SmartRosaryLocales[lang]('1','1');
     for(const [,key] of page.matchAll(/data-copy="(\w+)"/g)) assert.ok(strings[key],lang+' '+key);
     assert.match(strings.firstComputer,/Linux/);
+    assert.match(strings.androidNeed,/OTG/);
+    assert.match(strings.androidHint,/1\.8 V2/);
+    assert.match(strings.startNewHint,/Android/);
     assert.notEqual(strings.guided,strings.expert);
   }
 });
