@@ -233,6 +233,7 @@
       .hint { color: var(--muted); font-size: 12px; margin: 8px 0 0; text-align: center; }
       .version-hint { color: var(--accent); font-weight: 600; }
       .intentions-picker { display: grid; gap: 6px; max-height: 260px; overflow-y: auto; }
+      .intentions-picker a[data-original] { display: inline-block; padding: 6px 8px; overflow-wrap: anywhere; }
       .intentions-picker label { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 8px; border: 1px solid var(--border); border-radius: 8px; text-align: left; color: var(--text); font-weight: 400; overflow-wrap: anywhere; }
       .intentions-picker label:has(input:checked) { border-color: var(--accent); background: var(--soft); }
       .intentions-picker input { flex-shrink: 0; accent-color: var(--accent); }
@@ -1388,6 +1389,9 @@
           } catch (error) {
             summary.textContent = t(error.message) || t('errorIntentionsFailed');
           }
+          for (const link of document.querySelectorAll('#' + id + ' a[data-original]')) {
+            link.textContent = t('originalText') + ' · popesprayer.va (PDF) ↗';
+          }
           if (id === 'intentionsFileSelect') document.getElementById('uploadIntentionsBtn').disabled = !bundle;
         }
         document.querySelectorAll('[data-intentions-retry]').forEach(button => {
@@ -1427,7 +1431,17 @@
             const text = document.createElement('span');
             text.textContent = `${item.label} (${item.count})`;
             label.append(input, text);
-            picker.appendChild(label);
+            const row = document.createElement('div');
+            row.append(label);
+            if (typeof item.sourceUrl === 'string' && /^https:\/\/www\.popesprayer\.va\/wp-content\/uploads\/\d{4}\/\d{2}\/[\w-]+\.pdf$/.test(item.sourceUrl)) {
+              const link = document.createElement('a');
+              link.href = item.sourceUrl;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.dataset.original = item.language;
+              row.append(link);
+            }
+            picker.append(row);
           }
           picker.dispatchEvent(new Event('change', { bubbles: true }));
       }

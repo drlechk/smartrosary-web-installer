@@ -62,6 +62,7 @@ export function setupWizard(main:HTMLElement) {
       term.textContent = t(label).replace(/\s*:$/,'');
       detail.textContent = value;
       list.append(term,detail);
+      return detail;
     }
     add('firmwareHardwareLabel',selected(model.id));
     add('usbLanguage',selected('language'));
@@ -72,7 +73,11 @@ export function setupWizard(main:HTMLElement) {
     }
     add('usbPictures',selected('wallpaperUsb'));
     const intentions = [...get('intentions').querySelectorAll('input:checked')];
-    add('usbIntentions',intentions.map(input=>input.parentElement?.textContent).join(', ') || '—');
+    const packages = add('usbIntentions',intentions.map(input=>input.parentElement?.textContent).join(', ') || '—');
+    for (const input of intentions) {
+      const original = input.parentElement?.parentElement?.querySelector('a[data-original]');
+      if (original) packages.append(document.createElement('br'), original.cloneNode(true));
+    }
   }
 
   function render() {

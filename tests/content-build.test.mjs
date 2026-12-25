@@ -65,6 +65,10 @@ test('local intentions catalog and every downloadable package agree with pinned 
     const source = JSON.parse(readFileSync(new URL(`sources/smartrosary-intentions/${item.source}`, root), 'utf8'));
     assert.equal(item.language, source.language);
     const entry = manifest.items.find(entry => entry.id === item.id);
+    assert.equal(item.sourceUrl, source.sourceUrl);
+    assert.equal(entry.sourceUrl, source.sourceUrl);
+    const usb = json('usb-install.json').intentions.find(row => row.filename === item.filename);
+    assert.equal(usb.sourceUrl, source.sourceUrl);
     const bytes = readFileSync(new URL(entry.path, site));
     assert.equal(bytes.length, entry.size);
     assert.equal(bytes.length, 20480);

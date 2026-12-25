@@ -37,5 +37,5 @@ export function androidUsb(site, firmware, defaults, Builder, items) {
   }
   for (const code of ['de','en','es','fr','it','la','pl','pt']) add('lang/nvs-lang-'+code+'.bin');
   return {format:'smartrosary-usb-18-v1', version:firmware.version, voices, preferences,
-    intentions:items.map(({label,filename})=>({label,filename})), files};
+    intentions:items.map(({label,filename,sourceUrl})=>({label,filename,sourceUrl})), files};
 }
