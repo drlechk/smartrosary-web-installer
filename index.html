@@ -452,9 +452,9 @@
     <script src="sound-picker.js?setup=11"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=3"></script>
     <link rel="stylesheet" href="design/rosary-frame.css?setup=10">
-    <link rel="stylesheet" href="design/base.css?setup=10">
+    <link rel="stylesheet" href="design/base.css?setup=12">
   <link rel="stylesheet" href="design/gallery.css">
-  <script defer src="design/site.js?setup=11"></script>
+  <script defer src="design/site.js?setup=12"></script>
 </head>
 	  <body>
 	    <div class="safe-top-fill" aria-hidden="true"></div>
@@ -653,8 +653,9 @@
 	        <h2 id="usbTitle">Upload firmware via USB</h2>
         <div id="setupActions" hidden>
           <button type="button" id="stepBack" data-copy="startBack"></button>
-          <div><p id="stepCount"></p><progress id="stepBar"></progress></div>
+          <div><label for="stepBar" data-copy="guided"></label><progress id="stepBar"></progress></div>
           <button type="button" class="primary" id="stepNext" data-copy="nextStep"></button>
+          <p id="stepCount"></p>
         </div>
         <div id="setupHeader" hidden>
           <svg id="setupLaptop" viewBox="0 0 264 132" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">

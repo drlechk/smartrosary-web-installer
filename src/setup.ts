@@ -115,8 +115,7 @@ export function setupWizard(main:HTMLElement) {
     const bar = get<HTMLProgressElement>('stepBar');
     bar.max = sequence.length;
     bar.value = count;
-    bar.setAttribute('aria-label',t('guided'));
-    get('stepCount').textContent = t('guided')+' · '+count+' / '+sequence.length;
+    get('stepCount').textContent = count+' / '+sequence.length;
     get('stepCount').hidden = bar.hidden = phone;
     const [label,body] = headings[page];
     title.textContent = t(label).replace(/\s*:$/,'');

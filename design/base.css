@@ -488,13 +488,14 @@ main[data-setup=hardware] #usbBox .usb-device {margin-bottom:0}
 #setupHeader {text-align:center;max-width:660px;margin:auto}
 #setupHeader p {color:var(--sr-muted);font:500 16px/1.55 Manrope,system-ui,sans-serif;margin:8px auto;text-wrap:pretty}
 #setupHeader #stepTitle,#setupRoutes h2 {text-align:center;font:500 clamp(26px,3vw,34px)/1.2 Georgia,serif;color:var(--sr-ink);margin:14px auto}
-#stepBar {accent-color:var(--sr-blue);width:min(320px,100%);height:9px}
-#setupActions #stepCount {margin:0;text-align:center;font-weight:700;font-size:14px;color:var(--sr-blue)}
+#stepBar {display:block;margin:6px auto 0;accent-color:var(--sr-blue);width:min(320px,100%);height:9px}
+#setupActions label,#setupActions #stepCount {margin:0;text-align:center;font-weight:700;font-size:14px;color:var(--sr-blue)}
+#setupActions #stepCount {grid-column:1/-1;font-variant-numeric:tabular-nums}
 #setupLaptop {display:block;width:min(254px,90%);margin:12px auto;color:var(--sr-blue)}
 #setupRoutes {scroll-margin-top:100px}
 .model-links {display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:20px auto}
 html[data-site] #setupActions:not([hidden]) {
-  display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:12px;
+  display:grid;grid-template-columns:1fr minmax(0,2fr) 1fr;align-items:center;gap:6px 12px;
   margin:0 auto 22px;text-align:center;
 }
 #stepBack {justify-self:start}
