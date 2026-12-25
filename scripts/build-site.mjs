@@ -146,7 +146,7 @@ try {
       fs.writeFileSync(path.join(site,relative),bundle.data);
       profiles[hardware]=relative;
     }
-    return { id: item.id, label: item.label, sourceUrl: item.sourceUrl, type: item.type, profiles, path: `intentions/${item.filename}`,
+    return { id: item.id, label: item.label, sourceUrl: item.sourceUrl, months: item.months, type: item.type, profiles, path: `intentions/${item.filename}`,
       filename: item.filename, count: item.count, size: bytes.length };
   });
   writeJson(path.join(site, 'intentions/manifest.json'), {

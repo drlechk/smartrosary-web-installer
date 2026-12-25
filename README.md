@@ -140,8 +140,10 @@ Overlapping packages preserve their entries; only repeated item IDs are deduplic
 USB includes the generated image at the selected hardware's intentions offset.
 Current BLE firmware receives the same combined model through intention-entry
 record writes, preserving installed intentions and checking available slots first.
-Legacy BLE firmware receives the combined NVS image only after the existing
-full-partition overwrite warning is accepted.
+Package uploads stop on legacy BLE firmware without record writes.
+Opt in to calendar dates for monthly packages over Bluetooth or during
+a factory installation. A USB update without erase merges intentions
+and leaves the live preferences partition, including the schedule, intact.
 
 `intentions-nvs.js` retains the installer parser and adapts the encoder from
 `smartrosary-intentions-editor/nvs.js`, adding a strict partition-capacity guard.

@@ -103,6 +103,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Cancel",
   usbFirst: "Empty flash or a Waveshare factory demo detected. Full installation with erase is selected for first use.",
   usbCancelled: "Cancelled. Nothing was written.",
+  intentionMonths: "Use the months and years from the package in the planner? Each intention covers its entire month. Choose the mystery and decade yourself. Cancel to add without dates.",
   intentionsPreserve: "Could not safely add intentions. Check the connection and available space (32 intentions, 20 KiB). Nothing was written.",
   usbUnsafe: "Incompatible partition layout or unreadable update data. Nothing was written.",
   usbScope: "Uncheck anything you want to keep. For a new device, choose “Full installation”.",

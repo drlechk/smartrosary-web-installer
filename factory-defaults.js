@@ -64,13 +64,25 @@ export function preferences(config, device) {
   return result;
 }
 
-export function buildPreferences(config, device, Builder) {
+export function buildPreferences(config, device, Builder, months) {
   const values = preferences(config, device);
   const writer = new Builder({totalBytes:0x5000});
   const ns = writer.writeNamespace('prefs');
   for (const [key,value] of Object.entries(values)) {
     if (typeof value === 'boolean') writer.writeBool(ns,key,value);
     else writer.writeI32(ns,key,value);
+  }
+  if (months != null) {
+    check(Array.isArray(months) && months.length <= 32,'months');
+    if (months.some(Boolean)) writer.writeU8(ns,'i-cnt',months.length);
+    months.forEach((value,i) => {
+      if (value === null) return;
+      check(typeof value === 'string' && /^20[2-9][0-9]-(0[1-9]|1[0-2])$/.test(value),'month');
+      const [y,m] = value.split('-').map(Number);
+      const key = 'i'+String(i).padStart(2,'0');
+      writer.writeI32(ns,key+'s',Date.UTC(y,m-1,1)/1000,true);
+      writer.writeI32(ns,key+'e',Date.UTC(y,m,1)/1000-1,true);
+    });
   }
   return writer.finalize({seal:true});
 }
@@ -107,6 +119,6 @@ export async function factoryPart(manifest, erase, files) {
   check(files.every(f=>f.address+f.data.length<=address || f.address>=address+0x5000),'write overlap');
   const response = await fetch(new URL('./factory-defaults.json',import.meta.url),{cache:'no-cache'});
   check(response.ok,'download');
-  const image = buildPreferences(await response.json(),device,window.SmartRosaryNvsBuilder);
+  const image = buildPreferences(await response.json(),device,window.SmartRosaryNvsBuilder,manifest.smartrosary_months);
   return {address,data:String.fromCharCode(...image)};
 }

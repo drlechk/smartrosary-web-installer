@@ -33,6 +33,8 @@ function decode(image) {
       continue;
     }
     assert.equal(e[0],1);
+    if(key==='i-cnt'){assert.equal(e[1],1);result[key]=e[24];continue;}
+    if(/^i[0-9]{2}[se]$/.test(key)){assert.equal(e[1],4);result[key]=e.readUInt32LE(24);continue;}
     assert([1,0x14].includes(e[1]));
     if (e[1]===1) assert(e[24]<=1);
     result[key]=e[1]===1 ? !!e[24] : e.readInt32LE(24);
@@ -112,4 +114,16 @@ test('only confirmed full erases generate prefs before the first write',async t=
   }
   const dialog=get('vendor/esp-web-tools/install-dialog-CQzvAv3p.js').toString();
   assert.match(dialog,/await factoryPart\(r, o, p\)[\s\S]*p\.push\(prefs\)[\s\S]*await d\.eraseFlash\(\)[\s\S]*await d\.writeFlash/);
+});
+
+test('factory setup writes only confirmed dates in the selected year on every model',()=>{
+  for (const id of models) {
+    const values=decode(buildPreferences(config,id,Builder,[null,'2028-02','2028-12']));
+    assert.equal(values['i-cnt'],3);
+    assert.equal(values.i00s,undefined);
+    assert.equal(values.i01s,Date.UTC(2028,1,1)/1000);
+    assert.equal(values.i01e,Date.UTC(2028,2,1)/1000-1);
+    assert.equal(values.i02e,Date.UTC(2029,0,1)/1000-1);
+    assert.throws(()=>buildPreferences(config,id,Builder,['2027-13']));
+  }
 });

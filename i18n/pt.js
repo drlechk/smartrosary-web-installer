@@ -103,6 +103,7 @@ window.SmartRosaryLocales.pt = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Cancelar",
   usbFirst: "Memória vazia ou demonstração de fábrica da Waveshare detetada. Foi selecionada a instalação completa com apagamento para a primeira utilização.",
   usbCancelled: "Operação cancelada. Nenhum dado escrito.",
+  intentionMonths: "Usar os meses e anos do pacote no calendário? Cada intenção abrange o mês inteiro. Escolha o mistério e a dezena. Cancele para adicionar sem datas.",
   intentionsPreserve: "Não foi possível adicionar as intenções. Verifique a ligação e o espaço disponível (32 intenções, 20 KiB). Nada foi gravado.",
   usbUnsafe: "Partições incompatíveis ou dados ilegíveis. Nada foi gravado.",
   usbScope: "Desmarque o que pretende manter. Num dispositivo novo, escolha «Instalação completa».",

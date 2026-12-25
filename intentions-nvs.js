@@ -324,20 +324,23 @@
       this.writtenNamespaces.set(name, idx);
       return idx;
     }
-    writeBool(nsIdx, key, value) {
+    writeU8(nsIdx, key, value) {
       const e = this._entryHeaderTemplate();
       e[0] = nsIdx;
-      e[1] = TYPES.U8; // Arduino Preferences::putBool
+      e[1] = TYPES.U8;
       this._setKey(e, key);
-      e[24] = value ? 1 : 0;
+      e[24] = value;
       this._setHeaderCrc(e);
       this._ensureSpace(1);
       this._writeEntryBytes(e);
     }
-    writeI32(nsIdx, key, value) {
+    writeBool(nsIdx, key, value) {
+      this.writeU8(nsIdx,key,value ? 1 : 0);
+    }
+    writeI32(nsIdx, key, value, unsigned = false) {
       const e = this._entryHeaderTemplate();
       e[0] = nsIdx;
-      e[1] = TYPES.I32;
+      e[1] = unsigned ? 0x04 : TYPES.I32;
       this._setKey(e, key);
       new DataView(e.buffer, e.byteOffset, e.byteLength).setInt32(24, value | 0, true);
       this._setHeaderCrc(e);

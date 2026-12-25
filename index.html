@@ -1373,7 +1373,8 @@
       function selectedIntentionsBundle(selectId) {
         const ids = selectedIntentionsIds(selectId);
         const hardwareId = selectId === 'intentions' ? document.getElementById('firmwareHardware').value : connectedHardwareId;
-        return ids.length ? IntentionsCatalog.buildSelection(intentionsCatalog, ids, hardwareId) : null;
+        const planned = Array.from(document.getElementById(selectId).querySelectorAll('input:checked[data-planned]'),el=>el.value);
+        return ids.length ? IntentionsCatalog.buildSelection(intentionsCatalog, ids, hardwareId, planned) : null;
       }
 
       function updateIntentionsSummaries() {
@@ -1428,6 +1429,11 @@
             const input = document.createElement('input');
             input.type = 'checkbox';
             input.value = item.id;
+            if (item.months) input.addEventListener('change', () => {
+              const supportsDates = id === 'intentionsFileSelect' || document.getElementById('usbErase').checked;
+              input.toggleAttribute('data-planned', input.checked && supportsDates &&
+                confirm(t('intentionMonths') + '\n' + item.months[0] + ' – ' + item.months.at(-1)));
+            });
             const text = document.createElement('span');
             text.textContent = `${item.label} (${item.count})`;
             label.append(input, text);
@@ -1671,6 +1677,7 @@
               smartrosary_intentions: intent && !eraseAll ? t('intentionsPreserve') : undefined,
               smartrosary_invalid: t('usbUnsafe'),
               smartrosary_device: selHardware.value,
+              smartrosary_months: eraseAll && intent ? intent.months : undefined,
               smartrosary_cancelled: t('usbCancelled'),
               name: partial ? `${target.label} (${summary})` : `SmartRosary ${target.label} (${lang.name}${intent ? " / " + (intent.label || intent.id) : ""}${audio && target.audioOffset !== null ? " / " + audio.label + " audio" : ""})`,
               version: include('firmware') ? FW_VERSION : '',
@@ -1893,13 +1900,13 @@
         ready = false;
       }
 
-      async function writePaced(payload, { delayMs = 0, withoutResponse = false } = {}) {
+      async function writePaced(payload, { delayMs = 0, withoutResponse = false, channel = writeChar } = {}) {
         ready = false;
         try {
           if (withoutResponse) {
             await writeGattWithoutResponse(writeChar, payload);
           } else {
-            await writeGattWithResponse(writeChar, payload);
+            await writeGattWithResponse(channel, payload);
           }
         } catch (err) {
           console.error(`[BLE OTA] GATT Write failed:`, err);
@@ -2138,15 +2145,9 @@
         // The connected board can differ from the last USB selection.
         const bundle = selectedIntentionsBundle('intentionsFileSelect');
         if (!bundle) throw new Error(t('intentionsChoose'));
-        const { data, model, filename } = bundle;
-        if (transfer.usedFallback) {
-          const ok = window.confirm ? window.confirm(t('legacyIntentionsOverwriteWarning')) : false;
-          if (!ok) return;
-        }
+        if (transfer.usedFallback) throw new Error(t('intentionsPreserve'));
         if (window.GlobalUI) GlobalUI.showProgress(t('progressIntentions'));
-
-        if (transfer.usedFallback) await sendNVS(data,filename);
-        else await sendIntentionsModel(model, transfer.service);
+        await sendIntentionsModel(bundle.model, transfer.service, bundle.months);
         if (window.GlobalUI) GlobalUI.announce(t('completeIntentions'));
       }
 
@@ -2254,7 +2255,7 @@
         return bytes.length;
       }
 
-      async function readInstalledIntentionsCount(svc) {
+      async function installedIntentions(svc) {
         try {
           const ch = await svc.getCharacteristic(INFO_INTENTIONS_UUID);
           const value = await ch.readValue();
@@ -2264,19 +2265,37 @@
             throw new Error('On-device consent is required for intentions.');
           }
           if (!Number.isInteger(summary.count) || summary.count < 0 || summary.count > 32) throw Error('Invalid count');
-          return summary.count;
+          if (summary.count > 0 && summary.present !== true) throw Error('Invalid summary');
+          return summary;
         } catch (error) {
           console.warn('[BLE OTA] Could not read current intentions count.', error);
           throw new Error('Could not read the installed intentions count; no installed intentions were changed.');
         }
       }
 
-      async function sendIntentionsModel(model, svc) {
+      async function sendIntentionsModel(model, svc, months) {
         const count = Math.max(0, Math.min(Number(model.numIntentions) || 0, 32));
-        const startIndex = await readInstalledIntentionsCount(svc);
+        const summary = await installedIntentions(svc);
+        const startIndex = summary.count;
         const finalCount = startIndex + count;
         if (finalCount > 32) {
           throw new Error(`The rosary has ${startIndex} installed intentions and this package has ${count}. There is room for ${32 - startIndex}; no installed intentions were changed.`);
+        }
+        const expiry = typeof summary.hideExpired === 'boolean';
+        if (!expiry && months.some(Boolean)) throw Error(t('intentionsPreserve'));
+        const channel = await svc.getCharacteristic(INFO_CTRL_UUID);
+        for (const [j,month] of months.entries()) {
+          const key = 'i'+String(startIndex+j).padStart(2,'0');
+          const [y,m] = month ? month.split('-').map(Number) : [0,0];
+          const pref = (suffix,type,bytes) => writePaced(Uint8Array.of(0x50,type,4,
+            ...new TextEncoder().encode(key+suffix),...bytes),{channel});
+          await pref('s',0x14,le32(month ? Date.UTC(y,m-1,1)/1000 : 0));
+          if (expiry) await pref('e',0x14,le32(month ? Date.UTC(y,m,1)/1000-1 : 0));
+          await pref('m',0x11,[0]);
+          await pref('p',0x11,[0]);
+        }
+        if (summary.hideExpired === false && months.some(Boolean)) {
+          await writePaced(Uint8Array.of(0x50,1,6,...new TextEncoder().encode('i-hide'),0),{channel});
         }
         await writePaced(Uint8Array.of(0x80, ...le16(finalCount)));
 

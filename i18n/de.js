@@ -103,6 +103,7 @@ window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Abbrechen",
   usbFirst: "Leerer Speicher oder Waveshare-Werksdemo erkannt. Für die Erstinstallation wurde die Komplettinstallation mit Löschen ausgewählt.",
   usbCancelled: "Abgebrochen. Es wurde nichts geschrieben.",
+  intentionMonths: "Monate und Jahre aus dem Paket in den Zeitplan übernehmen? Jedes Anliegen gilt für den ganzen Monat. Geheimnis und Gesätz wählst du selbst. Mit „Abbrechen“ fügst du die Anliegen ohne Termine hinzu.",
   intentionsPreserve: "Die vorhandenen Anliegen konnten nicht sicher ergänzt werden. Prüfe die Verbindung und den freien Platz (32 Anliegen, 20 KiB). Es wurde nichts geschrieben.",
   usbUnsafe: "Partitionslayout nicht kompatibel oder Update-Daten nicht lesbar. Es wurde nichts geschrieben.",
   usbScope: "Entferne die Häkchen bei Bereichen, die du behalten möchtest. Für ein neues Gerät wähle „Komplettinstallation“.",

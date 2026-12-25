@@ -172,7 +172,7 @@ test('USB manifest uses one generated NVS image, correct hardware offset and rev
   assert.ok(empty.builds[0].parts.every(part => !part.path.startsWith('blob:')));
 });
 
-test('BLE shares the combined bundle and requires consent for legacy image replacement', async () => {
+test('BLE appends the combined bundle and never falls back to partition replacement', async () => {
   const source = html.slice(html.indexOf('      async function startIntentionsBluetooth('),
     html.indexOf('      async function startLanguageBluetooth('));
   const bundle = catalogApi.buildSelection(catalog, ['single', 'package']);
@@ -189,13 +189,10 @@ test('BLE shares the combined bundle and requires consent for legacy image repla
   assert.equal(calls[0][0], 'records');
   assert.deepEqual(plain(calls[0][1]), plain(bundle.model));
   fallback = true;
-  await sandbox.startIntentionsBluetooth();
-  assert.equal(calls.length, 1);
+  await assert.rejects(sandbox.startIntentionsBluetooth(), /intentionsPreserve/);
   consent = true;
-  await sandbox.startIntentionsBluetooth();
-  assert.equal(calls[1][0], 'nvs');
-  assert.deepEqual(calls[1][1], bundle.data);
-  assert.equal(calls[1][2], bundle.filename);
+  await assert.rejects(sandbox.startIntentionsBluetooth(), /intentionsPreserve/);
+  assert.equal(calls.length, 1);
 });
 
 test('every prayer language is independently installable on USB', async () => {
@@ -275,4 +272,16 @@ test('USB reads the installed intentions partition and verifies it before mergin
       assert.equal(files[0].data,before);
     }
   }finally{delete globalThis.IntentionsNVS;}
+});
+
+test('opt-in calendar months keep offsets across singles and packages',()=>{
+  const mixed=plain(catalog);
+  mixed.items[1].months=['2027-01','2027-02'];
+  const ids=['package','single'];
+  assert.deepEqual(plain(catalogApi.buildSelection(mixed,ids,null,['package']).months),[null,'2027-01','2027-02']);
+  assert.deepEqual(plain(catalogApi.buildSelection(mixed,ids).months),[null,null,null]);
+  for (const months of [['2027-01'],['2027-01','2027-01'],['2027-13','2027-01']]){
+    mixed.items[1].months=months;
+    assert.throws(()=>catalogApi.validateCatalog(mixed));
+  }
 });

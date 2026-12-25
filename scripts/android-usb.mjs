@@ -21,7 +21,7 @@ export function androidUsb(site, firmware, defaults, Builder, items) {
     assert.equal(files[path].sha256, sha256);
     return {path,label,language};
   });
-  const preferences = {};
+  const preferences = {}, calendars = {};
   for (const orientation of ['portrait','landscape']) {
     const folder = 's3-amoled-1-8-' + orientation;
     const id = 'esp32-s3-touch-amoled-1-8-' + orientation;
@@ -30,12 +30,17 @@ export function androidUsb(site, firmware, defaults, Builder, items) {
     for (const part of build.parts) add(part.path);
     add('wallpaper/'+folder+'/graphic.bin');
     for (const item of items) add(item.profiles[id]);
-    preferences[orientation] = audio.preselected.map(tone=>{
+    const images = months => audio.preselected.map(tone=>{
       const profile = {...defaults, amoled:{...defaults.amoled,'afeed-theme':tone}};
-      return deflateSync(buildPreferences(profile, id, Builder)).toString('base64');
+      return deflateSync(buildPreferences(profile, id, Builder, months)).toString('base64');
     });
+    preferences[orientation] = images();
+    for (const item of items) if (item.months) {
+      const key = item.months.join(',');
+      (calendars[key] ??= {})[orientation] ??= images(item.months);
+    }
   }
   for (const code of ['de','en','es','fr','it','la','pl','pt']) add('lang/nvs-lang-'+code+'.bin');
-  return {format:'smartrosary-usb-18-v1', version:firmware.version, voices, preferences,
-    intentions:items.map(({label,filename,sourceUrl})=>({label,filename,sourceUrl})), files};
+  return {format:'smartrosary-usb-18-v1', version:firmware.version, voices, preferences, calendars,
+    intentions:items.map(({label,filename,sourceUrl,months})=>({label,filename,sourceUrl,months})), files};
 }

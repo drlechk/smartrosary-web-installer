@@ -30,12 +30,17 @@
             typeof entry.desc !== 'string')) {
         throw new Error('intentionsCatalogError');
       }
+      if (item.months !== undefined && (!Array.isArray(item.months) || item.months.length !== item.count ||
+          new Set(item.months).size !== item.count ||
+          item.months.some(v => typeof v !== 'string' || !/^20[2-9][0-9]-(0[1-9]|1[0-2])$/.test(v)))) {
+        throw new Error('intentionsCatalogError');
+      }
       ids.add(item.id);
     }
     return catalog;
   }
 
-  function buildSelection(catalog, selectedIds, hardwareId) {
+  function buildSelection(catalog, selectedIds, hardwareId, planned = []) {
     validateCatalog(catalog);
     const ids = new Set(selectedIds);
     if (!ids.size) return null;
@@ -61,7 +66,9 @@
       descs: entries.map(entry => entry.desc),
     };
     const data = global.IntentionsNVS.buildIntentionsBin(model);
-    return { model, data, filename: 'nvs-intentions-selection.bin',
+    const months = items.flatMap(item => planned.includes(item.id) && item.months ?
+      item.months : Array(item.count).fill(null));
+    return { model, data, months, filename: 'nvs-intentions-selection.bin',
       label: items.map(item => item.label).join(' + ') };
   }
 

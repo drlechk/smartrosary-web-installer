@@ -103,6 +103,7 @@ window.SmartRosaryLocales.it = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Annulla",
   usbFirst: "Rilevata memoria vuota o demo di fabbrica Waveshare. Per il primo utilizzo è stata selezionata l’installazione completa con cancellazione.",
   usbCancelled: "Operazione annullata. Nessun dato scritto.",
+  intentionMonths: "Usare i mesi e gli anni del pacchetto nel calendario? Ogni intenzione copre tutto il mese. Scegli il mistero e la decina. Annulla per aggiungere senza date.",
   intentionsPreserve: "Impossibile aggiungere le intenzioni. Controlla la connessione e lo spazio disponibile (32 intenzioni, 20 KiB). Nessun dato scritto.",
   usbUnsafe: "Partizioni incompatibili o dati illeggibili. Nessuna modifica effettuata.",
   usbScope: "Deseleziona gli elementi da conservare. Per un dispositivo nuovo scegli «Installazione completa».",

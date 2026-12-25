@@ -103,6 +103,7 @@ window.SmartRosaryLocales.fr = (FW_VERSION, LANG_VERSION) => ({
   usbCancel: "Annuler",
   usbFirst: "Mémoire vide ou démo d’usine Waveshare détectée. L’installation complète avec effacement est sélectionnée pour la première utilisation.",
   usbCancelled: "Opération annulée. Aucune donnée écrite.",
+  intentionMonths: "Utiliser les mois et les années du pack dans le calendrier ? Chaque intention couvre son mois entier. Choisissez le mystère et la dizaine. Annulez pour ajouter sans dates.",
   intentionsPreserve: "Ajout des intentions impossible. Vérifiez la connexion et l’espace disponible (32 intentions, 20 Kio). Aucune donnée écrite.",
   usbUnsafe: "Partitions incompatibles ou données illisibles. Aucune écriture effectuée.",
   usbScope: "Décochez les éléments à conserver. Pour un appareil neuf, choisissez « Installation complète ».",
