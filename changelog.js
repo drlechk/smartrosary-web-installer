@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.19",
+    "releaseCommit": "f1b1366",
+    "changes": [
+      {
+        "hash": "f1b1366",
+        "text": "After Bluetooth approval, supported devices running firmware 2.19 or later can also be managed over Wi-Fi. In Overview, select “Manage over Wi-Fi”. Join rosary-update-… without a password and confirm in the dashboard."
+      }
+    ]
+  },
+  {
     "version": "v2.18",
     "releaseCommit": "d8c2172",
     "changes": [

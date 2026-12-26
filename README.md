@@ -295,6 +295,14 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.19
+
+[Download the five OTA images](firmware/SmartRosary-v2.19-OTA.zip).
+After installing, approve Bluetooth in the Dashboard. On supported models
+select Manage over Wi-Fi and join rosary-update-xxxx without a password.
+Keep Bluetooth active and confirm the network in the Dashboard. C3 stays
+on Bluetooth. From 2.18 the partition layout and language remain unchanged.
+
 ### Firmware 2.18
 
 On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.

@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.18";
+window.SMARTROSARY_VERSION = "v2.19";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Beim rechteckigen 1,8-Zoll-Modell leuchtet USB neben WLAN bei einer Datenverbindung goldgelb. Beim reinen Laden oder ohne Verbindung bleibt es grau. Das microSD-Symbol ist bei einsatzbereiter Karte weiß, sonst grau.",
-  "en": "On the rectangular 1.8-inch model, USB next to Wi-Fi turns gold for a data connection and stays grey when unplugged or only charging. The microSD icon is white when the card is ready and grey otherwise.",
-  "pl": "Na prostokątnym modelu 1,8″ ikona USB obok Wi-Fi jest złota przy połączeniu danych, a szara bez połączenia lub przy samym ładowaniu. Ikona microSD jest biała, gdy karta jest gotowa, a w pozostałych przypadkach szara.",
-  "es": "En el modelo rectangular de 1,8″, el icono USB junto a Wi-Fi se muestra dorado con una conexión de datos y gris sin conexión o si solo se carga. El icono microSD es blanco cuando la tarjeta está lista y gris en caso contrario.",
-  "pt": "No modelo retangular de 1,8″, o ícone USB junto ao Wi-Fi fica dourado com uma ligação de dados e cinzento sem ligação ou apenas em carga. O ícone microSD fica branco quando o cartão está pronto e cinzento nos restantes casos.",
-  "it": "Sul modello rettangolare da 1,8″, l’icona USB accanto al Wi-Fi è dorata con una connessione dati e grigia senza connessione o durante la sola ricarica. L’icona microSD è bianca quando la scheda è pronta e grigia altrimenti.",
-  "fr": "Sur le modèle rectangulaire de 1,8″, l’icône USB à côté du Wi-Fi est dorée pendant une connexion de données et grise sans connexion ou en charge seule. L’icône microSD est blanche quand la carte est prête et grise sinon.",
-  "la": "In exemplari rectangulo 1,8″ signum USB iuxta Wi-Fi aureum est cum nexus ad data transferenda adest. Sine nexu vel dum sola pila oneratur, cinereum manet. Signum microSD album est si charta parata est, alioquin cinereum."
+  "de": "Nach der Bluetooth-Freigabe kannst du den Rosary ab Firmware 2.19 auf unterstützten Modellen auch über WLAN verwalten. Wähle in der Übersicht „Über WLAN verwalten“. Verbinde den Computer ohne Passwort mit rosary-update-… und bestätige im Dashboard.",
+  "en": "After Bluetooth approval, supported devices running firmware 2.19 or later can also be managed over Wi-Fi. In Overview, select “Manage over Wi-Fi”. Join rosary-update-… without a password and confirm in the dashboard.",
+  "pl": "Po zatwierdzeniu połączenia Bluetooth na obsługiwanych modelach z oprogramowaniem od 2.19 możesz zarządzać różańcem przez Wi-Fi. W przeglądzie wybierz „Zarządzaj przez Wi-Fi”. Połącz komputer z rosary-update-… bez hasła i potwierdź w panelu.",
+  "fr": "Après autorisation Bluetooth, vous pouvez aussi gérer le chapelet en Wi-Fi sur les modèles compatibles à partir du micrologiciel 2.19. Dans la vue d’ensemble, choisissez « Gérer en Wi-Fi ». Rejoignez rosary-update-… sans mot de passe et confirmez dans le tableau de bord.",
+  "es": "Tras autorizar Bluetooth, puedes gestionar el rosario por Wi-Fi en modelos compatibles a partir del firmware 2.19. En el resumen, elige «Gestionar por Wi-Fi». Conecta el ordenador a rosary-update-… sin contraseña y confirma en el panel.",
+  "pt": "Após autorizar o Bluetooth, pode gerir o terço por Wi-Fi nos modelos compatíveis com firmware 2.19 ou posterior. Na vista geral, escolha «Gerir por Wi-Fi». Ligue o computador a rosary-update-… sem palavra-passe e confirme no painel.",
+  "it": "Dopo aver autorizzato il Bluetooth, puoi gestire il rosario via Wi-Fi sui modelli compatibili dal firmware 2.19. In Overview scegli «Manage over Wi-Fi». Collega il computer a rosary-update-… senza password e conferma nella dashboard.",
+  "la": "Postquam Bluetooth permisisti, in exemplaribus aptis a versione 2.19 rosarium per Wi-Fi administrare potes. In Overview elige «Manage over Wi-Fi». Computatrum cum rete rosary-update-… sine tessera coniunge et in tabula confirma."
 };
