@@ -57,6 +57,228 @@
     new MutationObserver(projectLinks).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   });
 
+  // src/theme.ts
+  var modes = {
+    en: ["Light mode", "Dark mode"],
+    pl: ["Tryb jasny", "Tryb ciemny"],
+    de: ["Heller Modus", "Dunkler Modus"],
+    fr: ["Mode clair", "Mode sombre"],
+    es: ["Modo claro", "Modo oscuro"],
+    pt: ["Modo claro", "Modo escuro"],
+    it: ["Modalit\xE0 chiara", "Modalit\xE0 scura"],
+    la: ["Modus clarus", "Modus obscurus"]
+  };
+  function locale() {
+    const language = document.documentElement.lang.split("-")[0] ?? "";
+    return Object.hasOwn(modes, language) ? language : "en";
+  }
+  function translated(render) {
+    render(locale());
+    new MutationObserver(() => render(locale())).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["lang"]
+    });
+  }
+  function enableTheme() {
+    const root = document.documentElement;
+    const previous = document.querySelector("#themeToggle");
+    const button = document.querySelector("#sr-mode");
+    if (!button) return;
+    const preference = matchMedia("(prefers-color-scheme: dark)");
+    const key = "dashboard-theme";
+    let saved = null;
+    try {
+      saved = localStorage.getItem(key);
+    } catch {
+    }
+    if (saved !== "light" && saved !== "dark") saved = null;
+    let dark = false;
+    function refreshLabel(lang) {
+      if (!button) return;
+      button.title = modes[lang][dark ? 0 : 1];
+      button.setAttribute("aria-label", button.title);
+      button.textContent = dark ? "\u2600" : "\u263E";
+    }
+    function apply() {
+      dark = saved ? saved === "dark" : preference.matches;
+      const mode = dark ? "dark" : "light";
+      root.dataset.srTheme = mode;
+      root.dataset.theme = mode;
+      root.classList.toggle("theme-light", !dark);
+      document.body.classList.toggle("theme-light", !dark);
+      document.body.classList.toggle("dark", dark);
+      refreshLabel(locale());
+      document.dispatchEvent(new CustomEvent("sr-theme", { detail: mode }));
+    }
+    apply();
+    previous?.setAttribute("hidden", "");
+    button.hidden = false;
+    translated(refreshLabel);
+    button.addEventListener("click", () => {
+      saved = dark ? "light" : "dark";
+      try {
+        localStorage.setItem(key, saved);
+      } catch {
+      }
+      apply();
+    });
+    preference.addEventListener("change", () => {
+      if (!saved) apply();
+    });
+  }
+
+  // src/skill.ts
+  var copy = {
+    "de": {
+      "optional": "Optional \xB7 unabh\xE4ngig von der Firmware",
+      "title": "KI-Skill & MCP",
+      "example": "Beispielansicht in ChatGPT",
+      "purpose": "Lade den Smart Rosary Skill herunter. Damit kannst du deinen verbundenen Rosary \xFCber das Dashboard von deinem KI-Assistenten verwalten lassen.",
+      "open": "Downloads & Anleitung",
+      "success": "Installation abgeschlossen",
+      "access": "Verbinde den Rosary mit dem Dashboard und aktiviere WebMCP. Dein Assistent braucht Zugriff auf diese Werkzeuge. \xC4nderungen best\xE4tigst du im Dashboard.",
+      "latest": "Aktuelle Version",
+      "download": "Skill herunterladen (ZIP)",
+      "bundle": "Codex mit Skill und lokaler MCP-Br\xFCcke (ZIP)",
+      "guide": "Einrichtung und Beispiele \u2197",
+      "later": "Sp\xE4ter"
+    },
+    "en": {
+      "optional": "Optional \xB7 independent of firmware",
+      "title": "AI skill & MCP",
+      "example": "Example in ChatGPT",
+      "purpose": "Download the Smart Rosary skill to let your chosen AI assistant manage your connected Rosary through the Dashboard.",
+      "open": "Downloads & guide",
+      "success": "Installation complete",
+      "access": "Connect your Rosary to the Dashboard and enable WebMCP. Your assistant needs access to these tools. Confirm changes in the Dashboard.",
+      "latest": "Latest version",
+      "download": "Download skill (ZIP)",
+      "bundle": "Codex skill and local MCP bridge (ZIP)",
+      "guide": "Setup and examples \u2197",
+      "later": "Later"
+    },
+    "pl": {
+      "optional": "Opcjonalnie \xB7 niezale\u017Cnie od oprogramowania",
+      "title": "Skill AI i MCP",
+      "example": "Przyk\u0142ad w ChatGPT",
+      "purpose": "Pobierz skill Smart Rosary, aby wybrany asystent AI m\xF3g\u0142 zarz\u0105dza\u0107 po\u0142\u0105czonym r\xF3\u017Ca\u0144cem przez panel.",
+      "open": "Pobieranie i instrukcja",
+      "success": "Instalacja zako\u0144czona",
+      "access": "Po\u0142\u0105cz r\xF3\u017Caniec z panelem i w\u0142\u0105cz WebMCP. Asystent potrzebuje dost\u0119pu do tych narz\u0119dzi. Zmiany zatwierdzasz w panelu.",
+      "latest": "Najnowsza wersja",
+      "download": "Pobierz skill (ZIP)",
+      "bundle": "Skill do Codex i lokalny most MCP (ZIP)",
+      "guide": "Konfiguracja i przyk\u0142ady \u2197",
+      "later": "P\xF3\u017Aniej"
+    },
+    "fr": {
+      "optional": "Facultatif \xB7 ind\xE9pendant du micrologiciel",
+      "title": "Comp\xE9tence IA et MCP",
+      "example": "Exemple dans ChatGPT",
+      "purpose": "T\xE9l\xE9chargez la comp\xE9tence Smart Rosary pour confier la gestion du chapelet connect\xE9 \xE0 votre assistant IA via le tableau de bord.",
+      "open": "T\xE9l\xE9chargements et guide",
+      "success": "Installation termin\xE9e",
+      "access": "Connectez le chapelet au tableau de bord et activez WebMCP. Votre assistant doit avoir acc\xE8s \xE0 ces outils. Vous confirmez les modifications dans le tableau de bord.",
+      "latest": "Derni\xE8re version",
+      "download": "T\xE9l\xE9charger la comp\xE9tence (ZIP)",
+      "bundle": "Comp\xE9tence Codex et passerelle MCP locale (ZIP)",
+      "guide": "Configuration et exemples \u2197",
+      "later": "Plus tard"
+    },
+    "es": {
+      "optional": "Opcional \xB7 independiente del firmware",
+      "title": "Habilidad de IA y MCP",
+      "example": "Ejemplo en ChatGPT",
+      "purpose": "Descarga la habilidad Smart Rosary para que tu asistente de IA gestione el rosario conectado desde el panel.",
+      "open": "Descargas y gu\xEDa",
+      "success": "Instalaci\xF3n completada",
+      "access": "Conecta el rosario al panel y activa WebMCP. Tu asistente necesita acceso a estas herramientas. Confirma los cambios en el panel.",
+      "latest": "\xDAltima versi\xF3n",
+      "download": "Descargar habilidad (ZIP)",
+      "bundle": "Habilidad para Codex y puente MCP local (ZIP)",
+      "guide": "Configuraci\xF3n y ejemplos \u2197",
+      "later": "M\xE1s tarde"
+    },
+    "pt": {
+      "optional": "Opcional \xB7 independente do firmware",
+      "title": "Compet\xEAncia de IA e MCP",
+      "example": "Exemplo no ChatGPT",
+      "purpose": "Descarrega a compet\xEAncia Smart Rosary para que o teu assistente de IA possa gerir o ter\xE7o ligado atrav\xE9s do painel.",
+      "open": "Transfer\xEAncias e guia",
+      "success": "Instala\xE7\xE3o conclu\xEDda",
+      "access": "Liga o ter\xE7o ao painel e ativa o WebMCP. O assistente precisa de acesso a estas ferramentas. Confirmas as altera\xE7\xF5es no painel.",
+      "latest": "Vers\xE3o mais recente",
+      "download": "Descarregar compet\xEAncia (ZIP)",
+      "bundle": "Compet\xEAncia para Codex e ponte MCP local (ZIP)",
+      "guide": "Configura\xE7\xE3o e exemplos \u2197",
+      "later": "Mais tarde"
+    },
+    "it": {
+      "optional": "Facoltativo \xB7 indipendente dal firmware",
+      "title": "Skill IA e MCP",
+      "example": "Esempio in ChatGPT",
+      "purpose": "Scarica la skill Smart Rosary per far gestire il rosario connesso dal tuo assistente IA tramite il pannello.",
+      "open": "Download e guida",
+      "success": "Installazione completata",
+      "access": "Collega il rosario al pannello e attiva WebMCP. Il tuo assistente deve avere accesso a questi strumenti. Conferma le modifiche nel pannello.",
+      "latest": "Ultima versione",
+      "download": "Scarica la skill (ZIP)",
+      "bundle": "Skill per Codex e ponte MCP locale (ZIP)",
+      "guide": "Configurazione ed esempi \u2197",
+      "later": "Pi\xF9 tardi"
+    }
+  };
+  function skillDownloads() {
+    const dialog = document.querySelector("#skillDialog");
+    const heading = document.getElementById("skillTitle");
+    const version = document.getElementById("skillVersion");
+    const tab = document.createElement("button");
+    tab.type = "button";
+    tab.id = "skillTab";
+    tab.setAttribute("aria-haspopup", "dialog");
+    let words = copy.en;
+    let completed = false;
+    translated((locale2) => {
+      const lang = locale2 === "la" ? "en" : locale2;
+      words = copy[lang];
+      for (const node of document.querySelectorAll("[data-skill]")) {
+        node.textContent = words[node.dataset.skill];
+      }
+      for (const image of document.querySelectorAll("#skillExample img")) {
+        image.src = "design/skill/" + lang + "-list-" + image.dataset.mode + ".png";
+      }
+      document.querySelector("#skillGuide").href = "https://drlechk.github.io/smartrosary-howto/howto/dashboard-" + lang + ".html#webmcp-skill";
+      tab.textContent = words.title;
+      heading.textContent = completed ? words.success : words.title;
+    });
+    async function show(success = false) {
+      if (dialog.open) return;
+      completed = success;
+      heading.textContent = completed ? words.success : words.title;
+      dialog.showModal();
+      if (success || version.textContent) return;
+      try {
+        const response = await fetch(
+          "https://api.github.com/repos/drlechk/smartrosary-mcp/releases/latest",
+          { credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout(4500) }
+        );
+        if (!response.ok) return;
+        const { tag_name } = await response.json();
+        if (typeof tag_name === "string" && /^v\d+\.\d+\.\d+$/.test(tag_name)) version.textContent = tag_name;
+      } catch {
+      }
+    }
+    tab.onclick = () => show();
+    document.getElementById("skillOpen").onclick = () => show();
+    document.addEventListener("closed", (event) => {
+      const installer = event.target;
+      if (installer.localName === "ewt-install-dialog" && installer._installState?.state === "finished" && document.querySelector("main[data-new-device][data-setup=review]")) {
+        queueMicrotask(() => show(true));
+      }
+    });
+    return tab;
+  }
+
   // src/setup.ts
   var headings = {
     computer: ["computerTitle", "computerText"],
@@ -474,76 +696,6 @@
     };
   }
 
-  // src/theme.ts
-  var modes = {
-    en: ["Light mode", "Dark mode"],
-    pl: ["Tryb jasny", "Tryb ciemny"],
-    de: ["Heller Modus", "Dunkler Modus"],
-    fr: ["Mode clair", "Mode sombre"],
-    es: ["Modo claro", "Modo oscuro"],
-    pt: ["Modo claro", "Modo escuro"],
-    it: ["Modalit\xE0 chiara", "Modalit\xE0 scura"],
-    la: ["Modus clarus", "Modus obscurus"]
-  };
-  function locale() {
-    const language = document.documentElement.lang.split("-")[0] ?? "";
-    return Object.hasOwn(modes, language) ? language : "en";
-  }
-  function translated(render) {
-    render(locale());
-    new MutationObserver(() => render(locale())).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["lang"]
-    });
-  }
-  function enableTheme() {
-    const root = document.documentElement;
-    const previous = document.querySelector("#themeToggle");
-    const button = document.querySelector("#sr-mode");
-    if (!button) return;
-    const preference = matchMedia("(prefers-color-scheme: dark)");
-    const key = "dashboard-theme";
-    let saved = null;
-    try {
-      saved = localStorage.getItem(key);
-    } catch {
-    }
-    if (saved !== "light" && saved !== "dark") saved = null;
-    let dark = false;
-    function refreshLabel(lang) {
-      if (!button) return;
-      button.title = modes[lang][dark ? 0 : 1];
-      button.setAttribute("aria-label", button.title);
-      button.textContent = dark ? "\u2600" : "\u263E";
-    }
-    function apply() {
-      dark = saved ? saved === "dark" : preference.matches;
-      const mode = dark ? "dark" : "light";
-      root.dataset.srTheme = mode;
-      root.dataset.theme = mode;
-      root.classList.toggle("theme-light", !dark);
-      document.body.classList.toggle("theme-light", !dark);
-      document.body.classList.toggle("dark", dark);
-      refreshLabel(locale());
-      document.dispatchEvent(new CustomEvent("sr-theme", { detail: mode }));
-    }
-    apply();
-    previous?.setAttribute("hidden", "");
-    button.hidden = false;
-    translated(refreshLabel);
-    button.addEventListener("click", () => {
-      saved = dark ? "light" : "dark";
-      try {
-        localStorage.setItem(key, saved);
-      } catch {
-      }
-      apply();
-    });
-    preference.addEventListener("change", () => {
-      if (!saved) apply();
-    });
-  }
-
   // src/browser-hint.ts
   var hints = {
     "en": "Device connection needs Web Bluetooth. Try Chrome on a compatible device.",
@@ -621,6 +773,8 @@
       if (document.querySelector("#usbMode")?.value === "partial" && !wallpaper?.checked) wallpaper?.click();
       document.getElementById("wallpaperUsb")?.focus({ preventScroll: true });
     });
+    const skillTab = skillDownloads();
+    nav.append(skillTab);
     grid.before(nav);
     function requestedTransport(newDevice) {
       const target = document.getElementById(location.hash.slice(1));
@@ -666,7 +820,7 @@
           main.toggleAttribute("data-new-device", full);
           const wireless = buttons.get("Bluetooth");
           if (full) wireless.remove();
-          else nav.append(wireless);
+          else nav.insertBefore(wireless, skillTab);
           scope.value = full ? "full" : "partial";
           scope.dispatchEvent(new Event("change"));
           const transport = requestedTransport(full);

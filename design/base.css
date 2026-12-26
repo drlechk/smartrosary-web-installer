@@ -619,3 +619,30 @@ main[data-new-device] #separateSounds, #separateSounds[hidden], #toneProgress[hi
 #separateSounds :is(#toneProgress:not([hidden]), #toneStatus:not(:empty)) {display:block;margin:.6em auto;width:100%}
 #separateSounds #toneChoose {display:block;margin:.75em auto}
 #toneSelection:empty {display:none}
+
+/* Optional downloads stay separate from the firmware transport selector. */
+html[data-site] main[data-choosing] > .card {display:grid;grid-template-columns:minmax(0,2fr) minmax(290px,1fr);gap:22px;align-items:center}
+main[data-choosing] .hero {grid-column:1/-1}
+#skillIntro,#skillDialog {background:var(--sr-card);border:1px solid var(--sr-line);border-radius:20px;padding:20px;box-sizing:border-box;color:var(--sr-ink);text-align:left;overflow-wrap:anywhere}
+#skillIntro {margin-block:16px;background:var(--sr-soft)}
+:is(#skillIntro,#skillDialog) h2 {margin:8px 0 14px;font:500 28px/1.1 Georgia,serif;color:inherit;text-align:left}
+:is(#skillIntro,#skillDialog) :is(small,figcaption,p) {color:var(--sr-muted);font-size:14px;line-height:1.55}
+#skillExample {margin:0}
+#skillExample img {display:block;width:100%;height:auto;border-radius:12px}
+#skillExample figcaption {font-size:12px;margin-top:4px}
+#skillExample [data-mode=dark],html[data-sr-theme=dark] #skillExample [data-mode=light],main[data-setup] #skillTab {display:none!important}
+html[data-sr-theme=dark] #skillExample [data-mode=dark] {display:block!important}
+#skillDialog {width:min(540px,94vw);max-height:90dvh;overflow:auto;box-shadow:var(--sr-shadow)}
+#skillDialog::backdrop {background:#061a35a8}
+#skillDialog a {color:var(--sr-blue)}
+#skillDialog .package {display:grid;gap:4px;margin:12px 0;padding:14px;text-decoration:none;background:var(--sr-soft);border-radius:12px}
+#skillDialog .package:hover strong {text-decoration:underline}
+#skillDialog > div {display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+html[data-site] .sr-tabs #skillTab {margin-inline-start:auto;border:1px solid var(--sr-line);color:var(--sr-blue)}
+@media(max-width:940px){
+  html[data-site] main[data-choosing] > .card {grid-template-columns:minmax(0,1fr);gap:10px}
+  #skillIntro {max-width:480px;margin:auto}
+  html[data-site] .sr-tabs:has(#skillTab) {flex-wrap:wrap}
+}
+#skillDialog button {border:1px solid var(--sr-line);border-radius:12px;padding:10px 18px;font:inherit;color:var(--sr-ink);background:var(--sr-soft);min-height:44px;cursor:pointer}
+#skillDialog button:hover {border-color:var(--sr-blue)}

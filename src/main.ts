@@ -1,4 +1,5 @@
 import './project-links';
+import { skillDownloads } from './skill';
 import { setupWizard } from './setup';
 import { installation, initialTransport } from './installation';
 import './browser-hint';
@@ -34,6 +35,8 @@ function installationTabs() {
     if (document.querySelector<HTMLSelectElement>('#usbMode')?.value==='partial' && !wallpaper?.checked) wallpaper?.click();
     document.getElementById('wallpaperUsb')?.focus({preventScroll:true});
   });
+  const skillTab=skillDownloads();
+  nav.append(skillTab);
   grid.before(nav);
   function requestedTransport(newDevice:boolean) {
     const target=document.getElementById(location.hash.slice(1));
@@ -78,7 +81,7 @@ function installationTabs() {
         main.toggleAttribute('data-new-device',full);
         const wireless = buttons.get('Bluetooth')!;
         if (full) wireless.remove();
-        else nav.append(wireless);
+        else nav.insertBefore(wireless,skillTab);
         scope.value = full ? 'full' : 'partial';
         scope.dispatchEvent(new Event('change'));
         const transport = requestedTransport(full);

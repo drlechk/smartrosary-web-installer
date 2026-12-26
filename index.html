@@ -9,8 +9,8 @@
     <meta name="color-scheme" content="light" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <style>
-      main[data-choosing] > .card > :not(.hero,#deviceStart), main[data-choosing] > aside,
-      main:not([data-choosing]) #deviceStart { display:none !important }
+      main[data-choosing] > .card > :not(.hero,#deviceStart,#skillIntro), main[data-choosing] > aside,
+      main:not([data-choosing]) :is(#deviceStart,#skillIntro) { display:none !important }
       :root {
         color-scheme: light;
         --bg: linear-gradient(180deg, #0f5aa0 0%, #0b4f8f 55%, #09457e 100%);
@@ -499,6 +499,17 @@
           </div>
           <p id="startNote"></p>
         </section>
+        <section id="skillIntro" aria-labelledby="skillHeading">
+          <small data-skill="optional"></small>
+          <h2 id="skillHeading" data-skill="title"></h2>
+          <figure id="skillExample">
+            <img data-mode="light" width="960" height="432" alt="">
+            <img data-mode="dark" width="960" height="432" alt="">
+            <figcaption data-skill="example"></figcaption>
+          </figure>
+          <p data-skill="purpose"></p>
+          <button type="button" class="primary" id="skillOpen" data-skill="open" aria-haspopup="dialog"></button>
+        </section>
         <section id="setupRoutes" aria-labelledby="routeTitle" hidden>
           <h2 id="routeTitle" tabindex="-1" data-copy="routeTitle"></h2>
           <div class="start-options" id="routeOptions">
@@ -898,6 +909,23 @@
       </div>
     </aside>
     </main>
+    <dialog id="skillDialog" aria-labelledby="skillTitle" aria-describedby="skillPurpose">
+      <small data-skill="optional"></small>
+      <h2 id="skillTitle"></h2>
+      <p id="skillPurpose" data-skill="purpose"></p>
+      <p data-skill="access"></p>
+      <a id="skillRelease" href="https://github.com/drlechk/smartrosary-mcp/releases/latest" target="_blank" rel="noopener noreferrer"><span data-skill="latest"></span> · GitHub <span id="skillVersion"></span> ↗</a>
+      <a class="package" href="https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-webmcp.zip">
+        <strong data-skill="download"></strong><small>ChatGPT · Claude · Google Gemini</small>
+      </a>
+      <a class="package" href="https://github.com/drlechk/smartrosary-mcp/releases/latest/download/smartrosary-codex.zip">
+        <strong data-skill="bundle"></strong><small>macOS · Windows · Node.js 22+ · Codex CLI</small>
+      </a>
+      <div>
+        <a id="skillGuide" data-skill="guide" target="_blank" rel="noopener noreferrer"></a>
+        <form method="dialog"><button autofocus data-skill="later"></button></form>
+      </div>
+    </dialog>
 	    <footer id="pageFooter" class="page-footer" aria-label="Footer">
 	      <span>© 2026 SmartRosary</span>
 	      <a href="https://github.com/drlechk/smartrosary-web-installer" target="_blank" rel="noopener">GitHub</a>

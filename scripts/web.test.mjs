@@ -233,3 +233,21 @@ test('the published entry point declares its own canonical URL', () => {
   ]);
   assert.doesNotMatch(head, /noindex/i);
 });
+
+test('optional skill downloads work independently of firmware transport and API availability', () => {
+  const page=readFileSync('dist/index.html','utf8');
+  assert.match(page, /id="skillIntro"[\s\S]*id="skillOpen"/);
+  const dialog=page.match(/<dialog id="skillDialog"[\s\S]*?<\/dialog>/)[0];
+  for(const name of ['smartrosary-webmcp','smartrosary-codex']){
+    assert.ok(dialog.includes('https://github.com/drlechk/smartrosary-mcp/releases/latest/download/'+name+'.zip'));
+  }
+  for(const lang of ['de','en','fr','pl','es','it','pt'])for(const theme of ['light','dark']){
+    assert.ok(existsSync('dist/design/skill/'+lang+'-list-'+theme+'.png'));
+  }
+  // The guided completion offer depends on the pinned ESP Web Tools close event.
+  const button=readFileSync('dist/vendor/esp-web-tools/install-button.js','utf8');
+  const vendor=button.match(/install-dialog-[\w-]+\.js/)[0];
+  const installer=readFileSync('dist/vendor/esp-web-tools/'+vendor,'utf8');
+  assert.match(installer,/this\._installState=\w+,"finished"===\w+\.state/);
+  assert.match(installer,/this,"closed"/);
+});

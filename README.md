@@ -487,3 +487,7 @@ The default AMOLED selection occupies nine of ten slots and the C3 uses five.
 Listen to each sound theme before installation. The standard audio package
 contains Chapel bell, Olive wood and Evening light. Select one to three themes before choosing the voice. Deselect a theme to make room for a different one. To add sounds after an
 OTA update, install audio separately via USB or Bluetooth.
+
+## Optional AI downloads
+
+The separate skill panel links to the [MCP releases](https://github.com/drlechk/smartrosary-mcp/releases/latest). Explicit opening checks the current version. The guided computer flow offers the same links after ESP Web Tools closes with a finished installation. Check the pinned dialog's `_installState.state` on upgrades. Android handoff, direct USB, Bluetooth, cancellation and errors do not trigger this prompt. The offer never starts a download or pairs a device.
