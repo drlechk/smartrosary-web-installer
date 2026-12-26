@@ -295,6 +295,15 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.20
+
+[Download the five OTA images](firmware/SmartRosary-v2.20-OTA.zip).
+On supported models the Dashboard, Companion from 1.0.60 and the manual
+File Manager use rosary-xxxx. Refresh the Dashboard before updating.
+Keep Bluetooth active for encrypted management and updates. Only the
+manual File Manager uses a PIN. The C3 still uses Bluetooth. The layout
+and language partitions do not change.
+
 ### Firmware 2.19
 
 [Download the five OTA images](firmware/SmartRosary-v2.19-OTA.zip).

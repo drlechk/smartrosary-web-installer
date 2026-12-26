@@ -1,6 +1,6 @@
 {
   "name": "SmartRosary Polski",
-  "version": "v2.19",
+  "version": "v2.20",
   "new_install_prompt_erase": true,
   "funding_url": "https://esphome.io/guides/supporters.html",
   "builds": [

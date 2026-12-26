@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.20",
+    "releaseCommit": "b945f7c",
+    "changes": [
+      {
+        "hash": "b945f7c",
+        "text": "From firmware 2.20, Dashboard, Companion 1.0.60 or later and File Manager use the same Wi-Fi name on supported devices, for example rosary-0abc. Keep Bluetooth on for management and updates. Start File Manager separately on the Rosary and use its PIN."
+      }
+    ]
+  },
+  {
     "version": "v2.19",
     "releaseCommit": "f1b1366",
     "changes": [

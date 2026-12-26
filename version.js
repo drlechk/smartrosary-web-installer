@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.19";
+window.SMARTROSARY_VERSION = "v2.20";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Nach der Bluetooth-Freigabe kannst du den Rosary ab Firmware 2.19 auf unterstützten Modellen auch über WLAN verwalten. Wähle in der Übersicht „Über WLAN verwalten“. Verbinde den Computer ohne Passwort mit rosary-update-… und bestätige im Dashboard.",
-  "en": "After Bluetooth approval, supported devices running firmware 2.19 or later can also be managed over Wi-Fi. In Overview, select “Manage over Wi-Fi”. Join rosary-update-… without a password and confirm in the dashboard.",
-  "pl": "Po zatwierdzeniu połączenia Bluetooth na obsługiwanych modelach z oprogramowaniem od 2.19 możesz zarządzać różańcem przez Wi-Fi. W przeglądzie wybierz „Zarządzaj przez Wi-Fi”. Połącz komputer z rosary-update-… bez hasła i potwierdź w panelu.",
-  "fr": "Après autorisation Bluetooth, vous pouvez aussi gérer le chapelet en Wi-Fi sur les modèles compatibles à partir du micrologiciel 2.19. Dans la vue d’ensemble, choisissez « Gérer en Wi-Fi ». Rejoignez rosary-update-… sans mot de passe et confirmez dans le tableau de bord.",
-  "es": "Tras autorizar Bluetooth, puedes gestionar el rosario por Wi-Fi en modelos compatibles a partir del firmware 2.19. En el resumen, elige «Gestionar por Wi-Fi». Conecta el ordenador a rosary-update-… sin contraseña y confirma en el panel.",
-  "pt": "Após autorizar o Bluetooth, pode gerir o terço por Wi-Fi nos modelos compatíveis com firmware 2.19 ou posterior. Na vista geral, escolha «Gerir por Wi-Fi». Ligue o computador a rosary-update-… sem palavra-passe e confirme no painel.",
-  "it": "Dopo aver autorizzato il Bluetooth, puoi gestire il rosario via Wi-Fi sui modelli compatibili dal firmware 2.19. In Overview scegli «Manage over Wi-Fi». Collega il computer a rosary-update-… senza password e conferma nella dashboard.",
-  "la": "Postquam Bluetooth permisisti, in exemplaribus aptis a versione 2.19 rosarium per Wi-Fi administrare potes. In Overview elige «Manage over Wi-Fi». Computatrum cum rete rosary-update-… sine tessera coniunge et in tabula confirma."
+  "de": "Ab Firmware 2.20 nutzen Dashboard, Companion ab 1.0.60 und Dateimanager auf unterstützten Geräten denselben WLAN-Namen wie etwa rosary-0abc. Für Verwaltung und Updates bleibt Bluetooth aktiv. Der Dateimanager startet separat am Rosary und behält seine PIN.",
+  "en": "From firmware 2.20, Dashboard, Companion 1.0.60 or later and File Manager use the same Wi-Fi name on supported devices, for example rosary-0abc. Keep Bluetooth on for management and updates. Start File Manager separately on the Rosary and use its PIN.",
+  "pl": "Od wersji 2.20 na obsługiwanych urządzeniach panel, aplikacja Companion od wersji 1.0.60 i menedżer plików używają tej samej nazwy sieci Wi-Fi, np. rosary-0abc. Podczas zarządzania i aktualizacji pozostaw Bluetooth włączony. Menedżer plików uruchom osobno na różańcu i podaj jego PIN.",
+  "fr": "À partir du micrologiciel 2.20, le tableau de bord, Companion 1.0.60 ou ultérieur et le gestionnaire de fichiers utilisent le même nom Wi-Fi sur les appareils compatibles, par exemple rosary-0abc. Gardez le Bluetooth activé pour la gestion et les mises à jour. Lancez le gestionnaire de fichiers séparément sur le chapelet et saisissez son code PIN.",
+  "es": "Desde el firmware 2.20, el panel, Companion 1.0.60 o posterior y el gestor de archivos usan el mismo nombre de red Wi-Fi en modelos compatibles, por ejemplo rosary-0abc. Mantén Bluetooth activo para gestionar y actualizar el rosario. Abre el gestor de archivos por separado en el rosario e introduce su PIN.",
+  "pt": "A partir do firmware 2.20, o painel, o Companion 1.0.60 ou posterior e o gestor de ficheiros usam o mesmo nome de rede Wi-Fi nos modelos compatíveis, por exemplo rosary-0abc. Mantenha o Bluetooth ligado para gerir e atualizar o rosário. Abra o gestor de ficheiros separadamente no rosário e introduza o PIN.",
+  "it": "Dal firmware 2.20, sui modelli compatibili il pannello, Companion dalla versione 1.0.60 e il gestore dei file usano lo stesso nome Wi-Fi, ad esempio rosary-0abc. Lascia attivo il Bluetooth per la gestione e gli aggiornamenti. Avvia il gestore dei file separatamente sul rosario e inserisci il PIN.",
+  "la": "A versione 2.20 in rosariis aptis tabula, Companion a versione 1.0.60 et administrator fasciculorum eodem nomine retis Wi-Fi utuntur, exempli gratia rosary-0abc. Bluetooth activum serva ad rosarium administrandum et renovandum. Administratorem fasciculorum separatim in rosario aperi et numerum PIN insere."
 };
