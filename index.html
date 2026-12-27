@@ -449,8 +449,8 @@
     <script src="intentions-nvs.js?usb=4"></script>
     <script src="intentions-catalog.js?setup=11"></script>
     <script src="audio-catalog.js"></script>
-    <script defer src="tone-transfer.js"></script>
-    <script src="sound-picker.js?setup=11"></script>
+    <script defer src="tone-transfer.js?usb=2"></script>
+    <script src="sound-picker.js?setup=12"></script>
     <script type="module" src="vendor/esp-web-tools/install-button.js?usb=3"></script>
     <link rel="stylesheet" href="design/rosary-frame.css?setup=10">
     <link rel="stylesheet" href="design/base.css?setup=12">
@@ -777,7 +777,14 @@
               <td><label for="audioLanguage" id="audioLanguageLabel">Audio language:</label></td>
               <td>
                 <select id="audioLanguage"></select>
-                <details data-tones hidden><summary></summary><p class="hint"></p><div></div><output aria-live="polite"></output><button type="button"></button></details>
+                <details data-tones hidden><summary></summary><p class="hint"></p><div></div><output aria-live="polite"></output><button type="button"></button>
+                  <aside id="usbToneOnly">
+                    <p class="hint" data-tone-label="toneInfo"></p>
+                    <button id="usbToneSend" type="button" data-tone-label="toneOnly"></button>
+                    <progress id="usbToneProgress" hidden max="100" aria-labelledby="usbToneSend"></progress>
+                    <output id="usbToneStatus" aria-live="polite"></output>
+                  </aside>
+                </details>
                 <div id="voiceSamples" hidden>
                   <label for="sampleClip" data-copy="previewSample"></label>
                   <select id="sampleClip">
@@ -885,7 +892,6 @@
       <!-- Changelog -->
       <details class="uploadBox" id="changelogBox">
         <summary id="changelogTitle">Firmware changelog</summary>
-        <p><a href="firmware/SmartRosary-v2.20-OTA.zip" download>Firmware 2.20 · OTA ZIP · ESP32, C3, S3 AMOLED 1.75″, 1.8″ ↕ / ↔</a></p>
         <div class="changelog-controls">
           <label for="changelogVersion" id="changelogVersionLabel">Version:</label>
           <select id="changelogVersion"></select>

@@ -601,7 +601,12 @@ main[data-setup=tones] #usbBox :is(table,tbody,tr.setup-current,td:last-child) {
 /* Independent update for already provisioned S3 models. */
 main[data-new-device] #separateSounds, #separateSounds[hidden], #toneProgress[hidden] {display:none!important}
 #separateSounds {text-align:center}
-[data-transport="USB"] #separateSounds {grid-column:1/-1;order:2}
+[data-transport="USB"] #separateSounds,main[data-new-device] #usbToneOnly,#usbToneProgress[hidden]{display:none!important}
+#usbToneOnly{border-top:1px solid var(--sr-line);margin-top:14px;padding-top:10px}
+#usbToneOnly .hint{margin:0 0 10px;text-align:left;line-height:1.55}
+#usbToneOnly button{font-weight:650;cursor:pointer}
+#usbToneProgress{display:block;width:100%;margin-top:12px;accent-color:var(--sr-blue)}
+#usbToneStatus:empty{display:none}
 #toneDialog {width:min(610px,94vw);max-height:92dvh;background:var(--sr-card,#fff);color:var(--sr-ink);padding:clamp(12px,3vw,24px);border:1px solid var(--sr-line);border-radius:20px;box-sizing:border-box}
 #toneDialog[open] {display:flex;flex-direction:column;gap:12px}
 #toneDialog::backdrop {background:rgb(8 19 39 / .6)}

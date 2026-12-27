@@ -147,5 +147,5 @@ else window.soundPicker = (() => {
       });
     }
   }
-  return {render, path:voice=>activeKey?.startsWith(voice.sha256+':') ? url : null};
+  return {render, selection:catalog=>catalog.themes.filter(theme=>selected?.has(theme.id)), path:voice=>activeKey?.startsWith(voice.sha256+':') ? url : null};
 })();

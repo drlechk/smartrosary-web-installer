@@ -136,17 +136,18 @@ const toneTransfer = (() => {
       for (const el of document.querySelectorAll('[data-tone-label]')) el.textContent=t(el.dataset.toneLabel);
       launch.textContent=t('toneChoose');
       sync();
-      card.hidden=usb() && !S3_AMOLED_HARDWARE_IDS.has(get('firmwareHardware').value);
+      card.hidden=usb();
     }
     new MutationObserver(labels).observe(grid,{attributes:true,attributeFilter:['data-transport']});
     document.addEventListener('wallpaper-locale',labels);
     get('firmwareHardware').addEventListener('change',labels);
     labels();
-    function status(message) {
-      const meter=get('toneProgress');
+    function status(message, wired=false) {
+      const meter=get(wired?'usbToneProgress':'toneProgress');
+      const target=wired?get('usbToneStatus'):output;
       meter.hidden=typeof message!=='number';
       if (!meter.hidden) meter.value=message;
-      output.textContent=meter.hidden?t(message):message+' %';
+      target.textContent=meter.hidden?t(message):message+' %';
     }
     function sync() {
       for (const c of list.querySelectorAll('input')) c.disabled=busy || (!c.checked && selected.size>=3);
@@ -194,15 +195,36 @@ const toneTransfer = (() => {
         status('');sync();
       } catch { get('toneCount').textContent=t('toneFailed'); }
     };
-    send.onclick=async()=>{
-      if (busy || !saved.length || dialog.open) return;
-      busy=true;sync();pause();status('statusConnecting');
+    // USB uses the same checked themes for a voice package or a tone-only transfer.
+    const wiredButton=get('usbToneSend');
+    const picker=wiredButton.closest('details');
+    picker.addEventListener('change',()=>{if(!busy)status('',true);});
+    async function transfer(wired,themes){
+      if (busy || wired!==usb() || !themes.length || dialog.open) return;
+      const report=msg=>status(msg,wired);
+      busy=true;
+      sync();
+      pause();
+      picker.querySelector('audio')?.pause();
+      const controls=[...document.querySelectorAll('main button, main select, main input')].filter(el=>!el.inert);
+      controls.forEach(el=>el.inert=true);
+      report('statusConnecting');
       try {
-        await run(usb(),saved,status);
-        status('toneDone');
+        await run(wired,themes,report);
+        report('toneDone');
       } catch (e) {
-        status(t(e.message)?e.message:e.name==='NotFoundError'?'':'toneFailed');
-      } finally { busy=false;sync(); }
+        report(t(e.message)?e.message:e.name==='NotFoundError'?'':'toneFailed');
+      } finally {
+        controls.forEach(el=>el.inert=false);
+        busy=false;
+        sync();
+      }
+    }
+    send.onclick=()=>transfer(false,saved);
+    wiredButton.onclick=()=>{
+      if(!audioManifest || !S3_AMOLED_HARDWARE_IDS.has(get('firmwareHardware').value) ||
+          document.querySelector('main[data-new-device]'))return;
+      return transfer(true,window.soundPicker.selection(audioManifest));
     };
   }
   return {init,prepare,transmit,supported,exchange,crc32};

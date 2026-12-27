@@ -425,7 +425,7 @@ Use the firmware for your board and orientation. No full erase is needed.
 
 Open Intention in Prayers to read the full text before praying. On S3 audio
 devices, use the Dashboard file browser to check installed voices and sounds.
-For a separate sound transfer, select one to three sounds, press OK and then
+For a separate Bluetooth sound transfer, select one to three sounds, press OK and then
 Connect & Upload. A Bluetooth voice pack restores the included default tones.
 
 ### Firmware 2.05
@@ -436,7 +436,8 @@ screen. Swipe up to continue reading. A firmware-only update is sufficient.
 ### Firmware 2.04
 
 On an existing S3 AMOLED (1.75, 1.8 portrait or landscape), open the dedicated
-status and notification sounds card under Bluetooth or USB. Preview and select
+status and notification sounds card under Bluetooth. For USB, open the sound
+selection under Audio and use **Transfer sounds only**. Preview and select
 one to three themes. Upload the complete selection and approve on the device.
 Only internal themes are replaced. There is no voice transfer, raw USB flashing
 or SD change. A later full voice installation includes its own tone selection.

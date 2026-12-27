@@ -4,6 +4,7 @@ window.SmartRosaryLocales.es = (FW_VERSION, LANG_VERSION) => ({
   toneTitle: "Sonidos de estado y avisos",
   toneInfo: "Reemplaza los temas de sonido internos del S3 AMOLED desde el firmware 2.04. Elige de uno a tres. La voz y la tarjeta SD se conservan.",
   toneChoose: "Elegir sonidos",
+  toneOnly: "Transferir solo los sonidos",
   toneSend: "Transferir sonidos",
   toneClose: "Cerrar",
   toneConsent: "Autoriza la conexión en el rosario.",

@@ -4,6 +4,7 @@ window.SmartRosaryLocales.en = (FW_VERSION, LANG_VERSION) => ({
   toneTitle: "Status and notification sounds",
   toneInfo: "Replace the internal sound themes on an AMOLED S3 with firmware 2.04 or later. Choose one to three. The voice and SD card stay unchanged.",
   toneChoose: "Choose sounds",
+  toneOnly: "Transfer sounds only",
   toneSend: "Upload sounds",
   toneClose: "Close",
   toneConsent: "Confirm the connection on your rosary.",

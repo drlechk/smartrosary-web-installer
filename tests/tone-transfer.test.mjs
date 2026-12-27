@@ -61,3 +61,9 @@ test('Bluetooth voice and separate sound selection have distinct controls', asyn
   const card=text.slice(text.indexOf('id="separateSounds"'),text.indexOf('id="otaIntsBox"'));
   assert.match(card,/toneChoose[\s\S]*uploadBtn" id="toneSend" disabled[\s\S]*toneDialog[\s\S]*toneApply/);
 });
+
+test('USB reuses the audio selection and keeps the firmware history free of package links',async()=>{
+  const text=await (await import('node:fs/promises')).readFile('index.html','utf8');
+  assert.match(text,/<details data-tones[^>]*>[\s\S]*?id="usbToneSend"[\s\S]*?<\/details>/);
+  assert.doesNotMatch(text.slice(text.indexOf('id="changelogBox"'),text.indexOf('</details>',text.indexOf('id="changelogBox"'))),/href=|download/);
+});

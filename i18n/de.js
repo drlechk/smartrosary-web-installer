@@ -4,6 +4,7 @@ window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
   toneTitle: "Status- und Hinweistöne",
   toneInfo: "Ersetze die internen Klangthemen deines S3 AMOLED ab Firmware 2.04. Wähle ein bis drei Themen. Stimme und SD-Karte bleiben unverändert.",
   toneChoose: "Töne auswählen",
+  toneOnly: "Nur Töne übertragen",
   toneSend: "Töne übertragen",
   toneClose: "Schließen",
   toneConsent: "Erlaube die Verbindung auf deinem Rosary.",
