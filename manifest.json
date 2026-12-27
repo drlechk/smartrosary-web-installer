@@ -1,11 +1,11 @@
 {
-  "name": "SmartRosary Polski",
+  "name": "Smart Rosary Polski",
   "version": "v2.20",
   "new_install_prompt_erase": true,
   "funding_url": "https://esphome.io/guides/supporters.html",
   "builds": [
     {
-      "name": "SmartRosary ESP32-C3",
+      "name": "Smart Rosary ESP32-C3",
       "chipFamily": "ESP32-C3",
       "parts": [
         {

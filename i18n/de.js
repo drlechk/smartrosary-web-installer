@@ -24,7 +24,7 @@ window.SmartRosaryLocales.de = (FW_VERSION, LANG_VERSION) => ({
   wallpaperGalleryFailed: "Die Galerie braucht eine Internetverbindung. Versuche es erneut oder wähle ein Quick-Start-Paket.",
   wallpaperPackFailed: "Paket konnte nicht geladen werden. Erneut versuchen.",
   langLabel: "Sprache",
-  title: "SmartRosary-Installer",
+  title: "Smart Rosary Installer",
   tonesLabel: "Status- und Hinweistöne",
   tonesReplace: "Die Übertragung ersetzt die Stimme und alle Klangthemen auf dem Gerät. Wähle ein bis drei Klangthemen. Um ein anderes auszuwählen, entferne zuerst ein Häkchen.",
   tonesFree: "{n} KiB frei",
