@@ -295,6 +295,14 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.21
+
+[Download the five OTA images](firmware/SmartRosary-v2.21-OTA.zip).
+A short press now advances prayer while Home Assistant connects or reads
+over Bluetooth. Long presses and remote input remain blocked for the first
+five seconds of a connection. The partition layout and language pack 1.57
+are unchanged. Select the image for your exact board and orientation.
+
 ### Firmware 2.20
 
 [Download the five OTA images](firmware/SmartRosary-v2.20-OTA.zip).

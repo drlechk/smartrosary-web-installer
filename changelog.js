@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.21",
+    "releaseCommit": "4bb59b0",
+    "changes": [
+      {
+        "hash": "4bb59b0",
+        "text": "A short press of the prayer button now advances to the next bead even while Home Assistant connects or reads data over Bluetooth. The five-second guard for long presses and remote controls remains in place."
+      }
+    ]
+  },
+  {
     "version": "v2.20",
     "releaseCommit": "b945f7c",
     "changes": [
