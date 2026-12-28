@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.22",
+    "releaseCommit": "08087bd",
+    "changes": [
+      {
+        "hash": "08087bd",
+        "text": "Each intention gets its own ID. The rosary migrates existing plans automatically on first startup. A new intention never inherits a deleted intention’s plan. Back up your data and update only the firmware."
+      }
+    ]
+  },
+  {
     "version": "v2.21",
     "releaseCommit": "4bb59b0",
     "changes": [

@@ -295,6 +295,17 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Firmware 2.22
+
+[Download the five OTA images](firmware/SmartRosary-v2.22-OTA.zip).
+Back up intentions and settings together. Choose a firmware-only update
+for your board and orientation to keep the current list and schedule.
+The first boot assigns an ID to each intention and adopts its existing plan.
+Check the plans after migration, as previous mistakes cannot be detected.
+A deleted intention no longer leaves its plan behind for a new one.
+Replacing the entire intentions partition via USB creates new IDs.
+The partition layout and language pack 1.57 remain unchanged.
+
 ### Firmware 2.21
 
 [Download the five OTA images](firmware/SmartRosary-v2.21-OTA.zip).

@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.21";
+window.SMARTROSARY_VERSION = "v2.22";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Mit einem kurzen Druck auf die Gebetstaste wechselst du jetzt auch dann zur nächsten Perle, wenn Home Assistant gerade eine Bluetooth-Verbindung aufbaut oder Daten ausliest. Die fünfsekündige Sperre für langes Drücken und die Fernbedienung bleibt bestehen.",
-  "en": "A short press of the prayer button now advances to the next bead even while Home Assistant connects or reads data over Bluetooth. The five-second guard for long presses and remote controls remains in place.",
-  "pl": "Krótkie naciśnięcie przycisku pozwala przejść do następnego paciorka także wtedy, gdy Home Assistant łączy się przez Bluetooth lub odczytuje dane. Długie naciśnięcie i zdalne sterowanie nadal są zablokowane przez pierwsze pięć sekund.",
-  "fr": "Une pression brève sur le bouton de prière permet de passer au grain suivant même lorsque Home Assistant se connecte en Bluetooth ou lit les données. Les appuis longs et la commande à distance restent bloqués pendant les cinq premières secondes.",
-  "es": "Una pulsación breve del botón de oración permite pasar a la siguiente cuenta incluso cuando Home Assistant se conecta por Bluetooth o lee datos. La pulsación larga y el control remoto siguen bloqueados durante los primeros cinco segundos.",
-  "pt": "Um toque breve no botão de oração permite avançar para a conta seguinte mesmo quando o Home Assistant estabelece uma ligação Bluetooth ou lê dados. A pressão prolongada e o controlo remoto continuam bloqueados nos primeiros cinco segundos.",
-  "it": "Una breve pressione del pulsante di preghiera permette di passare al grano successivo anche mentre Home Assistant si connette tramite Bluetooth o legge i dati. La pressione prolungata e il controllo remoto restano bloccati per i primi cinque secondi.",
-  "la": "Si breviter globulum premis, ad proximum granum transire potes etiam dum Home Assistant per Bluetooth coniungitur vel data legit. Primis quinque secundis neque diuturna pressio neque moderatio e longinquo vim habet."
+  "de": "Jedes Anliegen erhält eine eigene ID. Beim ersten Start übernimmt der Rosary deine bisherigen Pläne automatisch. Löschst du ein Anliegen, wird sein Plan keinem neuen Anliegen zugewiesen. Sichere deine Daten vor dem Update und aktualisiere nur die Firmware.",
+  "en": "Each intention gets its own ID. The rosary migrates existing plans automatically on first startup. A new intention never inherits a deleted intention’s plan. Back up your data and update only the firmware.",
+  "pl": "Każda intencja otrzymuje własny identyfikator. Przy pierwszym uruchomieniu różaniec automatycznie przenosi dotychczasowe plany. Nowa intencja nie przejmuje planu usuniętej intencji. Przed aktualizacją wykonaj kopię zapasową i zaktualizuj tylko oprogramowanie urządzenia.",
+  "fr": "Chaque intention reçoit un identifiant unique. Au premier démarrage, le chapelet reprend automatiquement les plans existants. Une nouvelle intention ne reprend pas le plan d’une intention supprimée. Sauvegardez vos données et mettez à jour uniquement le micrologiciel.",
+  "es": "Cada intención recibe un identificador propio. Al arrancar por primera vez, el rosario migra automáticamente los planes existentes. Una intención nueva no hereda el plan de una intención eliminada. Haz una copia de seguridad y actualiza solo el firmware.",
+  "pt": "Cada intenção recebe um identificador próprio. No primeiro arranque, o rosário transfere automaticamente os planos existentes. Uma nova intenção não herda o plano de uma intenção eliminada. Faz uma cópia de segurança e atualiza apenas o firmware.",
+  "it": "Ogni intenzione riceve un identificativo univoco. Al primo avvio, il rosario trasferisce automaticamente i piani esistenti. Una nuova intenzione non eredita il piano di un’intenzione eliminata. Esegui un backup e aggiorna solo il firmware.",
+  "la": "Sua cuique intentioni nota tribuitur. Cum rosarium primum accenditur, consilia priora sponte transferuntur. Nova intentio consilium intentionis deletae non accipit. Ante renovationem exemplum datorum serva et solum programma rosarii renova."
 };
