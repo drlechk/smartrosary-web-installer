@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.23",
+    "releaseCommit": "1e71a48",
+    "changes": [
+      {
+        "hash": "1e71a48",
+        "text": "Wi-Fi hotspot startup is more reliable. With Smart Rosary for Home Assistant 0.2.6 or later, connect the app over Bluetooth and turn on Wi-Fi during a read. The C3 still supports one Bluetooth connection and has no Wi-Fi option."
+      }
+    ]
+  },
+  {
     "version": "v2.22",
     "releaseCommit": "08087bd",
     "changes": [

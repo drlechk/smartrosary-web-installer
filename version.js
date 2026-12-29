@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.22";
+window.SMARTROSARY_VERSION = "v2.23";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Jedes Anliegen erhält eine eigene ID. Beim ersten Start übernimmt der Rosary deine bisherigen Pläne automatisch. Löschst du ein Anliegen, wird sein Plan keinem neuen Anliegen zugewiesen. Sichere deine Daten vor dem Update und aktualisiere nur die Firmware.",
-  "en": "Each intention gets its own ID. The rosary migrates existing plans automatically on first startup. A new intention never inherits a deleted intention’s plan. Back up your data and update only the firmware.",
-  "pl": "Każda intencja otrzymuje własny identyfikator. Przy pierwszym uruchomieniu różaniec automatycznie przenosi dotychczasowe plany. Nowa intencja nie przejmuje planu usuniętej intencji. Przed aktualizacją wykonaj kopię zapasową i zaktualizuj tylko oprogramowanie urządzenia.",
-  "fr": "Chaque intention reçoit un identifiant unique. Au premier démarrage, le chapelet reprend automatiquement les plans existants. Une nouvelle intention ne reprend pas le plan d’une intention supprimée. Sauvegardez vos données et mettez à jour uniquement le micrologiciel.",
-  "es": "Cada intención recibe un identificador propio. Al arrancar por primera vez, el rosario migra automáticamente los planes existentes. Una intención nueva no hereda el plan de una intención eliminada. Haz una copia de seguridad y actualiza solo el firmware.",
-  "pt": "Cada intenção recebe um identificador próprio. No primeiro arranque, o rosário transfere automaticamente os planos existentes. Uma nova intenção não herda o plano de uma intenção eliminada. Faz uma cópia de segurança e atualiza apenas o firmware.",
-  "it": "Ogni intenzione riceve un identificativo univoco. Al primo avvio, il rosario trasferisce automaticamente i piani esistenti. Una nuova intenzione non eredita il piano di un’intenzione eliminata. Esegui un backup e aggiorna solo il firmware.",
-  "la": "Sua cuique intentioni nota tribuitur. Cum rosarium primum accenditur, consilia priora sponte transferuntur. Nova intentio consilium intentionis deletae non accipit. Ante renovationem exemplum datorum serva et solum programma rosarii renova."
+  "de": "Der WLAN-Hotspot startet zuverlässiger. Mit der Smart-Rosary-Integration für Home Assistant ab Version 0.2.6 kannst du die App während eines Abrufs per Bluetooth verbinden und WLAN einschalten. Der C3 unterstützt weiterhin eine Bluetooth-Verbindung ohne WLAN.",
+  "en": "Wi-Fi hotspot startup is more reliable. With Smart Rosary for Home Assistant 0.2.6 or later, connect the app over Bluetooth and turn on Wi-Fi during a read. The C3 still supports one Bluetooth connection and has no Wi-Fi option.",
+  "pl": "Hotspot Wi-Fi uruchamia się stabilniej. Z integracją Smart Rosary dla Home Assistant od wersji 0.2.6 możesz podczas odczytu połączyć aplikację przez Bluetooth i włączyć Wi-Fi. Model C3 nadal obsługuje jedno połączenie Bluetooth bez Wi-Fi.",
+  "fr": "Le point d’accès Wi-Fi démarre de façon plus fiable. Avec Smart Rosary pour Home Assistant 0.2.6 ou ultérieur, vous pouvez connecter l’application en Bluetooth et activer le Wi-Fi pendant une lecture. Le C3 conserve une seule connexion Bluetooth sans Wi-Fi.",
+  "es": "El punto de acceso wifi se inicia con mayor fiabilidad. Con Smart Rosary para Home Assistant 0.2.6 o posterior puedes conectar la aplicación por Bluetooth y activar el wifi durante una lectura. El C3 mantiene una sola conexión Bluetooth sin wifi.",
+  "pt": "O ponto de acesso Wi-Fi arranca de forma mais fiável. Com o Smart Rosary para Home Assistant 0.2.6 ou posterior, podes ligar a aplicação por Bluetooth e ativar o Wi-Fi durante uma leitura. O C3 mantém uma única ligação Bluetooth sem Wi-Fi.",
+  "it": "L’avvio dell’hotspot Wi-Fi è più affidabile. Con Smart Rosary per Home Assistant 0.2.6 o successivo puoi collegare l’app tramite Bluetooth e attivare il Wi-Fi durante la lettura. Il C3 mantiene una sola connessione Bluetooth senza Wi-Fi.",
+  "la": "Accessus Wi-Fi certius incipit. Si versione 0.2.6 vel recentiore programmatis Smart Rosary pro Home Assistant uteris, dum data leguntur, applicationem per Bluetooth conectere et Wi-Fi accendere potes. Exemplar C3 unam tantum conexionem Bluetooth sine Wi-Fi admittit."
 };

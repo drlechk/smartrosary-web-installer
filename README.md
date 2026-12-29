@@ -13,7 +13,8 @@ The index contains SHA-256 digests, byte lengths and compressed preferences
 from the same factory defaults as this installer. Refresh the APK fallback
 at `android/app/src/main/assets/usb-install.json` after rebuilding the
 installer. Deploy the index and its referenced files together. The browser
-installer still offers its full model selection.
+installer still offers its full model selection. Companion 1.0.62 also
+uses the index to verify all eight cached languages on Android and iOS.
 
 The Smart Rosary logo opens the [product home page](https://drlechk.github.io/smartrosary/).
 
@@ -294,6 +295,15 @@ The browser packer uses littlefs 2.11. See [the littlefs license](vendor/littlef
 After connecting to the ESP bootloader and before downloading the selected parts, the installer checks for erased flash or a known Waveshare 1.8 V2 demo. It checks the partition table, bootloader and all eight MiB of the factory app against the [manufacturer images](https://github.com/waveshareteam/ESP32-S3-Touch-AMOLED-1.8/tree/01fd3200370a4417b257e8a4c185a04ef931342a/firmware). A demo identifies software, not ownership or previous usage. A blank device must read as erased throughout the model's expected flash range. A matching device switches to full installation with erase, subject to a separate confirmation that all data will be lost. Cancelling stops the operation without writing. Unknown layouts never trigger automatic erase. For other factory versions choose a full installation manually.
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
+
+### Firmware 2.23
+
+[Download the five OTA images](firmware/SmartRosary-v2.23-OTA.zip).
+Back up your data and select only the firmware for your model and orientation.
+The app waits for the hotspot and DHCP to be ready. Update Smart Rosary
+for Home Assistant to 0.2.6 or later to connect the app during a paired
+read. The C3 keeps one Bluetooth connection without Wi-Fi. Partition
+layouts and language pack 1.57 remain unchanged.
 
 ### Firmware 2.22
 
