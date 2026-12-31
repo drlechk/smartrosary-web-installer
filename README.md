@@ -296,6 +296,16 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Smart Rosary 2.32
+
+The encrypted Wi-Fi socket sends short confirmations immediately and
+retains Bluetooth authorization at its existing interval. Companion
+1.0.65 can send up to four full blocks per group. Every block still
+requires a verified flash write. The firmware-only update keeps the
+existing partition layout, wallpaper and language packs.
+
+[Download the five OTA images](firmware/SmartRosary-v2.32-OTA.zip).
+
 ### Smart Rosary 2.31
 
 The active bead has a centered white ring on round and rectangular screens.

@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.31";
+window.SMARTROSARY_VERSION = "v2.32";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "The current bead has a solid white center with an evenly spaced white ring. The cross and beads now have a flat finish without black outlines.",
-  "de": "Die aktuelle Perle hat einen weißen Kern und einen gleichmäßig zentrierten weißen Ring. Kreuz und Perlen erscheinen flach und ohne schwarze Außenkontur.",
-  "pl": "Biały pierścień otacza środek bieżącego paciorka w równej odległości. Krzyż i paciorki mają teraz płaski wygląd bez czarnych obwódek.",
-  "es": "Un anillo blanco rodea a una distancia uniforme el centro blanco de la cuenta actual. La cruz y las cuentas se muestran sin sombras ni bordes negros.",
-  "fr": "Un anneau blanc entoure à distance égale le centre blanc du grain actuel. La croix et les grains apparaissent à plat, sans contour noir.",
-  "pt": "Um anel branco envolve a uma distância uniforme o centro branco da conta atual. A cruz e as contas aparecem sem sombras nem contornos pretos.",
-  "it": "Un anello bianco circonda a distanza uniforme il centro bianco del grano attuale. Croce e grani appaiono senza ombre né contorni neri.",
-  "la": "Circulus albus centrum album grani praesentis aequo intervallo cingit. Crux et grana sine umbris et sine limbis nigris apparent."
+  "en": "The Rosary sends Wi-Fi confirmations immediately. During Wi-Fi updates, Bluetooth keeps the session authorized without requesting a faster connection. Companion 1.0.65 can send up to four firmware blocks per turn.",
+  "de": "Der Rosary sendet WLAN-Bestätigungen sofort. Bei WLAN-Updates hält Bluetooth die Freigabe mit dem bisherigen Verbindungsintervall aufrecht. Companion 1.0.65 kann bis zu vier Firmwareblöcke hintereinander senden.",
+  "pl": "Rosary od razu wysyła potwierdzenia przez Wi-Fi. Podczas aktualizacji przez Wi-Fi Bluetooth utrzymuje autoryzację bez zmiany interwału połączenia. Companion 1.0.65 może przesłać do czterech bloków oprogramowania naraz.",
+  "es": "El Rosary envía las confirmaciones por Wi-Fi de inmediato. Durante las actualizaciones por Wi-Fi, Bluetooth mantiene la autorización sin cambiar el intervalo de conexión. Companion 1.0.65 puede enviar hasta cuatro bloques de firmware seguidos.",
+  "fr": "Le Rosary envoie immédiatement les confirmations Wi-Fi. Pendant les mises à jour Wi-Fi, Bluetooth maintient l’autorisation sans changer l’intervalle de connexion. Companion 1.0.65 peut envoyer jusqu’à quatre blocs du micrologiciel à la suite.",
+  "pt": "O Rosary envia as confirmações por Wi-Fi imediatamente. Durante as atualizações por Wi-Fi, o Bluetooth mantém a autorização sem alterar o intervalo de ligação. O Companion 1.0.65 pode enviar até quatro blocos de firmware seguidos.",
+  "it": "Il Rosary invia subito le conferme tramite Wi-Fi. Durante gli aggiornamenti Wi-Fi, Bluetooth mantiene l’autorizzazione senza cambiare l’intervallo di connessione. Companion 1.0.65 può inviare fino a quattro blocchi di firmware consecutivi.",
+  "la": "Rosary confirmationes per Wi-Fi statim mittit. Dum programma per Wi-Fi renovatur, Bluetooth eodem intervallo licentiam servat. Companion 1.0.65 usque ad quattuor partes programmatis continuo mittere potest."
 };

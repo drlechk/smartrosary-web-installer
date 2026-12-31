@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.32",
+    "releaseCommit": "e178f9e",
+    "changes": [
+      {
+        "hash": "e178f9e",
+        "text": "The Rosary sends Wi-Fi confirmations immediately. During Wi-Fi updates, Bluetooth keeps the session authorized without requesting a faster connection. Companion 1.0.65 can send up to four firmware blocks per turn."
+      }
+    ]
+  },
+  {
     "version": "v2.31",
     "releaseCommit": "3b7e56b",
     "changes": [

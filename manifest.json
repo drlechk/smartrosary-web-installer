@@ -1,6 +1,6 @@
 {
   "name": "Smart Rosary Polski",
-  "version": "v2.31",
+  "version": "v2.32",
   "new_install_prompt_erase": true,
   "funding_url": "https://esphome.io/guides/supporters.html",
   "builds": [
