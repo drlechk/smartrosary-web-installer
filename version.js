@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.23";
+window.SMARTROSARY_VERSION = "v2.30";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Der WLAN-Hotspot startet zuverlässiger. Mit der Smart-Rosary-Integration für Home Assistant ab Version 0.2.6 kannst du die App während eines Abrufs per Bluetooth verbinden und WLAN einschalten. Der C3 unterstützt weiterhin eine Bluetooth-Verbindung ohne WLAN.",
-  "en": "Wi-Fi hotspot startup is more reliable. With Smart Rosary for Home Assistant 0.2.6 or later, connect the app over Bluetooth and turn on Wi-Fi during a read. The C3 still supports one Bluetooth connection and has no Wi-Fi option.",
-  "pl": "Hotspot Wi-Fi uruchamia się stabilniej. Z integracją Smart Rosary dla Home Assistant od wersji 0.2.6 możesz podczas odczytu połączyć aplikację przez Bluetooth i włączyć Wi-Fi. Model C3 nadal obsługuje jedno połączenie Bluetooth bez Wi-Fi.",
-  "fr": "Le point d’accès Wi-Fi démarre de façon plus fiable. Avec Smart Rosary pour Home Assistant 0.2.6 ou ultérieur, vous pouvez connecter l’application en Bluetooth et activer le Wi-Fi pendant une lecture. Le C3 conserve une seule connexion Bluetooth sans Wi-Fi.",
-  "es": "El punto de acceso wifi se inicia con mayor fiabilidad. Con Smart Rosary para Home Assistant 0.2.6 o posterior puedes conectar la aplicación por Bluetooth y activar el wifi durante una lectura. El C3 mantiene una sola conexión Bluetooth sin wifi.",
-  "pt": "O ponto de acesso Wi-Fi arranca de forma mais fiável. Com o Smart Rosary para Home Assistant 0.2.6 ou posterior, podes ligar a aplicação por Bluetooth e ativar o Wi-Fi durante uma leitura. O C3 mantém uma única ligação Bluetooth sem Wi-Fi.",
-  "it": "L’avvio dell’hotspot Wi-Fi è più affidabile. Con Smart Rosary per Home Assistant 0.2.6 o successivo puoi collegare l’app tramite Bluetooth e attivare il Wi-Fi durante la lettura. Il C3 mantiene una sola connessione Bluetooth senza Wi-Fi.",
-  "la": "Accessus Wi-Fi certius incipit. Si versione 0.2.6 vel recentiore programmatis Smart Rosary pro Home Assistant uteris, dum data leguntur, applicationem per Bluetooth conectere et Wi-Fi accendere potes. Exemplar C3 unam tantum conexionem Bluetooth sine Wi-Fi admittit."
+  "en": "The current bead is solid white. Large beads use a contrasting color. Pull down from the top grip for brightness, wallpapers and available audio or vibration controls. Swipe to navigate. Arrows mark destinations.",
+  "de": "Die aktuelle Perle ist weiß ausgefüllt. Große Perlen tragen eine Kontrastfarbe. Ziehe den Griff oben nach unten für Helligkeit, Hintergrund und je nach Gerät Ton oder Vibration. Wische zum Navigieren. Pfeile zeigen das Ziel.",
+  "pl": "Bieżący paciorek jest wypełniony bielą. Duże paciorki mają kontrastowy kolor. Pociągnij górny uchwyt w dół, by zmienić jasność, tapetę oraz dźwięk lub wibracje, zależnie od modelu. Nawiguj przesunięciem. Strzałki wskazują cel.",
+  "es": "La cuenta actual es blanca y las grandes tienen un color de contraste. Desliza el tirador superior hacia abajo para ajustar el brillo, el fondo y, según el modelo, el sonido o la vibración. Desliza para navegar. Las flechas indican el destino.",
+  "fr": "Le grain actuel est blanc et les gros grains ont une couleur contrastée. Tirez la poignée du haut vers le bas pour régler la luminosité, le fond et, selon le modèle, le son ou les vibrations. Balayez pour naviguer. Les flèches indiquent la destination.",
+  "pt": "A conta atual é branca e as contas grandes têm uma cor contrastante. Puxe a pega superior para baixo para ajustar o brilho, o fundo e, conforme o modelo, o som ou a vibração. Deslize para navegar. As setas indicam o destino.",
+  "it": "Il grano attuale è bianco e i grani grandi hanno un colore contrastante. Trascina verso il basso la maniglia in alto per regolare luminosità, sfondo e, in base al modello, audio o vibrazione. Scorri per navigare. Le frecce indicano la destinazione.",
+  "la": "Granum praesens album est. Grana maiora colore diverso eminent. Trahe ansam superiorem deorsum ut splendorem, imaginem et, pro instrumento, sonum vel vibrationem mutes. Digitum trahe ut naviges. Sagittae locum destinatum indicant."
 };

@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.30",
+    "releaseCommit": "efee5e5",
+    "changes": [
+      {
+        "hash": "efee5e5",
+        "text": "The current bead is solid white. Large beads use a contrasting color. Pull down from the top grip for brightness, wallpapers and available audio or vibration controls. Swipe to navigate. Arrows mark destinations. The C3 now loads a full page of sharper wallpaper thumbnails."
+      }
+    ]
+  },
+  {
     "version": "v2.23",
     "releaseCommit": "1e71a48",
     "changes": [

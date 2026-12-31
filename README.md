@@ -296,6 +296,12 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Smart Rosary 2.3 (firmware 2.30)
+
+The current bead is solid white. Large beads use a contrasting color. Pull down from the top grip for brightness, wallpapers and available audio or vibration controls. Swipe to navigate. Arrows mark destinations. The lowest display setting keeps the backlight at 10%. The C3 gallery can show four 56 × 56 previews at once.
+
+[Download the five OTA images](firmware/SmartRosary-v2.30-OTA.zip).
+
 ### Firmware 2.23
 
 [Download the five OTA images](firmware/SmartRosary-v2.23-OTA.zip).
