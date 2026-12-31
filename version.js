@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.30";
+window.SMARTROSARY_VERSION = "v2.31";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "The current bead is solid white. Large beads use a contrasting color. Pull down from the top grip for brightness, wallpapers and available audio or vibration controls. Swipe to navigate. Arrows mark destinations.",
-  "de": "Die aktuelle Perle ist weiß ausgefüllt. Große Perlen tragen eine Kontrastfarbe. Ziehe den Griff oben nach unten für Helligkeit, Hintergrund und je nach Gerät Ton oder Vibration. Wische zum Navigieren. Pfeile zeigen das Ziel.",
-  "pl": "Bieżący paciorek jest wypełniony bielą. Duże paciorki mają kontrastowy kolor. Pociągnij górny uchwyt w dół, by zmienić jasność, tapetę oraz dźwięk lub wibracje, zależnie od modelu. Nawiguj przesunięciem. Strzałki wskazują cel.",
-  "es": "La cuenta actual es blanca y las grandes tienen un color de contraste. Desliza el tirador superior hacia abajo para ajustar el brillo, el fondo y, según el modelo, el sonido o la vibración. Desliza para navegar. Las flechas indican el destino.",
-  "fr": "Le grain actuel est blanc et les gros grains ont une couleur contrastée. Tirez la poignée du haut vers le bas pour régler la luminosité, le fond et, selon le modèle, le son ou les vibrations. Balayez pour naviguer. Les flèches indiquent la destination.",
-  "pt": "A conta atual é branca e as contas grandes têm uma cor contrastante. Puxe a pega superior para baixo para ajustar o brilho, o fundo e, conforme o modelo, o som ou a vibração. Deslize para navegar. As setas indicam o destino.",
-  "it": "Il grano attuale è bianco e i grani grandi hanno un colore contrastante. Trascina verso il basso la maniglia in alto per regolare luminosità, sfondo e, in base al modello, audio o vibrazione. Scorri per navigare. Le frecce indicano la destinazione.",
-  "la": "Granum praesens album est. Grana maiora colore diverso eminent. Trahe ansam superiorem deorsum ut splendorem, imaginem et, pro instrumento, sonum vel vibrationem mutes. Digitum trahe ut naviges. Sagittae locum destinatum indicant."
+  "en": "The current bead has a solid white center with an evenly spaced white ring. The cross and beads now have a flat finish without black outlines.",
+  "de": "Die aktuelle Perle hat einen weißen Kern und einen gleichmäßig zentrierten weißen Ring. Kreuz und Perlen erscheinen flach und ohne schwarze Außenkontur.",
+  "pl": "Biały pierścień otacza środek bieżącego paciorka w równej odległości. Krzyż i paciorki mają teraz płaski wygląd bez czarnych obwódek.",
+  "es": "Un anillo blanco rodea a una distancia uniforme el centro blanco de la cuenta actual. La cruz y las cuentas se muestran sin sombras ni bordes negros.",
+  "fr": "Un anneau blanc entoure à distance égale le centre blanc du grain actuel. La croix et les grains apparaissent à plat, sans contour noir.",
+  "pt": "Um anel branco envolve a uma distância uniforme o centro branco da conta atual. A cruz e as contas aparecem sem sombras nem contornos pretos.",
+  "it": "Un anello bianco circonda a distanza uniforme il centro bianco del grano attuale. Croce e grani appaiono senza ombre né contorni neri.",
+  "la": "Circulus albus centrum album grani praesentis aequo intervallo cingit. Crux et grana sine umbris et sine limbis nigris apparent."
 };

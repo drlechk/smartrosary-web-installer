@@ -296,6 +296,12 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Smart Rosary 2.31
+
+The active bead has a centered white ring on round and rectangular screens.
+The cross and beads have a flat finish. Language 1.57 and the partition layout are unchanged.
+[Download the five OTA images](firmware/SmartRosary-v2.31-OTA.zip).
+
 ### Smart Rosary 2.3 (firmware 2.30)
 
 The current bead is solid white. Large beads use a contrasting color. Pull down from the top grip for brightness, wallpapers and available audio or vibration controls. Swipe to navigate. Arrows mark destinations. The lowest display setting keeps the backlight at 10%. The C3 gallery can show four 56 × 56 previews at once.

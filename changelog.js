@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.31",
+    "releaseCommit": "3b7e56b",
+    "changes": [
+      {
+        "hash": "3b7e56b",
+        "text": "The current bead has a solid white center with an evenly spaced white ring. The cross and beads now have a flat finish without black outlines."
+      }
+    ]
+  },
+  {
     "version": "v2.30",
     "releaseCommit": "efee5e5",
     "changes": [
