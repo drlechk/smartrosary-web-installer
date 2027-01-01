@@ -296,6 +296,13 @@ After connecting to the ESP bootloader and before downloading the selected parts
 
 For other devices in selected-component mode, the installer asks whether this is a new rosary. Keep the selection to run the existing partition checks, choose a full installation and explicitly confirm erasure, or cancel without writing.
 
+### Smart Rosary 2.34
+
+The Rosary confirms written firmware blocks over Wi-Fi and shows an error after an interruption. From 2.34, the rectangular 1.8-inch models support firmware-only USB updates with Android, Dashboard and Desktop. Earlier firmware needs a wireless update first.
+Language 1.57 and the partition layout remain unchanged.
+
+[Download the five OTA images](firmware/SmartRosary-v2.34-OTA.zip).
+
 ### Smart Rosary 2.33
 
 The four opening beads follow the spacing of the outer loop. A larger cross with gently rounded corners sits just above the first bead, without rays. The Peace Chaplet keeps its single opening bead. Language 1.57 and the partition layout are unchanged.

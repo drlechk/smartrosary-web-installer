@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.33";
+window.SMARTROSARY_VERSION = "v2.34";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "de": "Die vier Einführungsperlen haben denselben Abstand wie die Perlen im äußeren Kranz. Das größere Kreuz hat leicht abgerundete Ecken und sitzt ohne Strahlenkranz direkt über der ersten Perle.",
-  "en": "The four opening beads follow the spacing of the outer loop. A larger cross with gently rounded corners sits just above the first bead, without rays.",
-  "pl": "Cztery początkowe paciorki mają takie same odstępy jak paciorki w pętli. Większy krzyż z lekko zaokrąglonymi rogami znajduje się tuż nad pierwszym paciorkiem i nie ma już promieni.",
-  "es": "Las cuatro cuentas iniciales tienen la misma separación que las del aro. La cruz es más grande, tiene las esquinas ligeramente redondeadas y aparece sin rayos justo encima de la primera cuenta.",
-  "pt": "As quatro contas iniciais têm o mesmo espaçamento das contas do círculo. A cruz é maior, tem cantos ligeiramente arredondados e aparece sem raios logo acima da primeira conta.",
-  "fr": "Les quatre grains d’introduction sont espacés comme ceux de la boucle. La croix, plus grande et aux coins légèrement arrondis, se trouve juste au-dessus du premier grain, sans rayons.",
-  "it": "I quattro grani iniziali hanno la stessa distanza dei grani della corona. La croce è più grande, ha gli angoli leggermente arrotondati e si trova appena sopra il primo grano, senza raggi.",
-  "la": "Quattuor grana initialia eisdem intervallis distant ac grana coronae. Crux maior, angulis paulum rotundatis, sine radiis paulo supra primum granum posita est."
+  "de": "Der Rosary bestätigt beim WLAN-Update jeden geschriebenen Block und zeigt nach einem Abbruch eine Fehlermeldung. Die rechteckigen 1,8-Zoll-Modelle unterstützen ab 2.34 auch reine Firmware-Updates über USB mit Android, Dashboard und Desktop.",
+  "en": "The Rosary confirms written firmware blocks over Wi-Fi and shows an error after an interruption. From 2.34, the rectangular 1.8-inch models support firmware-only USB updates with Android, Dashboard and Desktop.",
+  "pl": "Rosary potwierdza zapis bloków aktualizacji przez Wi-Fi i wyświetla błąd po przerwaniu połączenia. Od wersji 2.34 prostokątne modele 1,8 cala obsługują aktualizację samego oprogramowania przez USB z Androida, panelu i aplikacji komputerowej.",
+  "es": "Rosary confirma los bloques escritos por wifi y muestra un error si se interrumpe la actualización. Desde 2.34 los modelos rectangulares de 1,8 pulgadas permiten actualizar solo el firmware por USB desde Android, el panel y la aplicación de escritorio.",
+  "fr": "Rosary confirme les blocs écrits par Wi-Fi et affiche une erreur en cas d’interruption. À partir de la version 2.34, les modèles rectangulaires de 1,8 pouce permettent de mettre à jour le micrologiciel seul par USB depuis Android, le tableau de bord et l’application de bureau.",
+  "pt": "O Rosary confirma os blocos gravados por Wi-Fi e mostra um erro se a atualização for interrompida. A partir da versão 2.34, os modelos retangulares de 1,8 polegadas permitem atualizar apenas o firmware por USB no Android, no painel e na aplicação de computador.",
+  "it": "Rosary conferma i blocchi scritti tramite Wi-Fi e mostra un errore in caso di interruzione. Dalla versione 2.34, i modelli rettangolari da 1,8 pollici consentono di aggiornare solo il firmware tramite USB da Android, dal pannello e dall’app desktop.",
+  "la": "Rosary per Wi-Fi confirmat partes inscriptas et errorem ostendit si renovatio interrumpitur. A versione 2.34 exemplaria rectangula 1,8 unciarum per USB renovari possunt ex Android, tabula moderandi vel applicatione computatri."
 };

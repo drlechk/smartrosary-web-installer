@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.34",
+    "releaseCommit": "ffb08c9",
+    "changes": [
+      {
+        "hash": "ffb08c9",
+        "text": "The Rosary confirms written firmware blocks over Wi-Fi and shows an error after an interruption. From 2.34, the rectangular 1.8-inch models support firmware-only USB updates with Android, Dashboard and Desktop."
+      }
+    ]
+  },
+  {
     "version": "v2.33",
     "releaseCommit": "2e0c931",
     "changes": [
