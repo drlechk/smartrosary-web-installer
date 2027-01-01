@@ -1,4 +1,4 @@
-window.SMARTROSARY_VERSION = "v2.32";
+window.SMARTROSARY_VERSION = "v2.33";
 window.SMARTROSARY_LANG_VERSION = "v1.57";
 window.SMARTROSARY_BREAKING_CHANGES = {
   "versions": { "before": "v1.49" },
@@ -12,12 +12,12 @@ window.SMARTROSARY_BREAKING_CHANGES = {
   }
 };
 window.SMARTROSARY_RELEASE_MESSAGE = {
-  "en": "The Rosary sends Wi-Fi confirmations immediately. During Wi-Fi updates, Bluetooth keeps the session authorized without requesting a faster connection. Companion 1.0.65 can send up to four firmware blocks per turn.",
-  "de": "Der Rosary sendet WLAN-Bestätigungen sofort. Bei WLAN-Updates hält Bluetooth die Freigabe mit dem bisherigen Verbindungsintervall aufrecht. Companion 1.0.65 kann bis zu vier Firmwareblöcke hintereinander senden.",
-  "pl": "Rosary od razu wysyła potwierdzenia przez Wi-Fi. Podczas aktualizacji przez Wi-Fi Bluetooth utrzymuje autoryzację bez zmiany interwału połączenia. Companion 1.0.65 może przesłać do czterech bloków oprogramowania naraz.",
-  "es": "El Rosary envía las confirmaciones por Wi-Fi de inmediato. Durante las actualizaciones por Wi-Fi, Bluetooth mantiene la autorización sin cambiar el intervalo de conexión. Companion 1.0.65 puede enviar hasta cuatro bloques de firmware seguidos.",
-  "fr": "Le Rosary envoie immédiatement les confirmations Wi-Fi. Pendant les mises à jour Wi-Fi, Bluetooth maintient l’autorisation sans changer l’intervalle de connexion. Companion 1.0.65 peut envoyer jusqu’à quatre blocs du micrologiciel à la suite.",
-  "pt": "O Rosary envia as confirmações por Wi-Fi imediatamente. Durante as atualizações por Wi-Fi, o Bluetooth mantém a autorização sem alterar o intervalo de ligação. O Companion 1.0.65 pode enviar até quatro blocos de firmware seguidos.",
-  "it": "Il Rosary invia subito le conferme tramite Wi-Fi. Durante gli aggiornamenti Wi-Fi, Bluetooth mantiene l’autorizzazione senza cambiare l’intervallo di connessione. Companion 1.0.65 può inviare fino a quattro blocchi di firmware consecutivi.",
-  "la": "Rosary confirmationes per Wi-Fi statim mittit. Dum programma per Wi-Fi renovatur, Bluetooth eodem intervallo licentiam servat. Companion 1.0.65 usque ad quattuor partes programmatis continuo mittere potest."
+  "de": "Die vier Einführungsperlen haben denselben Abstand wie die Perlen im äußeren Kranz. Das größere Kreuz hat leicht abgerundete Ecken und sitzt ohne Strahlenkranz direkt über der ersten Perle.",
+  "en": "The four opening beads follow the spacing of the outer loop. A larger cross with gently rounded corners sits just above the first bead, without rays.",
+  "pl": "Cztery początkowe paciorki mają takie same odstępy jak paciorki w pętli. Większy krzyż z lekko zaokrąglonymi rogami znajduje się tuż nad pierwszym paciorkiem i nie ma już promieni.",
+  "es": "Las cuatro cuentas iniciales tienen la misma separación que las del aro. La cruz es más grande, tiene las esquinas ligeramente redondeadas y aparece sin rayos justo encima de la primera cuenta.",
+  "pt": "As quatro contas iniciais têm o mesmo espaçamento das contas do círculo. A cruz é maior, tem cantos ligeiramente arredondados e aparece sem raios logo acima da primeira conta.",
+  "fr": "Les quatre grains d’introduction sont espacés comme ceux de la boucle. La croix, plus grande et aux coins légèrement arrondis, se trouve juste au-dessus du premier grain, sans rayons.",
+  "it": "I quattro grani iniziali hanno la stessa distanza dei grani della corona. La croce è più grande, ha gli angoli leggermente arrotondati e si trova appena sopra il primo grano, senza raggi.",
+  "la": "Quattuor grana initialia eisdem intervallis distant ac grana coronae. Crux maior, angulis paulum rotundatis, sine radiis paulo supra primum granum posita est."
 };

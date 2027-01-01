@@ -1,6 +1,16 @@
 // Generated from /Users/lech/Projects/PlatformIO/esp32c3-rosary release commits after 622ef97.
 window.SmartRosaryChangelog = [
   {
+    "version": "v2.33",
+    "releaseCommit": "2e0c931",
+    "changes": [
+      {
+        "hash": "2e0c931",
+        "text": "The four opening beads follow the spacing of the outer loop. A larger cross with gently rounded corners sits just above the first bead, without rays."
+      }
+    ]
+  },
+  {
     "version": "v2.32",
     "releaseCommit": "e178f9e",
     "changes": [
